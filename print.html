@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>単語カード 専用プリント</title>
+<style>
+  /*
+    レイアウトはすべて mm 単位。アプリ側の読み取り（index.html の TEMPLATE）と同じ数値です。
+    数値を変えるときは両方そろえてください。
+  */
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #ECEAE6; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; color: #222; }
+  .bar { position: sticky; top: 0; display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px; background: #F6F5F2; border-bottom: 1px solid #ddd; z-index: 2; flex-wrap: wrap; }
+  .bar button { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 22px; background: #5B3FD0; color: #fff; cursor: pointer; }
+  .bar a { color: #5B3FD0; font-weight: 700; text-decoration: none; }
+  .bar p { width: 100%; text-align: center; font-size: 13px; color: #666; }
+  .page { position: relative; width: 210mm; height: 297mm; margin: 16px auto; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12); overflow: hidden; }
+  .mk { position: absolute; width: 8mm; height: 8mm; background: #000; }
+  .ori { position: absolute; width: 4mm; height: 4mm; background: #000; left: 25mm; top: 14mm; }
+  .title { position: absolute; left: 34mm; top: 12.5mm; font-size: 13pt; font-weight: 700; letter-spacing: .08em; }
+  .title small { font-size: 8pt; font-weight: 400; color: #666; letter-spacing: 0; margin-left: 3mm; }
+  .field { position: absolute; top: 27mm; font-size: 9pt; color: #555; border-bottom: .3mm solid #999; height: 9mm; display: flex; align-items: flex-end; padding-bottom: 1mm; }
+  .grid { position: absolute; left: 20mm; top: 42mm; width: 170mm; }
+  .grid table { border-collapse: collapse; width: 170mm; table-layout: fixed; }
+  .grid th, .grid td { border: .35mm solid #333; padding: 0; }
+  .grid th { height: 7mm; font-size: 8.5pt; font-weight: 700; background: #fff; }
+  .grid td { height: 14mm; }
+  .grid td.n { font-size: 7pt; color: #888; text-align: center; vertical-align: middle; }
+  .foot { position: absolute; left: 34mm; right: 34mm; top: 275.5mm; font-size: 7pt; color: #888; text-align: center; }
+  @media print {
+    html, body { background: #fff; }
+    .bar { display: none; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <button onclick="window.print()">印刷する</button>
+    <a href="./">← アプリに戻る</a>
+    <p>A4・倍率100%（実際のサイズ）で印刷してください。四隅の黒い四角は読み取り用なので、塗りつぶしたり切ったりしないでください。</p>
+  </div>
+
+  <div class="page">
+    <div class="mk" style="left:12mm;top:12mm"></div>
+    <div class="mk" style="left:190mm;top:12mm"></div>
+    <div class="mk" style="left:12mm;top:277mm"></div>
+    <div class="mk" style="left:190mm;top:277mm"></div>
+    <div class="ori"></div>
+
+    <div class="title">単語カード<small>専用プリント</small></div>
+    <div class="field" style="left:20mm;width:95mm">フォルダ</div>
+    <div class="field" style="left:122mm;width:68mm">日付</div>
+
+    <div class="grid">
+      <table>
+        <colgroup><col style="width:8mm"><col style="width:65mm"><col style="width:97mm"></colgroup>
+        <thead><tr><th></th><th>表（問題）</th><th>裏（答え）</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="foot">1行が1枚のカードになります。枠の中に、はみ出さないように書いてください。</div>
+  </div>
+
+<script>
+  const tb = document.getElementById('rows');
+  for (let i = 1; i <= 16; i++) {
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td class="n">' + i + '</td><td></td><td></td>';
+    tb.appendChild(tr);
+  }
+</script>
+</body>
+</html>
