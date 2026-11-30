@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F6F5F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -41,6 +41,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
   font-feature-settings:"palt" 1;letter-spacing:.01em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 body{min-height:100dvh;overscroll-behavior-y:none}
+html{touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:inherit;letter-spacing:inherit}
 button:disabled{cursor:default}
 a{color:inherit;text-decoration:none}
@@ -190,6 +191,15 @@ body.hide-tab #tabbar{display:none}
 .cs.f{flex:.8;font-family:var(--mincho);font-weight:600;font-size:16px;letter-spacing:.04em}
 .cs.b{flex:1.2;color:var(--sub);font-size:13px}
 .cs img{max-height:42px;max-width:100%;border-radius:6px;mix-blend-mode:multiply}
+.crow{cursor:pointer}
+.crow.sorting{cursor:default;background:var(--surface);transition:transform .2s var(--ease),box-shadow .2s;user-select:none;-webkit-user-select:none}
+.crow.sorting:active{background:var(--surface)}
+.grip{flex:none;width:44px;height:44px;margin:-8px -10px -8px 0;display:grid;place-items:center;color:var(--faint);touch-action:none;cursor:grab}
+.grip .i{width:20px;height:20px}
+.crow.dragging{z-index:10;transition:box-shadow .2s;box-shadow:0 18px 40px -12px rgba(40,30,90,.35),0 0 0 1.5px rgba(91,63,208,.35);border-radius:16px}
+.crow.dragging .grip{color:var(--ac);cursor:grabbing}
+.crow.dragging::before,.crow.dragging + .crow::before{opacity:0}
+
 .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
 .cs .none{color:var(--faint)}
 .flag{color:var(--red);flex:none}
@@ -213,11 +223,20 @@ body.hide-tab #tabbar{display:none}
 
 /* ---------- シート ---------- */
 #sheet-root{position:relative;z-index:60}
-.sheet-bg{position:fixed;inset:0;background:rgba(24,18,40,.36);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
-.sheet{background:var(--bg);width:100%;max-width:540px;max-height:92dvh;overflow:auto;border-radius:28px 28px 0 0;padding:8px 18px calc(var(--safe-b) + 22px);animation:up .34s var(--ease);-webkit-overflow-scrolling:touch}
+.sheet-bg{position:fixed;left:0;right:0;top:var(--vv-top,0px);height:var(--vv-h,100dvh);background:rgba(24,18,40,.36);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:var(--bg);width:100%;max-width:540px;max-height:calc(var(--vv-h,100dvh) - 24px);overflow:auto;border-radius:28px 28px 0 0;padding:8px 18px calc(var(--safe-b) + 22px);animation:up .34s var(--ease);-webkit-overflow-scrolling:touch}
+.sheet-head ~ .grab,.sheet .grab:has(+ .sheet-head){display:none}
 .sheet .grab{width:36px;height:4px;border-radius:2px;background:#D6D3DC;margin:4px auto 14px}
 .sheet h2{font-size:19px;font-weight:700;margin:4px 6px 14px;letter-spacing:.03em}
 .sheet .list{margin-bottom:12px}
+.sheet-head{position:sticky;top:-8px;z-index:3;display:flex;align-items:center;gap:8px;margin:-8px -18px 14px;padding:14px 14px 12px;background:rgba(246,245,242,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.sheet-head + .field{margin-top:0}
+.head-title{flex:1;text-align:center;display:flex;flex-direction:column;line-height:1.3}
+.head-title b{font-size:15.5px;font-weight:700;letter-spacing:.04em}
+.head-title small{font-size:11px;color:var(--ac);font-weight:700;min-height:14px;letter-spacing:.04em}
+.head-btn{height:38px;padding:0 14px;border-radius:12px;font-size:14.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+.head-btn.primary{background:var(--ac);color:#fff;box-shadow:0 8px 18px -8px rgba(91,63,208,.8)}
+
 @keyframes up{from{transform:translateY(60px);opacity:0}}
 @keyframes fade{from{opacity:0}}
 .field{background:var(--surface);border-radius:var(--r-sm);padding:12px 16px 13px;border:1px solid var(--hair);box-shadow:var(--sh);margin-bottom:10px;transition:box-shadow .15s,border-color .15s}
@@ -244,6 +263,8 @@ body.hide-tab #tabbar{display:none}
 .lvlist .nm small{font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.1em;margin-right:6px}
 .lvlist .ds{font-size:11.5px;color:var(--sub)}
 .lvlist .item.cur{background:var(--ac-ll)}
+.lvlist .lock-next .nm{color:var(--sub);letter-spacing:.2em}
+.lvlist .lock-next .val{color:var(--ac);font-weight:700}
 .lvlist .item.cur .val{color:var(--ac);font-weight:700}
 .lvlist .val .i{color:var(--ac);width:18px;height:18px}
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 18px;background:var(--surface);border-radius:var(--r);border:1px solid var(--hair);box-shadow:var(--sh);overflow:hidden}
@@ -263,11 +284,34 @@ body.hide-tab #tabbar{display:none}
 .study-top .t{flex:1;font-weight:700;font-size:14.5px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.04em}
 .study-top .n{font-variant-numeric:tabular-nums;color:var(--sub);font-weight:600;font-size:13.5px;min-width:40px;text-align:right}
 .study > .bar{flex:none;margin:6px 4px 0;height:4px}
-.stage{flex:1;position:relative;perspective:1600px;margin:22px 4px 14px;min-height:0}
+.stage{flex:1;position:relative;perspective:1600px;margin:24px 4px 18px;min-height:0}
 .deck{position:absolute;inset:16px 14px -10px;background:var(--surface);border-radius:28px;border:1px solid var(--hair);opacity:.75}
 .c3d{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,.8,.24,1);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
 .c3d.enter{animation:enter .36s var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.c3d.enter-r{animation:enterR .34s var(--ease)}
+.c3d.enter-l{animation:enterL .34s var(--ease)}
+@keyframes enterR{from{opacity:0;transform:translateX(40%) rotate(4deg)}}
+@keyframes enterL{from{opacity:0;transform:translateX(-40%) rotate(-4deg)}}
+.swipe-tip{z-index:4;position:absolute;top:50%;transform:translateY(-50%) scale(.92);display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;
+  font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--ac);background:var(--ac-ll);border:1px solid var(--ac-l);opacity:0;transition:transform .18s var(--ease),background .18s,color .18s;pointer-events:none;white-space:nowrap}
+.swipe-tip b{font-weight:600;font-size:11.5px;opacity:.75;font-variant-numeric:tabular-nums;margin-left:2px}
+.swipe-tip .i{width:16px;height:16px}
+.swipe-tip.next{right:0}
+.swipe-tip.prev{left:0}
+.swipe-tip.go{background:var(--ac);color:#fff;border-color:var(--ac);transform:translateY(-50%) scale(1);box-shadow:0 10px 22px -10px rgba(91,63,208,.8)}
+.back-badge{position:absolute;left:50%;top:-14px;transform:translate(-50%,0);display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#211C30;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;z-index:5;
+  animation:badge 1.6s var(--ease) forwards;pointer-events:none;white-space:nowrap}
+.back-badge .i{width:14px;height:14px}
+@keyframes badge{0%{opacity:0;transform:translate(-50%,-6px)}15%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
+.study-top .n.bump{animation:bump .4s var(--ease)}
+@keyframes bump{40%{transform:scale(1.18);color:var(--ac)}}
+.hint{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.hint span{display:inline-flex;align-items:center;gap:3px}
+.hint .i{width:13px;height:13px}
+.hint .sep{width:3px;height:3px;border-radius:50%;background:var(--faint)}
+.sact:empty{display:none}
+
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border-radius:28px;
   border:1px solid var(--hair);box-shadow:var(--sh-lg);display:flex;flex-direction:column;padding:18px 20px 22px;overflow:hidden}
 .face.back{transform:rotateY(180deg);background:linear-gradient(180deg,#FBFAFF 0%,#fff 40%);border:1.5px solid rgba(91,63,208,.35)}
@@ -287,7 +331,7 @@ body.hide-tab #tabbar{display:none}
 .weak-btn{flex:none;align-self:center;display:flex;align-items:center;gap:7px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(214,70,91,.4);color:var(--red);font-weight:700;font-size:14px;letter-spacing:.06em;background:#fff;transition:.18s var(--ease)}
 .weak-btn .i{width:17px;height:17px}
 .weak-btn.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 20px -10px rgba(214,70,91,.8)}
-.hint{text-align:center;font-size:12px;color:var(--faint);min-height:19px;flex:none;letter-spacing:.04em}
+.hint{text-align:center;font-size:12px;color:var(--sub);min-height:19px;flex:none;letter-spacing:.04em;padding-bottom:4px}
 .sact{flex:none;margin-top:12px;display:flex;gap:10px}
 .sact .btn{flex:1;height:54px}
 .result{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:0 10px}
@@ -350,6 +394,41 @@ body.hide-tab #tabbar{display:none}
 .sticky-bottom{z-index:5;position:sticky;bottom:0;display:flex;gap:10px;margin:8px -20px 0;padding:22px 20px calc(var(--safe-b) + 14px);background:linear-gradient(rgba(246,245,242,0),var(--bg) 38%)}
 .sticky-bottom .btn{flex:1}
 .sticky-bottom .btn.primary{flex:2}
+
+/* ---------- 押した感（全ボタン共通） ---------- */
+button,a,label,[role=button]{-webkit-touch-callout:none}
+.btn,.round-btn,.chip,.tile,.add,.tbtn,.head-btn,.pick-big,.mini,.weak-btn,.more,.cal-nav button,.seg button,.actionbar button,#tabbar a,.ud button,.ck{
+  transition:transform .14s var(--ease),background-color .14s,box-shadow .14s,filter .14s,color .14s}
+.item,.mode,.crow,.srow,.folder-link,.toggle-row,.day,.level-head{transition:background-color .14s,filter .14s,transform .14s var(--ease)}
+/* 小さめのボタン：少し沈む */
+:is(.btn,.chip,.tile,.add,.pick-big,.weak-btn).is-pressed{transform:scale(.965)}
+:is(.round-btn,.more,.cal-nav button,.mini,.tbtn,.head-btn,.ud button).is-pressed{transform:scale(.9)}
+:is(.btn,.round-btn,.chip,.tile,.add,.mini,.tbtn,.head-btn):not(.primary):not(.accent).is-pressed{background-color:#F1EFF6}
+.btn.danger.is-pressed{background-color:var(--red-l)}
+:is(.btn.primary,.chip.primary,.pick-big,.head-btn.primary,.tbtn.on).is-pressed{background-color:var(--ac-d);box-shadow:0 4px 10px -6px rgba(91,63,208,.7)}
+.btn.danger-fill.is-pressed{filter:brightness(.9)}
+.tile.accent.is-pressed{filter:brightness(.9)}
+.weak-btn.is-pressed:not(.on){background-color:var(--red-l)}
+.round-btn.is-pressed{box-shadow:0 1px 2px rgba(30,25,55,.06)}
+/* 行：うっすら色がつく */
+:is(.item,.mode,.crow,.srow,.folder-link,.toggle-row).is-pressed{background-color:#F0EDFC}
+.mode-ic,.fi,.tile .ic{transition:transform .14s var(--ease)}
+:is(.mode,.folder-link).is-pressed :is(.mode-ic,.fi){transform:scale(.9)}
+.tile.is-pressed .ic{transform:scale(.92)}
+.item.danger.is-pressed{background-color:var(--red-l)}
+.folder{overflow:hidden}
+.folder:has(.is-pressed){transform:scale(.99)}
+.level-head.is-pressed{filter:brightness(1.12)}
+.day.is-pressed .ringw{transform:scale(.88);transition:transform .14s var(--ease)}
+.seg button.is-pressed{transform:scale(.96)}
+#tabbar a.is-pressed{transform:scale(.92);background-color:var(--ac-ll)}
+#tabbar a.on.is-pressed{background-color:var(--ac-l)}
+.actionbar button.is-pressed{background-color:rgba(255,255,255,.1);transform:scale(.94)}
+.toggle-row.is-pressed .sw{filter:brightness(.95)}
+@media (hover:hover){
+  :is(.item,.mode,.crow,.srow,.folder-link):hover{background-color:#FAF9FD}
+  :is(.btn,.round-btn,.chip,.add):not(.primary):hover{background-color:#FBFAFE}
+}
 </style>
 </head>
 <body>
@@ -370,7 +449,7 @@ body.hide-tab #tabbar{display:none}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.4.1';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -392,7 +471,7 @@ const LEVELS = [
   { key: 'galaxy',  name: 'アンドロメダ銀河',  dist: '地球から 約250万光年',    need: 3000 },
 ];
 
-/* 専用プリント（print.html）のレイアウト。単位 mm */
+/* 専用プリント（print-sheet.pdf）のレイアウト。単位 mm（元データは tools/print-sheet-source.html） */
 const TPL = {
   page: [210, 297],
   markers: [[16, 16], [194, 16], [194, 281], [16, 281]],  // 四隅の黒い四角の中心（左上・右上・右下・左下）
@@ -468,6 +547,7 @@ const I = {
   list: '<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>',
   shuffle: '<path d="M3 7h3c4.5 0 6.5 10 11 10h3.5M3 17h3c1.7 0 2.9-1.4 3.9-3.3M13.9 10.2C14.9 8.3 16 7 17.6 7h2.9M18 4l3 3-3 3M18 14l3 3-3 3"/>',
   card: '<rect x="3" y="7" width="13" height="12" rx="2.2"/><path d="M7.5 3.5h11A2.5 2.5 0 0 1 21 6v10"/>',
+  grip: '<path d="M5 8h14M5 12h14M5 16h14"/>',
   move: '<path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h3.9l2.2 2.4h7.5A2.2 2.2 0 0 1 21 9.6v8.2a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 17.8Z"/><path d="M9.5 14h6M13 11.5l2.5 2.5-2.5 2.5"/>',
   unflag: '<path d="M5.5 21V4M5.5 4.5h11.5l-2.4 4.3 2.4 4.2H5.5M3 3l18 18"/>',
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
@@ -547,22 +627,34 @@ const DB = {
         d.createObjectStore('images', { keyPath: 'id' });
         d.createObjectStore('meta', { keyPath: 'key' });
       };
-      r.onsuccess = () => { this.db = r.result; res(); };
+      r.onsuccess = () => {
+        this.db = r.result;
+        this.db.onclose = () => { this.db = null; };
+        this.db.onversionchange = () => { this.db.close(); this.db = null; };
+        res();
+      };
       r.onerror = () => rej(r.error);
     });
   },
-  tx(stores, fn) {
+  async ready() { if (!this.db) await this.open(); },
+  async begin(stores, mode) {
+    await this.ready();
+    try { return this.db.transaction(stores, mode); }
+    catch (e) { this.db = null; await this.open(); return this.db.transaction(stores, mode); }   // iOS で接続が閉じていたとき
+  },
+  async tx(stores, fn) {
+    const t = await this.begin(stores, 'readwrite');
     return new Promise((res, rej) => {
-      const t = this.db.transaction(stores, 'readwrite');
       fn(t);
       t.oncomplete = () => res();
       t.onerror = () => rej(t.error);
       t.onabort = () => rej(t.error || new Error('abort'));
     });
   },
-  req(store, fn) {
+  async req(store, fn) {
+    const t = await this.begin(store, 'readonly');
     return new Promise((res, rej) => {
-      const r = fn(this.db.transaction(store).objectStore(store));
+      const r = fn(t.objectStore(store));
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
     });
@@ -684,12 +776,12 @@ const buzz = ms => { if (S.settings.vibe && navigator.vibrate) try { navigator.v
 
 /* ---------------- シート・トースト ---------------- */
 let sheetClose = null;
-function openSheet(html, mount, onClose) {
+function openSheet(html, mount, onClose, opt = {}) {
   closeSheet();
   const bg = document.createElement('div');
   bg.className = 'sheet-bg';
   bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
-  bg.addEventListener('click', e => { if (e.target === bg) closeSheet(); });
+  bg.addEventListener('click', e => { if (e.target === bg && !opt.modal) closeSheet(); });
   $('#sheet-root').appendChild(bg);
   sheetClose = onClose || null;
   hydrate(bg);
@@ -867,12 +959,12 @@ function viewFolder(id) {
   const w = cs.filter(c => c.weak).length, l = cs.filter(learned).length, u = cs.filter(c => !c.seen).length;
   const rows = cs.map((c, i) => {
     const sel = U.selected.has(c.id);
-    return `<button class="crow" data-act="cardTap" data-id="${c.id}">
+    return `<div class="crow ${U.sort ? 'sorting' : ''}" ${U.sort ? '' : 'data-act="cardTap" role="button" tabindex="0"'} data-id="${c.id}">
       ${U.select ? `<span class="ck ${sel ? 'on' : ''}">${ic('check')}</span>` : ''}
       ${cardSide(c.fText, c.fImg, 'f')}${cardSide(c.bText, c.bImg, 'b')}
       ${c.weak && !U.sort ? `<span class="flag">${ic('flag')}</span>` : ''}
-      ${U.sort ? `<span class="ud"><button data-act="moveCard" data-id="${c.id}" data-d="-1" ${i === 0 ? 'disabled' : ''} aria-label="上へ">${ic('up')}</button><button data-act="moveCard" data-id="${c.id}" data-d="1" ${i === cs.length - 1 ? 'disabled' : ''} aria-label="下へ">${ic('down')}</button></span>` : ''}
-    </button>`;
+      ${U.sort ? `<span class="grip" aria-label="つまんで並び替え">${ic('grip')}</span>` : ''}
+    </div>`;
   }).join('');
   const n = U.selected.size;
   return `<div class="topbar"><a class="round-btn" href="#/folders" aria-label="もどる">${ic('back')}</a>
@@ -890,7 +982,7 @@ function viewFolder(id) {
       <a class="add" href="#/scan/${f.id}">${ic('scan')}プリントから</a>
       <button class="add" data-act="bulk">${ic('list')}まとめて入力</button>
     </div>`}
-    <div class="toolbar"><b>${U.select ? `${n}枚を選択中` : U.sort ? '矢印で並び替え' : `カード ${cs.length}枚`}</b>
+    <div class="toolbar"><b>${U.select ? `${n}枚を選択中` : U.sort ? '右の ≡ をつまんで並び替え' : `カード ${cs.length}枚`}</b>
       <span class="tb">${cs.length ? (U.select || U.sort
         ? `${U.select ? `<button class="tbtn" data-act="selAll">${n === cs.length ? '選択を解除' : 'すべて選択'}</button>` : ''}<button class="tbtn on" data-act="modeDone">完了</button>`
         : `<button class="tbtn" data-act="selMode">選択</button><button class="tbtn" data-act="sortMode">並び替え</button>`) : ''}</span></div>
@@ -905,21 +997,26 @@ function viewFolder(id) {
 /* ---------- カードの編集 ---------- */
 function openEditor(cardId, folderId) {
   const c = cardId ? S.cards.find(x => x.id === cardId) : null;
-  const st = { fImg: c?.fImg || null, bImg: c?.bImg || null, fNew: null, bNew: null, fURL: null, bURL: null, weak: !!c?.weak };
   const fid = c?.folderId || folderId;
+  const st = { fImg: c?.fImg || null, bImg: c?.bImg || null, fNew: null, bNew: null, fURL: null, bURL: null, weak: !!c?.weak, added: 0 };
   const imgBlock = side => {
     const has = st[side + 'New'] || st[side + 'Img'];
     const src = st[side + 'New'] ? `src="${st[side + 'URL']}"` : st[side + 'Img'] ? `data-img="${st[side + 'Img']}"` : '';
     return has ? `<img ${src} alt=""><button class="mini red" data-rm="${side}">${ic('trash')}画像を外す</button>`
       : `<label class="mini">${ic('image')}画像を追加<input type="file" accept="image/*" data-side="${side}"></label>`;
   };
-  const sheet = openSheet(`<h2>${c ? 'カードを編集' : 'カードを追加'}</h2>
-    <div class="field"><label for="eF">表（問題）</label><textarea id="eF" rows="2" placeholder="例：あはれ">${esc(c?.fText || '')}</textarea><div class="eimg" id="eFi">${imgBlock('f')}</div></div>
-    <div class="field"><label for="eB">裏（答え）</label><textarea id="eB" rows="3" placeholder="例：しみじみとした趣がある">${esc(c?.bText || '')}</textarea><div class="eimg" id="eBi">${imgBlock('b')}</div></div>
-    <div class="field"><label for="eFo">フォルダ</label><select id="eFo">${S.folders.map(f => `<option value="${f.id}" ${f.id === fid ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select></div>
-    <button class="toggle-row" id="eW">${ic('flag')}&nbsp;苦手な問題にする<span class="sw ${st.weak ? 'on' : ''}"></span></button>
-    <div class="row2">${c ? `<button class="btn danger" id="eDel">削除</button>` : `<button class="btn" id="eNext">保存して次へ</button>`}<button class="btn primary" id="eSave">保存</button></div>`,
+  openSheet(`<div class="sheet-head">
+      <button class="head-btn" id="eClose">${c ? 'キャンセル' : '閉じる'}</button>
+      <div class="head-title"><b>${c ? 'カードを編集' : 'カードを追加'}</b><small id="eCount"></small></div>
+      <button class="head-btn primary" id="eSave">${c ? '保存' : '完了'}</button>
+    </div>
+    <div class="field"><label for="eF">表（問題）</label><textarea id="eF" rows="2" enterkeyhint="next" placeholder="例：あはれ">${esc(c?.fText || '')}</textarea><div class="eimg" id="eFi">${imgBlock('f')}</div></div>
+    <div class="field"><label for="eB">裏（答え）</label><textarea id="eB" rows="3" enterkeyhint="${c ? 'done' : 'send'}" placeholder="例：しみじみとした趣がある">${esc(c?.bText || '')}</textarea><div class="eimg" id="eBi">${imgBlock('b')}</div></div>
+    <p class="note" style="margin:-2px 8px 14px">${c ? '答えで改行キーを押すと保存します。' : '答えで改行キーを押すと追加して、キーボードはそのまま次のカードへ進みます。'}</p>
+    <button class="toggle-row" id="eW">${ic('flag')}苦手な問題にする<span class="sw ${st.weak ? 'on' : ''}"></span></button>
+    ${c ? `<button class="btn danger block" id="eDel">${ic('trash')}このカードを削除</button>` : ''}`,
     el => {
+      const eF = $('#eF', el), eB = $('#eB', el);
       const refresh = side => { const box = $(side === 'f' ? '#eFi' : '#eBi', el); box.innerHTML = imgBlock(side); hydrate(box); };
       el.addEventListener('change', async e => {
         const inp = e.target.closest('input[type=file][data-side]');
@@ -939,43 +1036,78 @@ function openEditor(cardId, folderId) {
         refresh(side);
       });
       $('#eW', el).onclick = () => { st.weak = !st.weak; $('#eW .sw', el).classList.toggle('on', st.weak); };
-      const save = async () => {
-        const fText = $('#eF', el).value.trim(), bText = $('#eB', el).value.trim();
-        if (!fText && !st.fNew && !st.fImg) { toast('表を入力してください'); $('#eF', el).focus(); return null; }
-        const toFolder = $('#eFo', el).value;
-        const card = c || newCard(toFolder);
+      const hasInput = () => eF.value.trim() || eB.value.trim() || st.fNew || st.bNew;
+      // 入力内容を写し取ってから保存（画面はすぐ次の入力に戻せるように）
+      const snapshot = () => ({ fText: eF.value.trim(), bText: eB.value.trim(), fNew: st.fNew, bNew: st.bNew, fImg: st.fImg, bImg: st.bImg, weak: st.weak });
+      const save = async v => {
+        const card = c || newCard(fid);
+        if (!c) S.cards.push(card);          // 先に一覧へ入れる（続けて追加しても順番がずれない）
         const oldImgs = [];
         for (const side of ['f', 'b']) {
           const old = c?.[side + 'Img'] || null;
-          if (st[side + 'New']) {
+          if (v[side + 'New']) {
             const id = uid();
-            await DB.put('images', { id, blob: st[side + 'New'] });
+            await DB.put('images', { id, blob: v[side + 'New'] });
             card[side + 'Img'] = id;
             if (old) oldImgs.push(old);
           } else {
-            card[side + 'Img'] = st[side + 'Img'];
-            if (old && old !== st[side + 'Img']) oldImgs.push(old);
+            card[side + 'Img'] = v[side + 'Img'];
+            if (old && old !== v[side + 'Img']) oldImgs.push(old);
           }
         }
-        card.fText = fText; card.bText = bText;
-        if (st.weak && !card.weak) card.streak = 0;
-        card.weak = st.weak;
-        if (c && c.folderId !== toFolder) { card.folderId = toFolder; card.order = nextOrder(toFolder); }
+        card.fText = v.fText; card.bText = v.bText;
+        if (v.weak && !card.weak) card.streak = 0;
+        card.weak = v.weak;
         await DB.put('cards', card);
-        if (!c) S.cards.push(card);
         await delImages(...oldImgs);
         return card;
       };
-      $('#eSave', el).onclick = async () => { if (await save()) { closeSheet(); toast(c ? '保存しました' : 'カードを追加しました'); render(); } };
+      const valid = v => { if (!v.fText && !v.fNew && !v.fImg) { toast('表を入力してください'); eF.focus(); return false; } return true; };
+      // 追加して、そのまま次のカードへ（キーボードは下げない）
+      const addAndNext = () => {
+        const v = snapshot();
+        if (!valid(v)) return;
+        eF.value = ''; eB.value = '';
+        eF.focus();
+        st.fNew = st.bNew = null; st.fImg = st.bImg = null;
+        if (st.fURL) { URL.revokeObjectURL(st.fURL); st.fURL = null; }
+        if (st.bURL) { URL.revokeObjectURL(st.bURL); st.bURL = null; }
+        refresh('f'); refresh('b');
+        st.added++;
+        $('#eCount', el).textContent = `${st.added}枚追加しました`;
+        sound('next');
+        save(v).then(() => render());
+      };
+      let busy = false;
+      const finish = async () => {
+        if (busy) return;
+        busy = true;
+        try { await finishInner(); } finally { busy = false; }
+      };
+      const finishInner = async () => {
+        if (c) {
+          const v = snapshot();
+          if (!valid(v)) return;
+          await save(v); closeSheet(); toast('保存しました'); render();
+        } else {
+          if (hasInput()) { const v = snapshot(); if (!valid(v)) return; await save(v); st.added++; }
+          closeSheet();
+          if (st.added) { toast(`${st.added}枚のカードを追加しました`); render(); }
+        }
+      };
+      const enterKey = e => e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229;
+      eF.addEventListener('keydown', e => { if (enterKey(e)) { e.preventDefault(); eB.focus(); } });
+      eB.addEventListener('keydown', e => { if (enterKey(e)) { e.preventDefault(); c ? finish() : addAndNext(); } });
+      $('#eSave', el).onclick = finish;
+      $('#eClose', el).onclick = () => { closeSheet(); if (st.added) { toast(`${st.added}枚のカードを追加しました`); render(); } };
       if (c) $('#eDel', el).onclick = async () => {
         if (!(await ask('カードを削除', 'このカードを削除します。元に戻せません。', '削除する', true))) return openEditor(cardId);
         await deleteCards([c.id]); toast('削除しました'); render();
       };
-      else $('#eNext', el).onclick = async () => { const card = await save(); if (card) { toast('追加しました'); render(); openEditor(null, card.folderId); } };
-      if (!c) setTimeout(() => $('#eF', el).focus(), 80);
+      else setTimeout(() => eF.focus(), 80);
     },
-    () => { if (st.fURL) URL.revokeObjectURL(st.fURL); if (st.bURL) URL.revokeObjectURL(st.bURL); });
-  return sheet;
+    () => { if (st.fURL) URL.revokeObjectURL(st.fURL); if (st.bURL) URL.revokeObjectURL(st.bURL); },
+    { modal: true });
 }
 async function deleteCards(ids) {
   const set = new Set(ids);
@@ -985,12 +1117,10 @@ async function deleteCards(ids) {
   await delImages(...imgs);
 }
 function parseLines(txt) {
+  // 表と裏は「全角スペース」だけで区切る（最初の全角スペースで分ける）
   return txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => {
-    for (const sep of ['\t', '：', ':', '，', ',']) {
-      const i = l.indexOf(sep);
-      if (i > 0) return [l.slice(0, i).trim(), l.slice(i + sep.length).trim()];
-    }
-    return [l, ''];
+    const i = l.indexOf('\u3000');
+    return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).replace(/^\u3000+/, '').trim()] : [l, ''];
   }).filter(([a]) => a);
 }
 async function addFolder(name) {
@@ -1019,8 +1149,8 @@ async function reorderFolder(id, d) {
    ========================================================= */
 function startStudy(cards, title) {
   if (!cards.length) return false;
-  S.sess = { ids: cards.map(c => c.id), i: 0, side: 'front', flip: 0, weak: false, answered: 0, weakN: 0, weakIds: [],
-    xp0: S.stats.xp, title, done: false, from: location.hash || '#/home', lock: false };
+  S.sess = { ids: cards.map(c => c.id), i: 0, side: 'front', flip: 0, weak: false, seenBack: false, answers: {},
+    answered: 0, weakN: 0, weakIds: [], xp0: S.stats.xp, title, done: false, from: location.hash || '#/home', lock: false };
   go('#/study');
   return true;
 }
@@ -1042,50 +1172,78 @@ function faceContent(text, img) {
   if (text) h += `<div class="txt ${text.length > 30 || text.includes('\n') ? 'long' : text.length > 10 ? 'mid' : ''}">${esc(text)}</div>`;
   return h || `<div class="none-face">（なし）</div>`;
 }
-function showCard() {
+/* from: 'next'（右から入る）/ 'prev'（左から入る）/ 省略（その場） */
+function showCard(from) {
   const s = S.sess;
+  if (!s || !$('#stage')) return;
   let c = curCard();
-  while (!c && s.i < s.ids.length) { s.i++; c = curCard(); }
+  while (!c && s.i < s.ids.length) { s.ids.splice(s.i, 1); c = curCard(); }
   if (!c) return finishStudy();
-  $('#sn').textContent = `${s.i + 1} / ${s.ids.length}`;
+  const n = $('#sn');
+  n.textContent = `${s.i + 1} / ${s.ids.length}`;
+  if (from) { n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }
   $('#sbar').style.width = (s.i / s.ids.length * 100) + '%';
   const fname = S.folders.find(f => f.id === c.folderId)?.name || '';
+  const last = s.i === s.ids.length - 1;
+  s.side = 'front'; s.flip = 0; s.seenBack = false; s.lock = false;
+  s.weak = !!s.answers[c.id]?.weak;
   const stage = $('#stage');
-  stage.innerHTML = (s.i < s.ids.length - 1 ? '<div class="deck"></div>' : '') + `
-    <div class="c3d enter" id="c3d">
+  stage.innerHTML = `
+    <div class="swipe-tip next" id="tipN">${last ? '結果を見る' : `次へ<b>${s.i + 2} / ${s.ids.length}</b>`}${ic('right')}</div>
+    <div class="swipe-tip prev" id="tipP">${ic('left')}${s.i === 0 ? '最初のカード' : `戻る<b>${s.i} / ${s.ids.length}</b>`}</div>
+    ${!last ? '<div class="deck"></div>' : ''}
+    <div class="c3d ${from === 'next' ? 'enter-r' : from === 'prev' ? 'enter-l' : 'enter'}" id="c3d">
       <div class="face front"><div class="tags"><span class="tag">表</span><span class="fname">${esc(fname)}</span></div>
         <div class="fbody">${faceContent(c.fText, c.fImg)}</div>
         ${c.weak ? `<div class="weak-mark">${ic('flag')}苦手</div>` : ''}</div>
       <div class="face back"><div class="tags"><span class="tag g">裏</span><span class="q">${esc(oneLine(c.fText))}</span></div>
         <div class="fbody">${faceContent(c.bText, c.bImg)}</div>
         <button class="weak-btn" data-act="toggleWeak">${ic('flag')}<span>苦手</span></button></div>
-    </div>`;
+    </div>
+    ${from === 'prev' ? `<div class="back-badge">${ic('left')}前のカードに戻りました</div>` : ''}`;
   hydrate(stage);
-  s.side = 'front'; s.flip = 0; s.weak = false; s.lock = false;
   updateStudyUI();
   bindSwipe($('#c3d'));
 }
 function updateStudyUI() {
   const s = S.sess;
-  if (s.side === 'front') {
-    $('#hint').textContent = '左右にスワイプ（またはタップ）で答え';
-    $('#sact').innerHTML = `<button class="btn primary" data-act="reveal">答えを見る</button>`;
-  } else {
-    $('#hint').textContent = 'わからなかったら「苦手」 ・ スワイプで次へ';
-    $('#sact').innerHTML = `<button class="btn primary" data-act="nextCard">次へ${ic('right')}</button>`;
-  }
+  $('#hint').innerHTML = s.side === 'front'
+    ? `<span>タップで答え</span><span class="sep"></span><span>${ic('left')}左へスワイプで${s.i === s.ids.length - 1 ? '結果へ' : '次へ'}</span>`
+    : `<span>わからなければ「苦手」</span><span class="sep"></span><span>${ic('left')}左へスワイプで${s.i === s.ids.length - 1 ? '結果へ' : '次へ'}</span>`;
+  $('#sact').innerHTML = '';
   const wb = $('.weak-btn');
   if (wb) wb.classList.toggle('on', s.weak);
 }
 function setCardT(el, dx) {
-  el.style.transform = `translateX(${dx}px) rotate(${dx / 28}deg) rotateY(${S.sess.flip}deg)`;
+  el.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg) rotateY(${S.sess.flip}deg)`;
+}
+const SWIPE_GO = 80;
+function setTips(dx) {
+  const n = $('#tipN'), p = $('#tipP');
+  if (!n) return;
+  const a = Math.min(1, Math.abs(dx) / SWIPE_GO);
+  n.style.opacity = dx < 0 ? a : 0;
+  p.style.opacity = dx > 0 ? a : 0;
+  n.classList.toggle('go', dx <= -SWIPE_GO);
+  p.classList.toggle('go', dx >= SWIPE_GO && S.sess.i > 0);
+}
+function flipCard() {
+  const s = S.sess, el = $('#c3d');
+  if (!el || s.lock || s.done) return;
+  el.classList.remove('enter', 'enter-r', 'enter-l');
+  el.style.transition = '';
+  if (s.side === 'front') { s.side = 'back'; s.flip = 180; s.seenBack = true; }
+  else { s.side = 'front'; s.flip = 0; }
+  setCardT(el, 0);
+  sound('flip'); buzz(8);
+  updateStudyUI();
 }
 function bindSwipe(el) {
   let sx = 0, sy = 0, dx = 0, t0 = 0, active = false, horiz = null;
   el.addEventListener('pointerdown', e => {
     if (e.target.closest('button') || S.sess.lock) return;
     active = true; horiz = null; sx = e.clientX; sy = e.clientY; dx = 0; t0 = performance.now();
-    el.classList.remove('enter');
+    el.classList.remove('enter', 'enter-r', 'enter-l');
     el.style.transition = 'none';
     try { el.setPointerCapture(e.pointerId); } catch (_) {}
   });
@@ -1094,42 +1252,84 @@ function bindSwipe(el) {
     const mx = e.clientX - sx, my = e.clientY - sy;
     if (horiz === null && (Math.abs(mx) > 6 || Math.abs(my) > 6)) horiz = Math.abs(mx) >= Math.abs(my);
     if (!horiz) return;
-    dx = mx; setCardT(el, dx);
+    dx = mx;
+    if (dx > 0 && S.sess.i === 0) dx = dx * 0.35;          // 最初のカードでは右に動きにくく
+    setCardT(el, dx); setTips(dx);
   });
   const end = () => {
     if (!active) return;
     active = false;
     const dt = performance.now() - t0, v = Math.abs(dx) / Math.max(dt, 1);
     el.style.transition = '';
-    if (horiz && (Math.abs(dx) > 70 || (v > 0.5 && Math.abs(dx) > 24))) commit(dx < 0 ? -1 : 1);
-    else if (horiz === null && dt < 350 && S.sess.side === 'front') commit(-1);
-    else setCardT(el, 0);
+    const fast = v > 0.55 && Math.abs(dx) > 30;
+    if (horiz && dx < 0 && (dx <= -SWIPE_GO || fast)) return goNext();
+    if (horiz && dx > 0 && S.sess.i > 0 && (dx >= SWIPE_GO || fast)) return goPrev();
+    if (horiz === null && dt < 400) { setTips(0); return flipCard(); }
+    setCardT(el, 0); setTips(0);
   };
   el.addEventListener('pointerup', end);
-  el.addEventListener('pointercancel', end);
+  el.addEventListener('pointercancel', () => {         // スクロールなどで中断されたときは裏返さない
+    if (!active) return;
+    active = false; el.style.transition = ''; setCardT(el, 0); setTips(0);
+  });
 }
-function commit(dir) {
-  const s = S.sess, el = $('#c3d');
-  if (!el || s.lock || s.done) return;
-  el.classList.remove('enter');
-  if (s.side === 'front') {
-    s.side = 'back'; s.flip = dir < 0 ? -180 : 180;
-    el.style.transition = '';
-    setCardT(el, 0);
-    sound('flip'); buzz(8);
-    updateStudyUI();
-  } else {
-    s.lock = true;
-    el.style.transition = 'transform .3s ease-in, opacity .3s';
-    el.style.transform = `translateX(${dir * 130}%) rotate(${dir * 14}deg) rotateY(${s.flip}deg)`;
-    el.style.opacity = '0';
-    sound('next');
-    const c = curCard();
+/* 今のカードの結果を記録（裏を見たカードだけ） */
+function settleCurrent() {
+  const s = S.sess, c = curCard();
+  if (!c) return;
+  const prev = s.answers[c.id];
+  if (!prev) {
+    if (!s.seenBack) return;
+    s.answers[c.id] = { weak: s.weak };
     record(c, s.weak);
-    s.answered++;
-    if (s.weak) { s.weakN++; s.weakIds.push(c.id); }
-    setTimeout(() => { s.i++; s.i >= s.ids.length ? finishStudy() : showCard(); }, 260);
+  } else if (s.weak && !prev.weak) {
+    prev.weak = true;
+    markWeakLater(c);
+  } else if (!s.weak && prev.weak) {
+    prev.weak = false;
+    unmarkWeakLater(c);
   }
+  const vals = Object.entries(s.answers);
+  s.answered = vals.length;
+  s.weakIds = vals.filter(([, a]) => a.weak).map(([id]) => id);
+  s.weakN = s.weakIds.length;
+}
+async function unmarkWeakLater(c) {
+  c.weak = false; c.streak = 0; c.box = 1; c.due = startOfDay(Date.now()) + INTERVALS[1] * DAY;
+  const L = S.log[dayKey()];
+  if (L && L.w > 0) { L.w--; L.c++; }
+  await DB.put('cards', c);
+  await saveMeta('log');
+}
+async function markWeakLater(c) {
+  c.weak = true; c.streak = 0; c.box = 0; c.due = startOfDay(Date.now()) + DAY;
+  const L = S.log[dayKey()];
+  if (L && L.c > 0) { L.c--; L.w++; }
+  await DB.put('cards', c);
+  await saveMeta('log');
+}
+function flyOut(dir, then) {
+  const s = S.sess, el = $('#c3d');
+  s.lock = true;
+  el.style.transition = 'transform .28s ease-in, opacity .28s';
+  el.style.transform = `translateX(${dir * 130}%) rotate(${dir * 12}deg) rotateY(${s.flip}deg)`;
+  el.style.opacity = '0';
+  setTimeout(() => { if (S.sess === s && !s.done && $('#stage')) then(); }, 230);
+}
+function goNext() {
+  const s = S.sess;
+  if (!$('#c3d') || s.lock || s.done) return;
+  settleCurrent();
+  sound('next'); buzz(6);
+  flyOut(-1, () => { s.i++; s.i >= s.ids.length ? finishStudy() : showCard('next'); });
+}
+function goPrev() {
+  const s = S.sess;
+  if (!$('#c3d') || s.lock || s.done) return;
+  if (s.i === 0) { const el = $('#c3d'); setCardT(el, 0); setTips(0); return toast('最初のカードです'); }
+  settleCurrent();
+  sound('flip'); buzz(6);
+  flyOut(1, () => { s.i--; showCard('prev'); });
 }
 async function record(c, weak) {
   if (!c) return;
@@ -1165,7 +1365,7 @@ function showResult(fresh) {
     <div class="res-planet ${up ? 'up' : ''}">${planetSVG(L.cur.key)}</div>
     ${up ? `<div class="lvup">LEVEL UP</div><div class="res-big">${esc(L.cur.name)}に到着！</div>` : `<div class="res-big">おつかれさま！</div>`}
     <div class="res-stats"><div><b>${s.answered}</b><span>解いた</span></div><div><b>${s.answered - s.weakN}</b><span>わかった</span></div><div class="w"><b>${s.weakN}</b><span>苦手</span></div></div>
-    <div class="res-lv">Lv ${L.lv} ${esc(L.cur.name)} ・ ${L.next ? `${esc(L.next.name)}まで あと ${L.remain}問` : '最高レベル'}</div>
+    <div class="res-lv">Lv ${L.lv} ${esc(L.cur.name)} ・ ${L.next ? `次の星まで あと ${L.remain}問` : '最高レベル'}</div>
     <div class="bar"><i style="width:${L.pct}%"></i></div>
   </div>`;
   $('#sact').innerHTML = (s.weakN ? `<button class="btn" data-act="againWeak">苦手を復習</button>` : '') + `<button class="btn primary" data-act="leaveStudy">終わる</button>`;
@@ -1245,8 +1445,8 @@ function viewSettings() {
       ${'vibrate' in navigator ? `<button class="item" data-act="tog" data-k="vibe">振動<span class="sw ${s.vibe ? 'on' : ''}"></span></button>` : ''}
     </div>
     <div class="sec-label">専用プリント</div>
-    <div class="list"><a class="item" href="print.html">${ic('print')}専用プリントを印刷する${chev}</a></div>
-    <p class="note">A4の表に手書きして、スキャンしたPDFを「プリントから」で読み込むと、1行が1枚のカードになります。</p>
+    <div class="list"><button class="item" data-act="printSheet">${ic('print')}専用プリント（PDF）を保存${chev}</button></div>
+    <p class="note">A4・1枚のPDFです。「ファイル」に保存して、家のプリンターやコンビニで<b>倍率100%</b>で印刷してください。手書きしてスキャンしたPDFを「プリントから」で読み込むと、1行が1枚のカードになります。</p>
     <div class="sec-label">データ</div>
     <div class="list">
       <button class="item" data-act="export">${ic('download')}学習データを書き出す${chev}</button>
@@ -1274,9 +1474,9 @@ function showHowto() {
   openSheet(`<h2>使い方</h2><ol class="steps">
     <li><b>フォルダを作る</b><br>教科やテーマごとに分けます（例：古文単語、英単語）。</li>
     <li><b>カードを作る</b><br>「自分で書く」で入力するか、専用プリントに手書きしてスキャンしたPDFを「プリントから」で読み込みます。</li>
-    <li><b>表を見て、左右にスワイプ</b><br>カードがくるっと裏返って答えが出ます。</li>
+    <li><b>カードをタップで裏返す</b><br>答えが出ます。<b>左へスワイプで次のカード</b>、右へスワイプで前のカードに戻ります。</li>
     <li><b>わからなかったら「苦手」</b><br>裏の「苦手」ボタンを押すと、苦手な問題に入ります。続けてわかれば卒業です。</li>
-    <li><b>解くほどレベルアップ</b><br>地球を出発して、月・金星・火星…と遠くの星へ進みます。</li>
+    <li><b>解くほどレベルアップ</b><br>地球を出発して、遠くの星へ進みます。次はどの星かはお楽しみに。</li>
     <li><b>ときどきバックアップ</b><br>データはこの端末の中だけにあります。設定の「学習データを書き出す」で保存しておきましょう。</li>
   </ol><button class="btn primary block" data-x="ok">はじめる</button>`,
     el => $('[data-x=ok]', el).onclick = () => closeSheet(),
@@ -1294,13 +1494,40 @@ function showOffline() {
 }
 function showLevels() {
   const L = levelInfo();
-  openSheet(`<h2>星の旅</h2><p class="p">問題を解くほど、地球から遠くの星へ進みます。いま <b>${S.stats.xp}</b>問。</p>
-    <div class="list lvlist">${LEVELS.map((l, i) => {
-      const reached = S.stats.xp >= l.need, cur = i + 1 === L.lv;
-      return `<div class="item ${reached ? '' : 'lock'} ${cur ? 'cur' : ''}"><span class="pl">${planetSVG(l.key)}</span>
+  const reached = LEVELS.slice(0, L.lv);
+  const mystery = `<span class="pl mystery"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1A1430"/><g fill="#fff" opacity=".6"><circle cx="18" cy="22" r="1"/><circle cx="80" cy="16" r="1.2"/><circle cx="84" cy="74" r=".9"/><circle cx="14" cy="80" r=".8"/></g><circle cx="50" cy="50" r="28" fill="none" stroke="#8C7BD9" stroke-width="2" stroke-dasharray="3 5" opacity=".8"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="700" fill="#B9ADF2" font-family="sans-serif">?</text></svg></span>`;
+  openSheet(`<h2>星の旅</h2><p class="p">問題を解くほど、地球から遠くの星へ進みます。次はどんな星にたどり着くかは、着いてからのお楽しみ。いま <b>${S.stats.xp}</b>問。</p>
+    <div class="list lvlist">${L.next ? `<div class="item lock-next">${mystery}<span><div class="nm"><small>Lv ${L.lv + 1}</small>？？？</div><div class="ds">まだ見ぬ星</div></span><span class="val">あと ${L.remain}問</span></div>` : ''}${reached.map((l, i) => {
+      const cur = i + 1 === L.lv;
+      return `<div class="item ${cur ? 'cur' : ''}"><span class="pl">${planetSVG(l.key)}</span>
         <span><div class="nm"><small>Lv ${i + 1}</small>${esc(l.name)}</div><div class="ds">${esc(l.dist)}</div></span>
-        <span class="val">${cur ? 'いまここ' : reached ? ic('check') : `${l.need}問`}</span></div>`;
-    }).join('')}</div>`);
+        <span class="val">${cur ? 'いまここ' : ic('check')}</span></div>`;
+    }).reverse().join('')}</div>`);
+}
+
+
+/* ---------- 専用プリント（PDF） ---------- */
+const PRINT_PDF = 'print-sheet.pdf', PRINT_NAME = '単語カード_専用プリント.pdf';
+let printFile = null;
+async function loadPrintFile() {
+  if (!printFile) {
+    const r = await fetch(PRINT_PDF);
+    if (!r.ok) throw new Error('pdf');
+    printFile = new File([await r.blob()], PRINT_NAME, { type: 'application/pdf' });
+  }
+  return printFile;
+}
+async function savePrintSheet() {
+  let f;
+  try { f = await loadPrintFile(); } catch (e) { return toast('PDFを読み込めませんでした'); }
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      await navigator.share({ files: [f], title: PRINT_NAME });
+      return;
+    }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  downloadFile(f);
+  toast('専用プリントのPDFを保存しました');
 }
 
 /* ---------- バックアップ ---------- */
@@ -1326,7 +1553,7 @@ async function exportFlow() {
     <p class="p">フォルダ ${S.folders.length}・カード ${S.cards.length}枚（${fmtSize(file.size)}）</p>
     <button class="btn primary block" id="bkSave">${ic('download')}「${esc(BACKUP_NAME)}」を保存</button>
     <p class="note">毎回同じファイル名です。前回と同じ場所（「ファイル」アプリの同じフォルダなど）に保存して、「置き換える」を選んでください。パソコンの Chrome / Edge では、2回目から同じファイルに自動で上書きします。</p>`,
-    el => { $('#bkSave', el).onclick = () => saveBackupFile(file); });
+    el => { const b = $('#bkSave', el); b.onclick = () => { if (b.disabled) return; b.disabled = true; saveBackupFile(file).finally(() => { b.disabled = false; }); }; });
 }
 async function markBackedUp(msg) {
   S.lastBackup = Date.now(); await saveMeta('lastBackup');
@@ -1375,17 +1602,20 @@ function importFlow() {
     if (!f) return;
     let d;
     try { d = JSON.parse(await f.text()); } catch (e) { return toast('ファイルを読み込めませんでした'); }
-    if (!d || d.app !== 'tangocard' || !Array.isArray(d.cards)) return toast('単語カードのバックアップではないようです');
+    if (!d || d.app !== 'tangocard' || !Array.isArray(d.cards) || !Array.isArray(d.folders)) return toast('単語カードのバックアップではないようです');
     const ok = await ask('バックアップを読み込む', `フォルダ ${d.folders.length}・カード ${d.cards.length}枚 のデータで、いまのデータを置き換えます。いまのデータは消えます。`, '置き換える', true);
     if (!ok) return;
     toast('読み込んでいます…');
+    let imgs;
+    try { imgs = Object.entries(d.images || {}).map(([id, u]) => ({ id, blob: dataURLToBlob(u) })); }
+    catch (e) { return toast('ファイルが壊れているようです。読み込みをやめました'); }
+    S.sess = null; clearScan(); S.scan = null;
     await DB.clear(['folders', 'cards', 'images']);
     const metaKeep = ['backupHandle', 'onboarded'];
     const metas = (await DB.all('meta')).filter(m => !metaKeep.includes(m.key));
     if (metas.length) await DB.del('meta', ...metas.map(m => m.key));
     await DB.put('folders', ...d.folders);
     if (d.cards.length) await DB.put('cards', ...d.cards);
-    const imgs = Object.entries(d.images || {}).map(([id, u]) => ({ id, blob: dataURLToBlob(u) }));
     for (let i = 0; i < imgs.length; i += 50) await DB.put('images', ...imgs.slice(i, i + 50));
     const m = d.meta || {};
     await DB.put('meta', ...['settings', 'stats', 'log', 'daily'].filter(k => m[k]).map(k => ({ key: k, value: m[k] })));
@@ -1418,7 +1648,7 @@ function viewScan(fid) {
   if (sc.busy) return head + `<div class="card busy"><span class="spin"></span><span id="scMsg">${esc(sc.msg)}</span></div>`;
   if (!sc.pages) {
     return head + `<ol class="steps">
-        <li><b>専用プリントを印刷</b>（A4）<br><a href="print.html">→ 専用プリントをひらく</a></li>
+        <li><b>専用プリントを印刷</b>（A4・倍率100%）<br><button class="mini" data-act="printSheet" style="margin-top:6px">${ic('download')}専用プリントのPDFを保存</button></li>
         <li>左に<b>表（問題）</b>、右に<b>裏（答え）</b>を手書き</li>
         <li>家で<b>スキャンしてPDF</b>に（写真でもOK）</li>
         <li>下のボタンでPDFを選ぶと、<b>1行が1枚のカード</b>になります</li></ol>
@@ -1439,9 +1669,9 @@ function viewScan(fid) {
     `<div class="sticky-bottom"><button class="btn" data-act="scanReset">やり直す</button>
       <button class="btn primary" data-act="scanAdd" ${n ? '' : 'disabled'}>${n}枚を追加</button></div>`;
 }
-function scanMsg(m) { S.scan.msg = m; const el = $('#scMsg'); if (el) el.textContent = m; }
 async function processScanFiles(files) {
   const sc = S.scan;
+  const scanMsg = m => { sc.msg = m; const el = $('#scMsg'); if (el && S.scan === sc) el.textContent = m; };
   sc.busy = true; sc.msg = '読み込んでいます…'; render();
   const pages = [];
   try {
@@ -1451,6 +1681,7 @@ async function processScanFiles(files) {
         const pdfjs = await getPdfjs();
         const doc = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
         for (let p = 1; p <= doc.numPages; p++) {
+          if (S.scan !== sc) break;                 // 途中でもどったときはやめる
           scanMsg(`${files.length > 1 ? file.name + ' の ' : ''}${p} / ${doc.numPages}ページを読み取り中…`);
           const page = await doc.getPage(p);
           const vp1 = page.getViewport({ scale: 1 });
@@ -1479,12 +1710,13 @@ async function processScanFiles(files) {
       await sleep(0);
     }
     sc.pages = pages;
+    if (S.scan !== sc) pages.forEach(p => p.rows.forEach(r => { URL.revokeObjectURL(r.front.url); if (r.back) URL.revokeObjectURL(r.back.url); }));
   } catch (e) {
     console.error(e);
     toast('読み取れませんでした。PDFか画像を選んでください');
   }
   sc.busy = false;
-  render();
+  if (S.scan === sc && route().name === 'scan') render();
 }
 function otsu(g) {
   const h = new Float64Array(256);
@@ -1733,20 +1965,24 @@ const ACT = {
   bulk() {
     const fid = S.ui.folderId;
     openSheet(`<h2>まとめて入力</h2>
-      <p class="p">1行に1枚。表と裏のあいだを「タブ」「：」「,」のどれかで区切ります。ChatGPT などで作った一覧の貼り付けにも使えます。</p>
-      <div class="field"><textarea id="bk" rows="8" placeholder="あはれ：しみじみとした趣がある&#10;をかし：趣がある"></textarea></div>
-      <button class="btn primary block" id="bkGo">追加する</button>`, el => {
-      $('#bkGo', el).onclick = async () => {
+      <p class="p">1行に1枚。表と裏のあいだを<b>全角スペース（　）</b>で区切ります。全角スペースのない行は、表だけのカードになります。</p>
+      <div class="field"><textarea id="bk" rows="8" placeholder="あはれ　しみじみとした趣がある&#10;をかし　趣がある"></textarea></div>
+      <div class="row2"><button class="btn" id="bkNo">キャンセル</button><button class="btn primary" id="bkGo">追加する</button></div>`, el => {
+      $('#bkGo', el).onclick = async e => {
+        const btn = e.currentTarget;
         const list = parseLines($('#bk', el).value);
         if (!list.length) return toast('追加するカードがありません');
+        if (btn.disabled) return;
+        btn.disabled = true;
         let o = nextOrder(fid);
         const cards = list.map(([a, b]) => newCard(fid, { fText: a, bText: b, order: o++ }));
         await DB.put('cards', ...cards);
         S.cards.push(...cards);
         closeSheet(); toast(`${cards.length}枚を追加しました`); render();
       };
+      $('#bkNo', el).onclick = () => closeSheet();
       setTimeout(() => $('#bk', el).focus(), 80);
-    });
+    }, null, { modal: true });
   },
   cardTap(el) {
     const id = el.dataset.id;
@@ -1804,7 +2040,7 @@ const ACT = {
         <button class="item" data-x="rename">${ic('pencil')}名前を変更</button>
         ${i > 0 ? `<button class="item" data-x="up">${ic('up')}上に移動</button>` : ''}
         ${i < S.folders.length - 1 ? `<button class="item" data-x="down">${ic('down')}下に移動</button>` : ''}
-        <a class="item" href="print.html">${ic('print')}専用プリントを印刷</a>
+        <button class="item" data-act="printSheet">${ic('print')}専用プリント（PDF）を保存</button>
       </div>
       <div class="list"><button class="item danger" data-x="del">このフォルダを削除</button></div>`, sh => sh.addEventListener('click', async e => {
       const b = e.target.closest('[data-x]');
@@ -1827,16 +2063,17 @@ const ACT = {
       }
     }));
   },
-  reveal() { commit(-1); },
-  nextCard() { commit(-1); },
   toggleWeak() {
     const s = S.sess;
+    if (!s || s.done || s.lock) return;
     s.weak = !s.weak;
     if (s.weak) { sound('weak'); buzz(15); }
     updateStudyUI();
   },
   quitStudy() {
     const s = S.sess;
+    if (!s) return;
+    if (!s.done) settleCurrent();
     if (!s.done && s.answered > 0) return finishStudy();
     ACT.leaveStudy();
   },
@@ -1874,10 +2111,12 @@ const ACT = {
     if (v == null) return;
     S.settings.newPerDay = v; await saveMeta('settings'); render();
   },
+  printSheet: savePrintSheet,
   export: exportFlow,
   import: importFlow,
   async wipe() {
     if (!(await ask('データを全部削除', 'フォルダ・カード・記録・レベルをすべて削除します。元に戻せません。先にバックアップを書き出すのがおすすめです。', '全部削除する', true))) return;
+    S.sess = null; clearScan(); S.scan = null;
     await DB.clear(['folders', 'cards', 'images', 'meta']);
     urlCache.forEach(u => URL.revokeObjectURL(u)); urlCache.clear();
     await loadState();
@@ -1896,8 +2135,10 @@ const ACT = {
     const y = window.scrollY; render(); window.scrollTo(0, y);
   },
   scanReset() { clearScan(); S.scan.pages = null; render(); },
-  async scanAdd() {
+  async scanAdd(el) {
     const sc = S.scan, fid = sc.folderId;
+    if (sc.adding) return;
+    sc.adding = true; el.disabled = true;
     const rows = sc.pages.flatMap(p => p.rows).filter(r => r.on);
     if (!rows.length) return;
     let o = nextOrder(fid);
@@ -1923,18 +2164,126 @@ document.addEventListener('click', e => {
   const fn = ACT[el.dataset.act];
   if (fn) { e.preventDefault(); fn(el, e); }
 });
+
+/* ---------- つまんで並び替え ---------- */
+document.addEventListener('pointerdown', e => {
+  const grip = e.target.closest('.grip');
+  if (!grip || !S.ui.sort) return;
+  const row = grip.closest('.crow'), list = row.parentElement;
+  const rows = [...list.querySelectorAll('.crow')];
+  const from = rows.indexOf(row);
+  if (from < 0) return;
+  e.preventDefault();
+  const tops = rows.map(r => r.getBoundingClientRect().top + window.scrollY);
+  const hs = rows.map(r => r.getBoundingClientRect().height);
+  const h = hs[from];
+  const y0 = e.clientY, sc0 = window.scrollY;
+  let lastY = e.clientY, to = from, raf = 0, done = false;
+  row.classList.add('dragging'); list.classList.add('drag-on');
+  rows.forEach(r => { if (r !== row) r.style.transition = 'transform .2s cubic-bezier(.2,.8,.2,1)'; });
+  row.style.transition = 'none';
+  buzz(10);
+  try { grip.setPointerCapture(e.pointerId); } catch (_) {}
+  const update = () => {
+    const dy = lastY - y0 + (window.scrollY - sc0);
+    row.style.transform = `translateY(${dy}px) scale(1.01)`;
+    const mid = tops[from] + h / 2 + dy;
+    to = from;
+    for (let j = 0; j < rows.length; j++) {
+      if (j === from) continue;
+      const m = tops[j] + hs[j] / 2;
+      if (j > from && mid > m) to = Math.max(to, j);
+      if (j < from && mid < m) to = Math.min(to, j);
+    }
+    rows.forEach((r, j) => {
+      if (j === from) return;
+      const shift = (from < j && j <= to) ? -h : (to <= j && j < from) ? h : 0;
+      r.style.transform = shift ? `translateY(${shift}px)` : '';
+    });
+  };
+  const loop = () => {
+    if (done) return;
+    const edge = 90;
+    const v = lastY < edge ? -(edge - lastY) / 6 : lastY > innerHeight - edge ? (lastY - (innerHeight - edge)) / 6 : 0;
+    if (v) { window.scrollBy(0, v); update(); }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  const move = ev => { lastY = ev.clientY; update(); };
+  const up = async () => {
+    done = true; cancelAnimationFrame(raf);
+    grip.removeEventListener('pointermove', move);
+    grip.removeEventListener('pointerup', up);
+    grip.removeEventListener('pointercancel', up);
+    list.classList.remove('drag-on');
+    if (to !== from) {
+      const cs = folderCards(S.ui.folderId);
+      const [m] = cs.splice(from, 1);
+      cs.splice(to, 0, m);
+      cs.forEach((c, k) => c.order = k + 1);
+      buzz(8);
+      await DB.put('cards', ...cs);
+    }
+    render();
+  };
+  grip.addEventListener('pointermove', move);
+  grip.addEventListener('pointerup', up);
+  grip.addEventListener('pointercancel', up);
+});
+
+/* 押した感：指が触れた瞬間に .is-pressed をつけ、短いタップでも少しのあいだ見えるようにする */
+(() => {
+  const SEL = 'button,a[href],label.mini,label.pick-big,[role=button],.day';
+  let cur = null, t0 = 0;
+  const release = () => {
+    if (!cur) return;
+    const el = cur; cur = null;
+    setTimeout(() => el.classList.remove('is-pressed'), Math.max(0, 110 - (performance.now() - t0)));
+  };
+  document.addEventListener('pointerdown', e => {
+    const el = e.target.closest(SEL);
+    if (!el || el.disabled || el.closest('.c3d') && !el.closest('.weak-btn') || el.classList.contains('grip')) return;
+    cur = el; t0 = performance.now();
+    el.classList.add('is-pressed');
+  }, { passive: true });
+  document.addEventListener('pointerup', release, { passive: true });
+  document.addEventListener('pointercancel', release, { passive: true });
+  document.addEventListener('scroll', () => { if (cur) { cur.classList.remove('is-pressed'); cur = null; } }, { passive: true, capture: true });
+  document.addEventListener('touchstart', () => {}, { passive: true });   // iOS で :active を有効にする
+})();
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('[data-change=scanFile]') && t.files.length) processScanFiles([...t.files]);
-  if (t.matches('[data-change=scanFolder]')) { S.scan.folderId = t.value; if (S.scan.pages) render(); }
+  if (t.matches('[data-change=scanFolder]') && S.scan) { S.scan.folderId = t.value; if (S.scan.pages) render(); }
 });
 document.addEventListener('keydown', e => {
   if (route().name !== 'study' || !S.sess || S.sess.done || $('.sheet')) return;
-  if (e.key === 'ArrowLeft') commit(-1);
-  else if (e.key === 'ArrowRight') commit(1);
-  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); commit(-1); }
+  if (e.key === 'ArrowLeft') goNext();
+  else if (e.key === 'ArrowRight') goPrev();
+  else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
   else if ((e.key === 'f' || e.key === 'ArrowDown') && S.sess.side === 'back') ACT.toggleWeak();
 });
+
+/* キーボードが出ても、シートが隠れないように表示範囲を追いかける */
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const fit = () => {
+    document.documentElement.style.setProperty('--vv-h', vv.height + 'px');
+    document.documentElement.style.setProperty('--vv-top', vv.offsetTop + 'px');
+  };
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
+}
+
+window.addEventListener('unhandledrejection', e => {
+  const n = e.reason && e.reason.name;
+  if (n === 'QuotaExceededError') toast('端末の空き容量が足りず、保存できませんでした');
+  else if (n && /Error$/.test(n) && n !== 'AbortError' && n !== 'NotAllowedError') toast('保存中にエラーが起きました。もう一度お試しください');
+});
+/* アプリに戻ってきたとき、日付や今日の問題数を新しくする */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && booted && ['home', 'records', 'folders'].includes(route().name) && !$('.sheet')) render();
+});
+let booted = false;
 
 /* =========================================================
    起動
@@ -1950,8 +2299,10 @@ document.addEventListener('keydown', e => {
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if (route().name === 'study' || route().name === 'scan') history.replaceState(null, '', '#/home');
+  booted = true;
   render();
   if (!S.onboarded) setTimeout(showHowto, 400);
+  setTimeout(() => loadPrintFile().catch(() => {}), 1500);   // 共有シートをすぐ出せるよう先に読み込む
 })();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
