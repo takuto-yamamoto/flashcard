@@ -119,10 +119,12 @@ body.hide-tab #tabbar{display:none}
 .lv b{font-size:40px;font-weight:300;line-height:1;margin-top:2px;font-variant-numeric:tabular-nums}
 .lv-mid{flex:1;min-width:0}
 .lv-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:18px;letter-spacing:.04em}
+.lv-name em{font-style:normal;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lv-name span{font-weight:600;font-size:12px;opacity:.75;white-space:nowrap;letter-spacing:.02em}
 .lv-mid .bar{margin-top:10px;background:rgba(255,255,255,.2)}
 .lv-mid .bar i{background:#fff}
-.lv-dist{font-size:11.5px;opacity:.7;margin-top:8px;letter-spacing:.04em}
+.lv-dist{font-size:11.5px;opacity:.75;margin-top:8px;letter-spacing:.04em;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
+.lv-dist span:first-child{overflow:hidden;text-overflow:ellipsis}
 .avatar{width:68px;height:68px;border-radius:50%;padding:3px;border:1.5px solid rgba(255,255,255,.45);flex:none;box-shadow:0 10px 24px -8px rgba(10,0,40,.6)}
 .avatar svg{width:100%;height:100%;display:block;border-radius:50%}
 .modes{padding:6px 0}
@@ -242,7 +244,7 @@ body.hide-tab #tabbar{display:none}
 .field{background:var(--surface);border-radius:var(--r-sm);padding:12px 16px 13px;border:1px solid var(--hair);box-shadow:var(--sh);margin-bottom:10px;transition:box-shadow .15s,border-color .15s}
 .field:focus-within{border-color:rgba(91,63,208,.45);box-shadow:0 0 0 4px rgba(91,63,208,.1)}
 .field > label{display:block;font-size:11.5px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin-bottom:4px}
-.field textarea,.field input[type=text],.field select{width:100%;border:0;outline:0;background:transparent;font-size:16.5px;resize:none;padding:0}
+.field textarea,.field input[type=password],.field input[type=text],.field select{width:100%;border:0;outline:0;background:transparent;font-size:16.5px;resize:none;padding:0}
 .field textarea{min-height:54px;font-family:var(--mincho);line-height:1.7}
 .field select{-webkit-appearance:none;appearance:none;font-weight:700}
 .field ::placeholder{color:var(--faint)}
@@ -286,7 +288,7 @@ body.hide-tab #tabbar{display:none}
 .study > .bar{flex:none;margin:6px 4px 0;height:4px}
 .stage{flex:1;position:relative;perspective:1600px;margin:24px 4px 18px;min-height:0}
 .deck{position:absolute;inset:16px 14px -10px;background:var(--surface);border-radius:28px;border:1px solid var(--hair);opacity:.75}
-.c3d{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,.8,.24,1);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.c3d{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,.8,.24,1);touch-action:none;will-change:transform;user-select:none;-webkit-user-select:none;cursor:grab}
 .c3d.enter{animation:enter .36s var(--ease)}
 @keyframes enter{from{opacity:0;transform:translateY(16px) scale(.96)}}
 .c3d.enter-r{animation:enterR .34s var(--ease)}
@@ -320,11 +322,11 @@ body.hide-tab #tabbar{display:none}
 .tag.g{background:var(--ac);color:#fff}
 .tags .fname,.tags .q{font-size:12px;color:var(--faint);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:right;letter-spacing:.04em}
 .tags .q{font-family:var(--mincho);font-weight:600;font-size:13px;color:var(--sub)}
-.fbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:auto;text-align:center;padding:10px 4px;min-height:0}
-.fbody img{mix-blend-mode:multiply;max-width:100%;max-height:100%;object-fit:contain;pointer-events:none}
+.fbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;text-align:center;padding:10px 4px;min-height:0}
+.fbody img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;pointer-events:none}
 .txt{text-wrap:balance;line-break:strict;font-family:var(--mincho);font-size:clamp(30px,9.5vw,46px);line-height:1.5;white-space:pre-wrap;word-break:break-word;font-weight:600;letter-spacing:.06em;font-feature-settings:normal}
 .txt.mid{font-size:clamp(22px,6.4vw,30px);letter-spacing:.04em}
-.txt.long{font-size:18.5px;text-align:left;font-weight:500;line-height:1.9;letter-spacing:.02em}
+.txt.long{font-size:clamp(15px,4.6vw,18.5px);text-align:left;font-weight:500;line-height:1.9;letter-spacing:.02em}
 .none-face{color:var(--faint);font-size:14px}
 .weak-mark{position:absolute;right:20px;bottom:18px;display:flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--red);letter-spacing:.06em}
 .weak-mark .i{width:14px;height:14px}
@@ -429,6 +431,229 @@ button,a,label,[role=button]{-webkit-touch-callout:none}
   :is(.item,.mode,.crow,.srow,.folder-link):hover{background-color:#FAF9FD}
   :is(.btn,.round-btn,.chip,.add):not(.primary):hover{background-color:#FBFAFE}
 }
+
+/* 縦揺れ止め */
+html{overscroll-behavior:none}
+body.lock{position:fixed;inset:0;overflow:hidden;width:100%}
+.stage,.study{touch-action:none}
+.c3d.dragging .face{box-shadow:0 10px 24px -12px rgba(45,30,120,.3)}
+.c3d.dragging{transition:none!important}
+
+/* ---------- 惑星カード ---------- */
+.pcard{--fr:linear-gradient(160deg,#E2E0E8,#BDBAC6);position:relative;width:272px;border-radius:20px;padding:6px;background:var(--fr);box-shadow:0 26px 50px -20px rgba(20,10,60,.55);text-align:left;color:var(--ink);overflow:hidden}
+.pc-in{background:#fff;border-radius:15px;padding:11px 12px 10px;position:relative}
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.pc-head b{min-width:0;font-size:14.5px;font-weight:700;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#fff;padding:2px 8px;border-radius:6px;background:#9A97A4}
+.pc-art{position:relative;width:100%;border-radius:11px;overflow:hidden;aspect-ratio:1/1;background:#0E1527}
+.pc-art svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pc-new{position:absolute;top:8px;right:8px;font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--ac);padding:3px 8px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.3);animation:newpop .5s .5s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes newpop{from{transform:scale(0) rotate(-20deg)}}
+.pc-type{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink2);margin:9px 2px 2px;letter-spacing:.04em}
+.pc-type span{font-weight:500;color:var(--sub);font-size:10.5px}
+.pc-desc{font-size:11px;line-height:1.65;color:var(--sub);margin:3px 2px 8px;min-height:36px;font-feature-settings:normal}
+.pc-stat{display:flex;align-items:flex-end;justify-content:space-between;border-top:1px solid var(--line);padding:8px 2px 2px}
+.pc-stat span{font-size:9.5px;color:var(--sub);line-height:1.35;letter-spacing:.04em}
+.pc-stat b{font-size:26px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.pc-stat small{font-size:11px;font-weight:700;margin-left:2px;letter-spacing:.02em}
+.pc-foot{display:flex;justify-content:space-between;font-size:8.5px;color:var(--faint);margin-top:8px;letter-spacing:.06em}
+.r-R{--fr:linear-gradient(160deg,#9CC6FF,#3F7FE0)} .r-R .rb{background:#3F7FE0}
+.r-SR{--fr:linear-gradient(160deg,#C9B2FF,#6A43E0)} .r-SR .rb{background:#6A43E0}
+.r-SSR{--fr:linear-gradient(135deg,#FFE7A3,#E0A630 30%,#FFF4C8 52%,#C98A1A 75%,#FFE08A)} .r-SSR .rb{background:linear-gradient(135deg,#F2C14E,#C98A1A)}
+.r-UR{--fr:linear-gradient(135deg,#FFB3CF,#E5487A 30%,#FFD9E7 52%,#B83266 75%,#FFA7C6)} .r-UR .rb{background:linear-gradient(135deg,#FF6E9B,#B83266)}
+.r-LR{--fr:conic-gradient(from var(--hue,0deg),#FF5E7E,#FFB347,#FFE066,#5FE08A,#4FC3F7,#9B7BFF,#FF8AD8,#FF5E7E)} .r-LR .rb{background:linear-gradient(90deg,#FF5E7E,#FFB347,#5FE08A,#4FC3F7,#9B7BFF)}
+.r-home{--fr:linear-gradient(160deg,#9FD8C4,#3C8E7A)} .r-home .rb{background:#3C8E7A}
+.r-LR{animation:lrspin 4s linear infinite}
+@property --hue{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes lrspin{to{--hue:360deg}}
+.pc-holo{position:absolute;inset:0;pointer-events:none;border-radius:20px;mix-blend-mode:soft-light;opacity:.55;
+  background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.9) 38%,rgba(255,120,210,.6) 44%,rgba(120,220,255,.6) 50%,rgba(255,240,120,.6) 56%,transparent 68%);background-size:260% 260%;animation:holo 3.2s ease-in-out infinite}
+.r-SSR .pc-holo{opacity:.35}
+.r-LR .pc-holo{opacity:.8}
+@keyframes holo{0%{background-position:100% 100%}50%{background-position:0% 0%}100%{background-position:100% 100%}}
+.pcard.pc-mini{width:100%;padding:4px;border-radius:14px}
+.pcard.pc-mini .pc-in{padding:6px 6px 6px;border-radius:11px}
+.pcard.pc-mini .pc-head{margin-bottom:5px}
+.pcard.pc-mini .pc-head b{font-size:10.5px}
+.pcard.pc-mini .rb{font-size:8.5px;padding:1px 5px;border-radius:4px}
+.pcard.pc-mini .pc-art{border-radius:8px}
+.pcard.pc-mini .pc-holo{border-radius:14px}
+.pcard.pc-mini .pc-holo{animation:none;background-position:30% 30%}
+.pcard.pc-mini.r-LR{animation:none}
+.pcard.pc-mini{box-shadow:0 8px 18px -10px rgba(20,10,60,.4)}
+
+/* ---------- ホームのパック ---------- */
+.pack-row{display:flex;align-items:center;gap:14px;width:100%;padding:12px 18px;position:relative;background:linear-gradient(90deg,rgba(91,63,208,.08),rgba(123,94,242,.02));border-bottom:1px solid var(--line)}
+.pr-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#7B5EF2,#4529B0);box-shadow:0 0 0 0 rgba(123,94,242,.6);animation:prpulse 1.8s infinite;flex:none}
+.pr-ic .i{width:21px;height:21px}
+@keyframes prpulse{0%{box-shadow:0 0 0 0 rgba(123,94,242,.55)}70%{box-shadow:0 0 0 12px rgba(123,94,242,0)}100%{box-shadow:0 0 0 0 rgba(123,94,242,0)}}
+.pr-t{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.pr-t b{font-size:16px;font-weight:700;letter-spacing:.03em}
+.pr-t small{font-size:12px;color:var(--ac);font-weight:700}
+.pr-n{font-size:24px;font-weight:300;color:var(--ac);font-variant-numeric:tabular-nums}
+.z-sum + .z-rar + .pack-row,.planet-sheet + .pack-row{border-radius:var(--r);border:1px solid var(--hair);background:var(--surface);box-shadow:var(--sh);margin-bottom:16px}
+.avatar{position:relative}
+.av-badge{position:absolute;right:-6px;top:-6px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#FF5C8A;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 10px -2px rgba(255,92,138,.7);border:2px solid #fff;animation:badgeb 1.6s ease-in-out infinite}
+@keyframes badgeb{50%{transform:scale(1.12)}}
+
+/* ---------- 星図鑑 ---------- */
+.z-sum{display:flex;gap:10px;margin:-6px 0 12px}
+.z-sum div{flex:1;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh);border-radius:18px;padding:12px 16px}
+.z-sum b{display:block;font-size:22px;font-weight:600}
+.z-sum span{font-size:11.5px;color:var(--sub)}
+.z-rar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.rb2{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.05em;padding:4px 9px;border-radius:8px;color:#fff;background:#9A97A4}
+.rb2 b{font-weight:600;opacity:.9}
+.rb2.r-R{background:#3F7FE0}.rb2.r-SR{background:#6A43E0}.rb2.r-SSR{background:linear-gradient(135deg,#F2C14E,#C98A1A)}.rb2.r-UR{background:linear-gradient(135deg,#FF6E9B,#B83266)}
+.rb2.r-LR{background:linear-gradient(90deg,#FF5E7E,#FFB347,#5FE08A,#4FC3F7,#9B7BFF)}
+.z-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.z-item{position:relative;min-width:0;transition:transform .14s var(--ease)}
+.z-item.is-pressed{transform:scale(.95)}
+.z-cur{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font-size:10px;font-weight:800;color:#fff;background:var(--ac);padding:2px 8px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(91,63,208,.8)}
+.z-item.cur .pcard{outline:2px solid var(--ac);outline-offset:2px}
+.z-rates{margin:26px 4px 0;font-size:12.5px;color:var(--sub);line-height:1.8}
+.z-rates summary{font-weight:700;color:var(--ink2);cursor:pointer;margin-bottom:6px}
+.z-rates p{margin:6px 0;font-feature-settings:normal}
+.planet-sheet{display:flex;justify-content:center;padding:6px 0 4px}
+
+/* ---------- ガチャ画面 ---------- */
+.gacha{position:fixed;inset:0;overflow:hidden;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(120% 80% at 50% 38%,#2C1B63 0%,#140D33 45%,#07061A 100%)}
+.g-stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;animation:twinkle 4s ease-in-out infinite}
+.g-stars.s2{animation-delay:-2s;animation-duration:3s}
+@keyframes twinkle{50%{opacity:.35}}
+.g-top{position:absolute;left:0;right:0;top:calc(var(--safe-t) + 10px);display:flex;align-items:center;gap:10px;padding:0 16px;z-index:5}
+.g-x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+.g-x .i{width:19px;height:19px}
+.g-ttl{flex:1;text-align:center;font-size:13px;font-weight:700;letter-spacing:.08em;opacity:.85}
+.g-cnt{min-width:40px;text-align:right;font-size:13px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
+.g-stage{--tc:#fff;position:absolute;left:0;right:0;top:calc(var(--safe-t) + 60px);bottom:calc(var(--safe-b) + 150px);display:grid;place-items:center}
+.g-aura{position:absolute;width:520px;height:520px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,var(--tc) 0%,transparent 60%);
+  background:radial-gradient(circle,var(--tc) 0%,color-mix(in srgb,var(--tc) 40%,transparent) 22%,transparent 60%);opacity:.18;transition:opacity .35s,background .35s;pointer-events:none}
+.g-stage[data-tier="1"] .g-aura{opacity:.4}
+.g-stage[data-tier="2"] .g-aura{opacity:.55}
+.g-stage[data-tier="3"] .g-aura{opacity:.7}
+.g-stage[data-tier="4"] .g-aura{opacity:.8}
+.g-stage[data-tier="5"] .g-aura{opacity:.9;background:radial-gradient(circle,#fff 0%,rgba(255,170,220,.6) 18%,rgba(140,180,255,.35) 34%,transparent 62%)}
+.g-aura.soft{opacity:.35!important}
+.g-aura.pulse{animation:apulse .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes apulse{from{transform:translate(-50%,-50%) scale(1.35)}}
+.g-rays{position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .5s;will-change:transform;
+  background:repeating-conic-gradient(from 0deg,var(--tc) 0deg 6deg,transparent 6deg 18deg);
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--tc) 55%,transparent) 0deg 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(circle,#000 0%,transparent 62%);mask:radial-gradient(circle,#000 0%,transparent 62%);animation:spin 14s linear infinite}
+.g-stage[data-tier="3"] .g-rays,.g-stage[data-tier="4"] .g-rays,.g-stage[data-tier="5"] .g-rays,.g-rays.on{opacity:.55}
+.g-rays.soft{opacity:.28!important}
+.g-stage[data-tier="5"] .g-rays{background:repeating-conic-gradient(#FF5E7E 0deg 5deg,transparent 5deg 15deg,#FFE066 15deg 20deg,transparent 20deg 30deg,#4FC3F7 30deg 35deg,transparent 35deg 45deg,#9B7BFF 45deg 50deg,transparent 50deg 60deg);opacity:.6;animation-duration:7s}
+
+/* パック */
+.pack{--tilt:0deg;position:relative;width:200px;height:318px;transform:rotate(var(--tilt));transition:transform .2s;animation:bob 3s ease-in-out infinite;touch-action:none;cursor:grab}
+.pack.enter{animation:packIn .6s cubic-bezier(.2,1.2,.4,1),bob 3s .6s ease-in-out infinite}
+@keyframes packIn{from{transform:translateY(60px) scale(.7);opacity:0}}
+@keyframes bob{50%{translate:0 -8px}}
+.pk-top,.pk-body{position:absolute;left:0;right:0;background:linear-gradient(165deg,#FFFFFF 0%,#F1ECFF 30%,#FBFAFF 48%,#E6DEFF 72%,#F7F4FF 100%);background-size:100% 318px}
+.pk-top{top:0;height:44px;border-radius:6px 6px 0 0;transition:transform .55s cubic-bezier(.3,.6,.2,1),opacity .55s}
+.pk-body{top:44px;bottom:0;border-radius:0 0 8px 8px;background-position:0 -44px;display:flex;flex-direction:column;align-items:center;padding-top:50px;overflow:hidden}
+.pack::before{content:"";position:absolute;inset:-2px;border-radius:10px;box-shadow:0 0 34px 6px var(--tc);box-shadow:0 0 34px 6px var(--tc),0 0 90px 10px color-mix(in srgb,var(--tc) 55%,transparent);opacity:.7;transition:box-shadow .35s;pointer-events:none}
+.g-stage[data-tier="0"] .pack::before{opacity:.25}
+.pack::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 22px 40px -14px rgba(0,0,0,.6);pointer-events:none}
+.pk-zig{position:absolute;left:0;right:0;top:-6px;height:8px;background:linear-gradient(135deg,#fff 33%,transparent 33%) 0 0/10px 10px,linear-gradient(225deg,#fff 33%,transparent 33%) 0 0/10px 10px;transform:scaleY(-1)}
+.pk-zig.b{top:auto;bottom:-2px;transform:none;background:linear-gradient(315deg,#F0EBFF 33%,transparent 33%) 0 0/10px 10px,linear-gradient(45deg,#F0EBFF 33%,transparent 33%) 0 0/10px 10px}
+.pk-sheen{position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 48%,rgba(200,180,255,.5) 52%,transparent 60%);animation:sheen 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{transform:translateX(-45%)}60%,100%{transform:translateX(45%)}}
+.pk-logo{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#7B5EF2,#4529B0);box-shadow:0 12px 24px -10px rgba(69,41,176,.8);position:relative}
+.pk-logo .i{width:38px;height:38px}
+.pk-title{margin-top:22px;font-size:22px;font-weight:800;letter-spacing:.14em;color:#3A2490;position:relative}
+.pk-sub{font-size:10px;font-weight:800;letter-spacing:.42em;color:#9A88E0;margin-top:2px;position:relative}
+.pk-dots{display:flex;gap:7px;margin-top:22px;position:relative}
+.pk-dots i{width:5px;height:5px;border-radius:50%;background:#C9BCF5}
+.pk-line{position:absolute;left:6px;right:6px;top:44px;height:2px;border-top:1.5px dashed rgba(120,96,220,.35)}
+.pk-line i{position:absolute;left:0;top:-2px;height:3px;width:0;border-radius:2px;background:#fff;box-shadow:0 0 8px 2px var(--tc),0 0 2px #fff;transition:width .08s}
+.pk-light{position:absolute;left:50%;top:44px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 40px 20px #fff,0 0 90px 40px var(--tc)}
+.pack.torn{animation:none}
+.pack.torn .pk-top{transform:translate(130px,-150px) rotate(38deg);opacity:0}
+.pack.torn .pk-line{opacity:0}
+.pack.torn .pk-light{animation:light .6s ease-out forwards}
+@keyframes light{0%{opacity:0;transform:scale(.2)}40%{opacity:1}100%{opacity:1;transform:scale(9,4)}}
+.g-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:700;letter-spacing:.06em;opacity:.9;animation:fadeIn .4s}
+.g-hint .arrow{display:grid;place-items:center;animation:nudge 1.1s ease-in-out infinite}
+.g-hint .i{width:18px;height:18px}
+@keyframes nudge{50%{transform:translateX(8px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}}
+.g-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+.g-flash.on{animation:gflash .7s ease-out}
+@keyframes gflash{0%{opacity:var(--o,1)}100%{opacity:0}}
+.gacha.shake{animation:gshake .5s cubic-bezier(.36,.07,.19,.97)}
+@keyframes gshake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(4px,-2px)}30%,50%,70%{transform:translate(-6px,2px)}40%,60%{transform:translate(6px,-1px)}}
+
+/* レア度の文字 */
+.rtext{position:relative;display:flex;flex-direction:column;align-items:center;animation:rtin .7s cubic-bezier(.2,1.3,.4,1) both}
+.rtext b{font-size:112px;font-weight:900;line-height:1;letter-spacing:.02em;font-style:italic;
+  background:linear-gradient(180deg,#fff 10%,var(--tc) 80%);background:linear-gradient(180deg,#fff 10%,var(--tc) 60%,color-mix(in srgb,var(--tc) 60%,#000) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px var(--tc));filter:drop-shadow(0 0 18px var(--tc)) drop-shadow(0 0 40px color-mix(in srgb,var(--tc) 60%,transparent))}
+.rtext small{font-size:13px;font-weight:800;letter-spacing:.5em;margin-bottom:6px;color:#fff;text-shadow:0 0 12px var(--tc);animation:fadeIn .6s .3s both}
+.rt-LR b{background:linear-gradient(90deg,#FF5E7E,#FFB347,#FFE066,#5FE08A,#4FC3F7,#9B7BFF,#FF8AD8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;animation:rainbow 1.5s linear infinite;filter:drop-shadow(0 0 22px rgba(255,255,255,.8))}
+@keyframes rainbow{to{background-position:-200% 0}}
+@keyframes rtin{0%{transform:scale(2.6);opacity:0;filter:blur(12px)}60%{opacity:1}100%{transform:scale(1);filter:blur(0)}}
+
+/* カードめくり */
+.reveal{perspective:1200px;position:relative}
+.rv-in{position:relative;transform-style:preserve-3d;transform:rotateY(180deg) scale(.85);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.flip .rv-in{transform:rotateY(0) scale(1)}
+.reveal.pop .rv-in{animation:cardpop .5s .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cardpop{50%{transform:scale(1.05)}}
+.rv-front,.rv-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rv-back{position:absolute;inset:0;transform:rotateY(180deg);border-radius:20px;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,#7B5EF2,#3A2490 70%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.25),0 26px 50px -20px rgba(0,0,0,.6)}
+.rv-logo{width:90px;height:90px;border-radius:26px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff}
+.rv-logo .i{width:44px;height:44px}
+@media (max-height:700px){.reveal .pcard{transform:scale(.86)}}
+.g-bottom{position:absolute;left:0;right:0;bottom:calc(var(--safe-b) + 20px);padding:0 24px;z-index:5;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.g-name{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700;letter-spacing:.05em;animation:fadeIn .4s .5s both}
+.g-sub{font-size:12px;opacity:.75;margin:6px 0 14px;min-height:18px;animation:fadeIn .4s .6s both}
+.g-link{color:#C9B8FF;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.g-next{animation:fadeIn .4s .7s both}
+.gacha .btn:not(.primary){background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.12);box-shadow:none}
+.g-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+.g-sum{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:10px;width:min(92vw,420px);max-height:100%;overflow:auto;padding:10px 4px}
+.g-sum{touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.g-sumcard{width:calc(33.3% - 7px);min-width:0;animation:fadeIn .4s both}
+.g-empty{text-align:center;opacity:.8;font-size:14px;line-height:1.9;padding:0 30px}
+.g-empty .i{width:44px;height:44px;margin-bottom:10px;opacity:.6}
+
+.z-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.1em;margin:22px 6px 10px}
+.z-label .i{width:14px;height:14px;color:#F2B230}
+.z-label span{font-weight:600;color:var(--faint);letter-spacing:.04em}
+.z-label:not(:has(.i))::before{content:"";width:3px;height:12px;border-radius:2px;background:var(--ac-l)}
+.z-empty{font-size:12.5px;color:var(--sub);background:var(--surface);border:1px dashed #DCD8E4;border-radius:16px;padding:16px;text-align:center;line-height:1.7}
+.z-favs{padding:12px;margin:0 -2px;background:linear-gradient(160deg,#FFF8E6,#F6F1FF);border-radius:20px;border:1px solid rgba(242,178,48,.25)}
+.z-fav{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#F2B230;box-shadow:0 3px 8px -2px rgba(0,0,0,.25);z-index:2}
+.z-fav .i{width:15px;height:15px}
+.fav-btn{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px auto 0;height:40px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--sub);background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh);transition:transform .14s var(--ease),background .14s,color .14s}
+.fav-btn .i{width:17px;height:17px;color:#D3D0DA;transition:color .2s,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.fav-btn.on{color:#A26A00;background:#FFF6DD;border-color:rgba(242,178,48,.4)}
+.fav-btn.on .i{color:#F2B230;transform:scale(1.15) rotate(-12deg)}
+.fav-btn.is-pressed{transform:scale(.95)}
+.gacha .fav-btn{display:none}
+
+.pc-tags{position:absolute;left:8px;bottom:8px;display:flex;gap:4px;flex-wrap:wrap}
+.pc-tags span{font-size:9.5px;font-weight:800;letter-spacing:.04em;color:#fff;background:rgba(20,12,50,.62);border:1px solid rgba(255,255,255,.25);padding:2px 7px;border-radius:999px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pc-new.dup{background:#4A4560}
+.pc-cnt{position:absolute;right:4px;bottom:4px;font-size:9px;font-weight:800;color:#fff;background:rgba(20,12,50,.7);padding:1px 6px;border-radius:999px}
+.pc-mini3{display:grid;grid-template-columns:1.2fr 1fr .9fr;gap:4px;margin:0 0 6px}
+.pc-mini3 div{background:#F6F5FA;border-radius:8px;padding:5px 7px;min-width:0}
+.pc-mini3 span{display:block;font-size:8.5px;color:var(--sub);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-mini3 b{display:block;font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.pc-desc{min-height:0}
+.z-sum b small{font-size:12px;color:var(--sub);font-weight:500}
+.rb2.zf{opacity:.5;transition:opacity .15s,transform .14s var(--ease)}
+.rb2.zf.on{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--ink2)}
+button.rb2.zf:not(.r-N):not(.r-R):not(.r-SR):not(.r-SSR):not(.r-UR):not(.r-LR){background:var(--ink2)}
+.rb2.zf.is-pressed{transform:scale(.94)}
+.z-src{font-size:11px;color:var(--faint)}
+
+.dev-link{display:block;margin:10px auto 0;font-size:10.5px;color:#C9C6D0;letter-spacing:.08em;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -442,6 +667,7 @@ button,a,label,[role=button]{-webkit-touch-callout:none}
 <div id="sheet-root"></div>
 <div id="toast"></div>
 
+<script src="planets.js"></script>
 <script>
 'use strict';
 /* =========================================================
@@ -449,27 +675,11 @@ button,a,label,[role=button]{-webkit-touch-callout:none}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.4.1';
+const APP_VERSION = '1.6.1';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
 const DEFAULTS = { graduate: 2, newPerDay: 20, shuffle: true, sound: true, vibe: true };
-
-/* レベル＝地球から遠ざかっていく星。need は到着に必要な「解いた問題数」 */
-const LEVELS = [
-  { key: 'earth',   name: '地球',             dist: 'ここから出発',            need: 0 },
-  { key: 'moon',    name: '月',               dist: '地球から 約38万km',       need: 30 },
-  { key: 'venus',   name: '金星',             dist: '地球から 約4,000万km',    need: 80 },
-  { key: 'mars',    name: '火星',             dist: '地球から 約5,500万km',    need: 150 },
-  { key: 'mercury', name: '水星',             dist: '地球から 約7,700万km',    need: 250 },
-  { key: 'jupiter', name: '木星',             dist: '地球から 約6億km',        need: 400 },
-  { key: 'saturn',  name: '土星',             dist: '地球から 約13億km',       need: 600 },
-  { key: 'uranus',  name: '天王星',           dist: '地球から 約27億km',       need: 850 },
-  { key: 'neptune', name: '海王星',           dist: '地球から 約43億km',       need: 1150 },
-  { key: 'pluto',   name: '冥王星',           dist: '地球から 約50億km',       need: 1500 },
-  { key: 'star',    name: 'ケンタウルス座α星', dist: '地球から 約4.4光年',      need: 2000 },
-  { key: 'galaxy',  name: 'アンドロメダ銀河',  dist: '地球から 約250万光年',    need: 3000 },
-];
 
 /* 専用プリント（print-sheet.pdf）のレイアウト。単位 mm（元データは tools/print-sheet-source.html） */
 const TPL = {
@@ -553,6 +763,8 @@ const I = {
   download: '<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
   upload: '<path d="M12 16V5M7 9.5l5-5 5 5M5 20h14"/>',
   book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
+  star: '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+  starFill: '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor"/>',
   wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor"/>',
 };
 const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
@@ -669,19 +881,41 @@ const DB = {
 /* ---------------- 状態 ---------------- */
 const S = {
   folders: [], cards: [],
-  settings: { ...DEFAULTS }, stats: { xp: 0 }, log: {}, daily: { date: '', newCount: 0 }, lastBackup: 0, onboarded: false,
+  settings: { ...DEFAULTS }, stats: { xp: 0 }, log: {}, daily: { date: '', newCount: 0 }, lastBackup: 0, onboarded: false, gacha: null,
   ui: { recMonth: null, recMetric: 'a', recSel: null, select: false, sort: false, selected: new Set(), folderId: null },
-  sess: null, scan: null, lastHash: '',
+  sess: null, scan: null, lastHash: '', dev: (() => { try { return sessionStorage.getItem('tc-dev') === '1'; } catch (e) { return false; } })(), devRk: -1,
 };
 
+/* 以前の（架空の星の）データを、実在の惑星に置きかえる */
+function migrateGacha() {
+  const g = S.gacha;
+  let changed = false;
+  const idToPn = {};
+  for (const p of g.pulls) {
+    if (!p.pn || !planetByKey(p.pn)) {
+      const list = pdb().tiers[Math.max(0, Math.min(5, p.r | 0))];
+      p.pn = list[(p.seed >>> 0 || hashStr(p.id)) % list.length];
+      delete p.legend; delete p.seed; delete p.no;
+      changed = true;
+    }
+    idToPn[p.id] = p.pn;
+  }
+  if (g.icon && g.icon !== 'earth' && !planetByKey(g.icon)) { g.icon = idToPn[g.icon] || 'earth'; changed = true; }
+  const favs = g.favs.map(k => planetByKey(k) ? k : idToPn[k]).filter(Boolean);
+  if (favs.join() !== g.favs.join()) { g.favs = [...new Set(favs)]; changed = true; }
+  if (changed) saveMeta('gacha');
+}
 async function loadState() {
   S.folders = (await DB.all('folders')).sort(byOrder);
   S.cards = await DB.all('cards');
-  S.settings = { ...DEFAULTS }; S.stats = { xp: 0 }; S.log = {}; S.daily = { date: '', newCount: 0 }; S.lastBackup = 0; S.onboarded = false;
+  S.settings = { ...DEFAULTS }; S.stats = { xp: 0 }; S.log = {}; S.daily = { date: '', newCount: 0 }; S.lastBackup = 0; S.onboarded = false; S.gacha = null;
   for (const m of await DB.all('meta')) {
     if (m.key === 'settings') S.settings = { ...DEFAULTS, ...m.value };
-    else if (['stats', 'log', 'daily', 'lastBackup', 'onboarded'].includes(m.key)) S[m.key] = m.value;
+    else if (['stats', 'log', 'daily', 'lastBackup', 'onboarded', 'gacha'].includes(m.key)) S[m.key] = m.value;
   }
+  S.gacha = { claimedLv: 1, partial: 0, pulls: [], icon: 'earth', sinceSSR: 0, favs: [], ...(S.gacha || {}) };
+  if (!Array.isArray(S.gacha.favs)) S.gacha.favs = [];
+  migrateGacha();
 }
 const saveMeta = (...keys) => DB.put('meta', ...keys.map(key => ({ key, value: S[key] })));
 
@@ -705,12 +939,653 @@ function todayQueue() {
   const fresh = all.filter(c => !c.seen).slice(0, lim);
   return [...(S.settings.shuffle ? shuffle(due) : due), ...fresh];
 }
+
+/* =========================================================
+   星のパック（ガチャ）
+   - レベルが上がるとパックがもらえる（Lv5の倍数は2つ、Lv10の倍数は3つ）
+   - 中身は、乱数の種（seed）から毎回同じ形に描ける惑星。だから無数にある
+   ========================================================= */
+const RAR = ['N', 'R', 'SR', 'SSR', 'UR', 'LR'];
+const RAR_NAME = ['ノーマル', 'レア', 'スーパーレア', 'ダブルスーパーレア', 'ウルトラレア', 'レジェンドレア'];
+const RATES = [52, 28, 13, 5, 1.6, 0.4];                 // ％
+const PITY = 20;                                          // SSR以上が出ないまま20パック → 次はSSR以上
+const TIER_COL = ['#F3F1FA', '#5AA2FF', '#A57BFF', '#FFC24A', '#FF5C8A', '#FFFFFF'];
+const packsFor = lv => lv % 10 === 0 ? 3 : lv % 5 === 0 ? 2 : 1;
+const levelReq = L => Math.min(20 + 10 * L, 150);         // Lv L → L+1 に必要な問題数
 function levelInfo(xp = S.stats.xp) {
-  let i = 0;
-  while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1].need) i++;
-  const cur = LEVELS[i], next = LEVELS[i + 1];
-  const pct = next ? Math.round((xp - cur.need) / (next.need - cur.need) * 100) : 100;
-  return { lv: i + 1, cur, next, remain: next ? next.need - xp : 0, pct };
+  let lv = 1, base = 0;
+  while (xp >= base + levelReq(lv)) { base += levelReq(lv); lv++; }
+  const need = levelReq(lv);
+  return { lv, remain: base + need - xp, pct: Math.round((xp - base) / need * 100) };
+}
+
+/* ---------- 乱数 ---------- */
+function rng32(a) {
+  return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+}
+function mkR(seed) {
+  const r = rng32(seed);
+  return { f: r, range: (a, b) => a + r() * (b - a), int: (a, b) => Math.floor(a + r() * (b - a + 1)), pick: a => a[Math.floor(r() * a.length)], chance: p => r() < p };
+}
+const hsl = (h, s, l, a = 1) => `hsla(${((h % 360) + 360) % 360},${s}%,${l}%,${a})`;
+const n1 = v => Math.round(v * 10) / 10;
+
+/* ---------- 実在の惑星データ（planets.js） ---------- */
+const KINDS = ['rocky', 'lava', 'desert', 'ocean', 'ice', 'subnep', 'hotsub', 'icegiant', 'hotnep', 'gas', 'hotgas', 'coldgas'];
+const KIND_LABEL = { rocky: '岩石惑星', lava: '灼熱の岩石惑星', desert: '高温の岩石惑星', ocean: 'おだやかな温度の惑星', ice: '凍った岩石惑星', subnep: 'ミニネプチューン',
+  hotsub: '高温のミニネプチューン', icegiant: '海王星型惑星', hotnep: '高温の海王星型惑星', gas: '巨大ガス惑星', hotgas: 'ホットジュピター', coldgas: '冷たい巨大ガス惑星' };
+const KIND_TEXT = {
+  rocky: '地球のように岩でできていると考えられる惑星。', lava: '恒星のすぐ近くを回り、地表の岩がとけているかもしれない灼熱の惑星。',
+  desert: '地球より熱く、水はすぐに蒸発してしまいそうな岩石惑星。', ocean: '液体の水が存在できるかもしれない温度にある惑星。',
+  ice: '恒星から遠く、地表がこおっていると考えられる惑星。', subnep: '地球より大きく海王星より小さい、太陽系にはないタイプの惑星。',
+  hotsub: '恒星の近くを回る、熱い大気につつまれた惑星。', icegiant: '海王星のように、氷とガスでできていると考えられる惑星。',
+  hotnep: '恒星の近くを回る、熱い海王星サイズの惑星。', gas: '木星のように、おもにガスでできた巨大な惑星。',
+  hotgas: '恒星のすぐ近くを回る、とても熱い巨大ガス惑星。', coldgas: '恒星から遠くを回る、冷たい巨大ガス惑星。',
+};
+const METHOD = ['トランジット法', 'ドップラー法', '重力マイクロレンズ法', '直接撮像', 'パルサータイミング法', '位置天文法', '円盤の動きの観測'];
+const FLAG_TEXT = ['2つの恒星のまわりを回っている。', '恒星をもたず、宇宙をひとりでただよっている。', '古い星が密集した「球状星団」の中にある。', '若い星の集まり「散開星団」の中にある。'];
+/* 伝説（LR）の惑星の紹介文 */
+const LR_INFO = {
+  'Proxima Centauri b': ['いちばん近い惑星', '太陽のとなりの恒星プロキシマ・ケンタウリを回る、太陽系の外でいちばん近い惑星。液体の水がありうる温度帯にある。'],
+  'TRAPPIST-1 e': ['7つの惑星の家族', '地球サイズの惑星が7つ見つかったTRAPPIST-1系のひとつ。液体の水がありうる温度帯にあり、生命の可能性が研究されている。'],
+  'Kepler-452 b': ['地球のいとこ', '太陽によく似た恒星を約385日で1周する。地球との共通点が多く「地球のいとこ」と呼ばれた。'],
+  '51 Peg b': ['はじまりの系外惑星', '1995年、太陽に似た恒星のまわりで初めて見つかった惑星。発見した2人は2019年にノーベル物理学賞を受賞。正式名はディミディウム。'],
+  'PSR B1257+12 c': ['最初の系外惑星', '1992年、人類が初めて見つけた太陽系の外の惑星。燃えつきた星「パルサー」のまわりを回っている。正式名はポルターガイスト。'],
+  'Kepler-16 (AB) b': ['太陽が2つある星', '2つの恒星のまわりを回る惑星。この星の空には、太陽が2つのぼる。'],
+  '55 Cancri e': ['マグマの海の星', '恒星にとても近く、地表はとけた岩の海だと考えられている。炭素が多く、ダイヤモンドをふくむという説もある。'],
+  'HD 189733 A b': ['ガラスの雨が降る星', '青く見える巨大ガス惑星。猛烈な風にのって、ガラスのつぶが横なぐりに降ると考えられている。'],
+  'WASP-12 b': ['食べられていく星', '恒星に近すぎて引力で引きのばされ、ガスを少しずつはぎ取られている。いつか恒星にのみこまれる運命。'],
+  'KELT-9 b': ['いちばん熱い惑星', '昼側は4000℃をこえ、多くの恒星より熱い。知られている中でもっとも熱い惑星のひとつ。'],
+  'Kepler-186 f': ['はじめての地球サイズ', '液体の水がありうる温度帯で、初めて見つかった地球とほぼ同じ大きさの惑星（2014年）。'],
+  'TOI-700 d': ['TESSの発見', 'TESS宇宙望遠鏡が見つけた、液体の水がありうる温度帯にある地球サイズの惑星。'],
+  'Gliese 1214 b': ['なぞの大気の星', '分厚い大気につつまれた惑星。水が多い惑星かもしれないと考えられ、くわしく研究されている。'],
+  'K2-18 b': ['水蒸気が見つかった星', '液体の水がありうる温度帯にある惑星。大気から水蒸気が見つかり、その後メタンや二酸化炭素も観測された。'],
+  'WASP-76 b': ['鉄の雨が降る星', '昼側で蒸発した鉄が、夜側で冷えて鉄の雨となって降ると考えられている。'],
+  'HR 8799 e': ['写真に写った4兄弟', '4つの巨大惑星が、望遠鏡で直接写真に写された惑星系のひとつ。'],
+  'Kepler-22 b': ['ケプラーの希望', 'ケプラー宇宙望遠鏡が、液体の水がありうる温度帯で初めて確認した惑星（2011年）。'],
+  'TrES-2 b': ['いちばん黒い惑星', '光をほとんど反射しない。知られている中でもっとも暗い、炭よりも黒い惑星。'],
+  'Kepler-10 b': ['最初の岩石惑星', 'ケプラー宇宙望遠鏡が見つけた、初めての岩石でできた惑星（2011年）。'],
+  'Beta Pictoris b': ['ちりの円盤の巨人', '若い恒星をとりまく、ちりの円盤の中で直接撮影された巨大惑星。'],
+  'PDS 70 b': ['生まれたての惑星', 'いままさに生まれつつある惑星として、初めて直接撮影された。'],
+  'WD 1856+534 b': ['燃えつきた星のそば', '白色矮星（燃えつきた恒星）のまわりを回る巨大惑星。恒星より惑星のほうがずっと大きい。'],
+  'HD 80606 b': ['とても細長い軌道', 'つぶれた楕円の軌道を回り、恒星に近づくと数時間で温度が何百度もはね上がる。'],
+  'PSR B1620-26 b': ['いちばん古い惑星', '約130億年前に生まれたと考えられる、とても古い惑星。「メトシェラ」と呼ばれる。'],
+  'Kepler-444 b': ['110億歳の惑星系', '約110億年前に生まれた、とても古い惑星系の惑星。宇宙の歴史の初期から存在する。'],
+  'HD 209458 b': ['大気が見えた最初の星', '恒星の前を横切る様子と、大気が初めて観測された系外惑星。オシリスとも呼ばれる。'],
+};
+const LR_ART = {   // 見た目の味つけ
+  'Kepler-16 (AB) b': { twoSuns: true }, 'HD 189733 A b': { hue: 215 }, 'TrES-2 b': { dark: true }, 'KELT-9 b': { whiteHot: true },
+  'WD 1856+534 b': { whiteDwarf: true }, 'PDS 70 b': { disk: true }, 'Beta Pictoris b': { disk: true }, 'PSR B1257+12 c': { pulsar: true }, 'PSR B1620-26 b': { pulsar: true },
+  'WASP-12 b': { hue: 20 }, '55 Cancri e': {}, 'Gliese 1214 b': { hue: 190 },
+};
+/* 太陽系の仲間（SR） */
+const SOLAR = [
+  ['sol:mercury', '水星', 'mercury', '岩石惑星', 0.38, 167, 88, 0.58, '太陽にいちばん近い惑星。昼は400℃をこえ、夜は−170℃まで冷える。'],
+  ['sol:venus', '金星', 'venus', '岩石惑星', 0.95, 464, 225, 1.08, '分厚い二酸化炭素の大気につつまれ、地表は460℃をこえる灼熱の世界。'],
+  ['sol:mars', '火星', 'mars', '岩石惑星', 0.53, -65, 687, 2.28, '赤い大地の惑星。むかしは水が流れていたあとが見つかっている。'],
+  ['sol:jupiter', '木星', 'jupiter', '巨大ガス惑星', 11.2, -110, 4333, 7.78, '太陽系でいちばん大きな惑星。大赤斑は地球がすっぽり入る大きさの嵐。'],
+  ['sol:saturn', '土星', 'saturn', '巨大ガス惑星', 9.45, -140, 10759, 14.3, '氷のつぶでできた美しい環をもつ。水に浮くほど軽い惑星。'],
+  ['sol:uranus', '天王星', 'uranus', '巨大氷惑星', 4.0, -195, 30687, 28.7, '横だおしの姿勢で太陽のまわりを回る、青緑色の惑星。'],
+  ['sol:neptune', '海王星', 'neptune', '巨大氷惑星', 3.88, -200, 60190, 45.0, '太陽系でいちばん外側の惑星。太陽系でいちばん強い風がふく。'],
+  ['sol:pluto', '冥王星', 'pluto', '準惑星', 0.19, -225, 90560, 59.1, 'かつては9番目の惑星だった準惑星。ハート形の氷の平原がある。'],
+];
+let PDB = null;
+function pdb() {
+  if (PDB) return PDB;
+  PDB = { map: new Map(), tiers: [[], [], [], [], [], []] };
+  for (const a of (window.PLANETS || [])) {
+    const [name, r, d, re, reEst, t, tEst, p, y, me, k, fl] = a;
+    const o = { key: name, name, r, d, re, reEst, t, tEst, p, y, me, kind: KINDS[k], fl };
+    PDB.map.set(name, o); PDB.tiers[r].push(name);
+  }
+  for (const s of SOLAR) {
+    const [key, name, art, type, re, tc, p, au, desc] = s;
+    const o = { key, name, r: 2, solar: true, art, type, re, t: tc + 273, p, sunDist: au, desc };
+    PDB.map.set(key, o); PDB.tiers[2].push(key);
+  }
+  return PDB;
+}
+const EARTH = { key: 'earth', name: '地球', r: -1, home: true, type: 'はじまりの星', re: 1, t: 288, p: 365, desc: 'ぼくたちが住んでいる、青い惑星。ここから星の旅がはじまる。' };
+const planetByKey = k => k === 'earth' ? EARTH : pdb().map.get(k);
+const totalPlanets = () => pdb().map.size + 1;
+const hashStr = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+function fmtDist(ly) {
+  if (ly == null) return ['不明', ''];
+  if (ly <= 0) return ['ここ', ''];
+  if (ly < 10) return [n1(ly).toLocaleString(), '光年'];
+  if (ly < 1e4) return [Math.round(ly).toLocaleString(), '光年'];
+  return [n1(ly / 1e4).toLocaleString(), '万光年'];
+}
+const fmtPeriod = p => p == null ? '不明' : p < 1 ? `${Math.max(1, Math.round(p * 24))}時間` : p < 730 ? `${p < 10 ? n1(p) : Math.round(p)}日` : `${n1(p / 365.25)}年`;
+const fmtTemp = t => t == null ? '不明' : `${Math.round(t - 273).toLocaleString()}℃`;
+const fmtRe = (re, est) => re == null ? '不明' : `${est ? '約' : ''}${re < 10 ? n1(re) : Math.round(re)}倍`;
+/* カードの「めずらしい理由」 */
+function planetTags(o) {
+  const tags = [];
+  if (o.solar) tags.push('太陽系の仲間');
+  if (o.d != null && o.d < 16) tags.push('ご近所の星');
+  if (o.t && o.t >= 180 && o.t <= 320 && o.re && o.re < 1.8) tags.push('生命がいられるかも');
+  else if (o.t && o.t >= 180 && o.t <= 400 && !o.solar) tags.push('おだやかな温度');
+  if (o.me === 3) tags.push('写真に写った');
+  if (o.fl & 1) tags.push('太陽が2つ');
+  if (o.fl & 2) tags.push('ひとりぼっち');
+  if (o.t && o.t > 2200 && !o.solar) tags.push('超高温');
+  if (o.t && o.t < 150 && !o.solar) tags.push('極寒');
+  if (o.me === 4) tags.push('パルサーの惑星');
+  return tags.slice(0, 2);
+}
+/* キー → カードに描く情報 */
+function planetSpec(key) {
+  const o = planetByKey(key);
+  if (!o) return { key, name: '？', r: 0, type: '', desc: '', d: null };
+  if (o.home) return { ...o, artKind: 'svg', svg: 'earth', tags: ['わたしたちの星'] };
+  if (o.solar) return { ...o, artKind: 'svg', svg: o.art, tags: planetTags(o) };
+  const lr = LR_INFO[o.name];
+  const star = o.name.replace(/\s+\S+$/, '').replace(/\s*\(.+\)$/, '');
+  let desc = lr ? lr[1] : KIND_TEXT[o.kind];
+  if (!lr) {
+    for (let i = 0; i < 4; i++) if (o.fl & (1 << i)) desc += FLAG_TEXT[i];
+    if (o.p != null && o.fl !== 2) desc += `恒星「${star}」を${fmtPeriod(o.p)}で1周する。`;
+    if (o.y) desc += `${o.y}年、${METHOD[o.me] || '観測'}で発見。`;
+  }
+  return { ...o, type: KIND_LABEL[o.kind], nick: lr ? lr[0] : '', desc, tags: lr ? [lr[0]] : planetTags(o) };
+}
+
+/* なめらかなかたまりの形 */
+function blob(R, cx, cy, r, n = 9, j = .35) {
+  const pts = [];
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, rr = r * (1 - j + R.f() * j * 2); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let d = `M${mid(pts[n - 1], pts[0]).map(n1).join(' ')}`;
+  for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); d += `Q${n1(pts[i][0])} ${n1(pts[i][1])} ${n1(m[0])} ${n1(m[1])}`; }
+  return d + 'Z';
+}
+function sparkle(x, y, s, col = '#fff', op = 1) {
+  return `<path d="M${x} ${y - s}C${x + s * .12} ${y - s * .12} ${x + s * .12} ${y - s * .12} ${x + s} ${y}C${x + s * .12} ${y + s * .12} ${x + s * .12} ${y + s * .12} ${x} ${y + s}C${x - s * .12} ${y + s * .12} ${x - s * .12} ${y + s * .12} ${x - s} ${y}C${x - s * .12} ${y - s * .12} ${x - s * .12} ${y - s * .12} ${x} ${y - s}Z" fill="${col}" opacity="${op}"/>`;
+}
+
+/* 設計図 → SVG */
+let _gid = 0;
+/* 実在の惑星の性質から、想像図のパラメータを決める */
+function artParams(sp) {
+  const R = mkR(hashStr(sp.name));
+  const X = LR_ART[sp.name] || {};
+  const gasHue = { subnep: [175, 215], hotsub: [15, 40], icegiant: [190, 232], hotnep: [10, 30], gas: [18, 45], hotgas: [0, 25], coldgas: [195, 235] }[sp.kind];
+  const kind = gasHue ? 'gas' : sp.kind;
+  const hot = ['hotsub', 'hotnep', 'hotgas', 'lava'].includes(sp.kind) || !!X.whiteHot;
+  const re = sp.re || 2;
+  return { r: sp.r, kind, hot, hue: X.hue ?? (gasHue ? R.range(gasHue[0], gasHue[1]) : undefined), seed2: hashStr(sp.name + '*'),
+    atmo: !!gasHue || sp.kind === 'ocean', ring: !!X.disk, disk: !!X.disk, moons: 0, tilt: R.range(-20, 20),
+    size: Math.min(29, Math.max(17, 18 + 3.3 * Math.log2(re + 1))), ...X };
+}
+function planetArt(sp) {
+  if (sp.artKind === 'svg') return planetSVG(sp.svg);
+  return drawPlanet(artParams(sp));
+}
+function drawPlanet(sp) {
+  const u = 'g' + (++_gid), R = mkR(sp.seed2), rk = Math.min(4, sp.r), k = sp.kind;
+  if (sp.hue == null) sp.hue = { rocky: R.range(10, 40), desert: R.range(18, 40), ice: R.range(185, 215), ocean: R.range(195, 225), lava: R.range(5, 25) }[k] ?? R.range(0, 360);
+  const h = sp.hue;
+  const cx = 50, cy = 50, r = sp.ring ? Math.min(22, sp.size || 22) : (sp.size || 27);
+  const defs = [], back = [], body = [], front = [];
+  // 背景
+  const bgc = [['#0E1527', '#1A2340'], ['#0E1830', '#1B2B52'], ['#140F33', '#3A2470'], ['#1A1028', '#5A3A1E'], ['#1B0E2E', '#6A1E4A']][rk];
+  defs.push(`<radialGradient id="${u}bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${bgc[1]}"/><stop offset="1" stop-color="${bgc[0]}"/></radialGradient>`);
+  back.push(`<rect width="100" height="100" fill="url(#${u}bg)"/>`);
+  if (rk >= 2) {
+    const nh = R.range(0, 360);
+    defs.push(`<radialGradient id="${u}nb"><stop offset="0" stop-color="${hsl(nh, 80, 60, rk >= 3 ? .45 : .3)}"/><stop offset="1" stop-color="${hsl(nh, 80, 60, 0)}"/></radialGradient>`);
+    back.push(`<ellipse cx="${R.range(15, 85)}" cy="${R.range(15, 85)}" rx="${R.range(30, 55)}" ry="${R.range(18, 35)}" fill="url(#${u}nb)" transform="rotate(${R.range(0, 180)} 50 50)"/>`);
+  }
+  if (sp.twoSuns) back.push(`<circle cx="18" cy="20" r="13" fill="#FFD36B" opacity=".25"/><circle cx="18" cy="20" r="5.5" fill="#FFF1B5"/><circle cx="32" cy="13" r="9" fill="#FF9A5A" opacity=".25"/><circle cx="32" cy="13" r="3.6" fill="#FFC690"/>`);
+  if (sp.whiteDwarf) back.push(`<circle cx="20" cy="22" r="9" fill="#CFE3FF" opacity=".25"/><circle cx="20" cy="22" r="2.6" fill="#fff"/>`);
+  if (sp.pulsar) back.push(`<path d="M2 4L34 36" stroke="#9FD4FF" stroke-width="1.4" opacity=".55"/><circle cx="18" cy="20" r="6" fill="#9FD4FF" opacity=".3"/><circle cx="18" cy="20" r="2" fill="#fff"/>`);
+  for (let i = 0, n = 10 + rk * 3; i < n; i++) back.push(`<circle cx="${n1(R.range(2, 98))}" cy="${n1(R.range(2, 98))}" r="${n1(R.range(.3, 1.1))}" fill="#fff" opacity="${n1(R.range(.35, .95))}"/>`);
+  // 大気の光
+  if (sp.atmo || rk >= 3) {
+    const ac = sp.whiteHot ? '#CFE6FF' : (k === 'lava' || sp.hot) ? hsl(20, 100, 60) : k === 'toxic' ? hsl(h, 80, 60) : k === 'crystal' ? hsl(h, 90, 75) : hsl(h + (k === 'gas' ? 0 : 0), 80, 70);
+    defs.push(`<radialGradient id="${u}at"><stop offset="${n1(r / (r + 9))}" stop-color="${ac}" stop-opacity=".55"/><stop offset="1" stop-color="${ac}" stop-opacity="0"/></radialGradient>`);
+    back.push(`<circle cx="${cx}" cy="${cy}" r="${r + 9}" fill="url(#${u}at)"/>`);
+  }
+  // 環（うしろ半分）
+  let ringFront = '';
+  if (sp.ring) {
+    const rc = sp.disk ? hsl(30, 45, 62) : k === 'ice' || k === 'aurora' ? hsl(200, 40, 85) : k === 'crystal' ? hsl(h, 70, 85) : hsl(h + R.range(-30, 30), 45, 72);
+    const rw = r * .2, rx = r * 1.85, ry = r * .45;
+    const ring = (clip) => `<g transform="rotate(${n1(sp.tilt)} 50 50)" ${clip ? `clip-path="url(#${u}rc)"` : ''}>
+      <ellipse cx="50" cy="50" rx="${rx}" ry="${ry}" fill="none" stroke="${rc}" stroke-width="${rw}" opacity=".75"/>
+      <ellipse cx="50" cy="50" rx="${rx + rw * .9}" ry="${ry + rw * .45}" fill="none" stroke="${rc}" stroke-width="${rw * .35}" opacity=".45"/>
+      <ellipse cx="50" cy="50" rx="${rx - rw * .7}" ry="${ry - rw * .3}" fill="none" stroke="#fff" stroke-width=".5" opacity=".35"/></g>`;
+    defs.push(`<clipPath id="${u}rc"><rect x="-20" y="50" width="140" height="70"/></clipPath>`);
+    back.push(ring(false));
+    ringFront = ring(true);
+  }
+  // 衛星
+  const moons = [];
+  for (let i = 0; i < sp.moons; i++) {
+    const a = R.range(0, Math.PI * 2), d = r + R.range(9, 17), mr = R.range(2.2, 4.5);
+    const mx = Math.max(mr + 2, Math.min(98 - mr, cx + Math.cos(a) * d)), my = Math.max(mr + 2, Math.min(98 - mr, cy + Math.sin(a) * d * .8));
+    const mc = hsl(R.range(0, 60), R.range(5, 25), R.range(60, 80));
+    moons.push(`<circle cx="${n1(mx)}" cy="${n1(my)}" r="${n1(mr)}" fill="${mc}"/><circle cx="${n1(mx)}" cy="${n1(my)}" r="${n1(mr)}" fill="url(#${u}sh)"/>`);
+  }
+  // 本体の模様
+  const base = {
+    rocky: hsl(h, R.range(20, 40), R.range(42, 55)), desert: hsl(h, R.range(50, 65), R.range(55, 64)), ice: hsl(h, R.range(35, 55), R.range(80, 88)),
+    gas: hsl(h, R.range(45, 70), R.range(58, 66)), ocean: hsl(h, R.range(60, 75), R.range(42, 50)), toxic: hsl(h, R.range(50, 65), R.range(48, 56)),
+    lava: hsl(h, 35, 14), crystal: hsl(h, R.range(45, 70), R.range(55, 65)), aurora: hsl(h, 45, 78),
+  }[k];
+  body.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${sp.dark ? '#15151B' : sp.whiteHot ? '#FFE9C9' : base}"/>`);
+  const S = [];
+  if (k === 'rocky' || k === 'desert') {
+    for (let i = 0; i < 6; i++) S.push(`<path d="${blob(R, R.range(25, 75), R.range(25, 75), R.range(5, 13))}" fill="${hsl(h + R.range(-8, 8), 35, R.range(32, 62), .55)}"/>`);
+    if (k === 'desert') for (let i = 0; i < 5; i++) { const y = R.range(28, 72); S.push(`<path d="M15 ${n1(y)}Q35 ${n1(y - 4)} 50 ${n1(y)}T85 ${n1(y)}" stroke="${hsl(h, 55, 72, .5)}" stroke-width="${n1(R.range(1, 2.5))}" fill="none"/>`); }
+    for (let i = 0, n = R.int(3, 7); i < n; i++) { const x = R.range(30, 70), y = R.range(30, 70), cr = R.range(1.5, 4.5); S.push(`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(cr)}" fill="${hsl(h, 25, 30, .55)}"/><circle cx="${n1(x - cr * .2)}" cy="${n1(y - cr * .2)}" r="${n1(cr * .8)}" fill="none" stroke="${hsl(h, 30, 75, .4)}" stroke-width=".5"/>`); }
+  } else if (k === 'ice' || k === 'aurora') {
+    for (let i = 0; i < 7; i++) { let x = R.range(25, 75), y = R.range(25, 75), d = `M${n1(x)} ${n1(y)}`; for (let j = 0; j < 4; j++) { x += R.range(-9, 9); y += R.range(-9, 9); d += `L${n1(x)} ${n1(y)}`; } S.push(`<path d="${d}" stroke="${hsl(h, 60, 95, .8)}" stroke-width=".6" fill="none"/>`); }
+    S.push(`<ellipse cx="50" cy="${cy - r + 3}" rx="${r * .7}" ry="${r * .25}" fill="#fff" opacity=".85"/><ellipse cx="50" cy="${cy + r - 3}" rx="${r * .55}" ry="${r * .2}" fill="#fff" opacity=".7"/>`);
+    for (let i = 0; i < 4; i++) S.push(`<path d="${blob(R, R.range(30, 70), R.range(35, 65), R.range(4, 9))}" fill="${hsl(h, 40, 68, .35)}"/>`);
+  } else if (k === 'gas' || k === 'toxic') {
+    let y = cy - r;
+    const step = r * 2 / R.int(6, 10);
+    let i = 0;
+    while (y < cy + r) {
+      const bh = step * R.range(.5, 1.3), l = (i % 2 ? R.range(40, 55) : R.range(60, 75)), hh = h + R.range(-14, 14);
+      S.push(`<path d="M0 ${n1(y)}Q25 ${n1(y + R.range(-2, 2))} 50 ${n1(y)}T100 ${n1(y)}V${n1(y + bh)}Q75 ${n1(y + bh + R.range(-2, 2))} 50 ${n1(y + bh)}T0 ${n1(y + bh)}Z" fill="${hsl(hh, k === 'toxic' ? 55 : 55, l, .75)}"/>`);
+      y += bh; i++;
+    }
+    if (R.chance(.6)) S.push(`<ellipse cx="${n1(R.range(38, 62))}" cy="${n1(R.range(52, 64))}" rx="${n1(R.range(4, 7))}" ry="${n1(R.range(2.2, 3.5))}" fill="${hsl(h + 180, 50, 45, .8)}"/><ellipse cx="50" cy="50" rx="0" ry="0"/>`);
+  } else if (k === 'ocean') {
+    for (let i = 0, n = R.int(2, 4); i < n; i++) S.push(`<path d="${blob(R, R.range(30, 70), R.range(30, 70), R.range(5, 12), 10, .45)}" fill="${hsl(R.range(85, 140), R.range(35, 55), R.range(38, 50))}"/>`);
+    for (let i = 0; i < 6; i++) { const y = R.range(28, 72), x = R.range(20, 55); S.push(`<path d="M${n1(x)} ${n1(y)}q${n1(R.range(6, 12))} ${n1(R.range(-3, 3))} ${n1(R.range(14, 26))} 0" stroke="#fff" stroke-opacity=".7" stroke-width="${n1(R.range(1.2, 2.6))}" fill="none" stroke-linecap="round"/>`); }
+    S.push(`<ellipse cx="50" cy="${cy - r + 2}" rx="${r * .5}" ry="${r * .18}" fill="#fff" opacity=".8"/>`);
+  } else if (k === 'lava') {
+    for (let i = 0; i < 9; i++) {
+      let x = R.range(22, 78), y = R.range(22, 78), d = `M${n1(x)} ${n1(y)}`;
+      for (let j = 0; j < 5; j++) { x += R.range(-8, 8); y += R.range(-8, 8); d += `L${n1(x)} ${n1(y)}`; }
+      S.push(`<path d="${d}" stroke="${hsl(22, 100, 55, .45)}" stroke-width="3.2" fill="none" stroke-linejoin="round"/><path d="${d}" stroke="${hsl(45, 100, 70)}" stroke-width=".9" fill="none" stroke-linejoin="round"/>`);
+    }
+    for (let i = 0; i < 4; i++) S.push(`<circle cx="${n1(R.range(30, 70))}" cy="${n1(R.range(30, 70))}" r="${n1(R.range(2, 4))}" fill="${hsl(30, 100, 60, .8)}"/>`);
+  } else if (k === 'crystal') {
+    for (let i = 0; i < 16; i++) {
+      const x = R.range(cx - r, cx + r), y = R.range(cy - r, cy + r), s = R.range(5, 13), a = R.range(0, 6.28), n = R.int(3, 5);
+      let d = '';
+      for (let j = 0; j < n; j++) { const b = a + j / n * 6.28; d += (j ? 'L' : 'M') + n1(x + Math.cos(b) * s) + ' ' + n1(y + Math.sin(b) * s); }
+      S.push(`<path d="${d}Z" fill="${hsl(h + R.range(-25, 25), R.range(50, 80), R.range(55, 90), .7)}" stroke="#fff" stroke-opacity=".5" stroke-width=".4"/>`);
+    }
+  }
+  if (k === 'aurora' || (rk >= 4 && k === 'ice')) {
+    for (let i = 0; i < 3; i++) S.push(`<path d="M${n1(cx - r * .8)} ${n1(cy - r * .35 + i * 3)}Q50 ${n1(cy - r * .95 + i * 4)} ${n1(cx + r * .8)} ${n1(cy - r * .35 + i * 3)}" stroke="${hsl([140, 300, 170][i], 90, 65, .55)}" stroke-width="${2.6 - i * .6}" fill="none"/>`);
+  }
+  defs.push(`<clipPath id="${u}c"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>`);
+  defs.push(`<radialGradient id="${u}sh" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>`);
+  body.push(`<g clip-path="url(#${u}c)" opacity="${sp.dark ? .15 : 1}">${S.join('')}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${u}sh)"/>`);
+  if (k === 'lava') body.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${hsl(25, 100, 60, .5)}" stroke-width="1"/>`);
+  else body.push(`<circle cx="${cx}" cy="${cy}" r="${r - .3}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".6"/>`);
+  if (rk >= 3) for (let i = 0, n = rk === 4 ? 5 : 3; i < n; i++) front.push(sparkle(n1(R.range(8, 92)), n1(R.range(8, 92)), n1(R.range(1.5, 3.2)), '#fff', n1(R.range(.6, 1))));
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${defs.join('')}</defs>${back.join('')}${moons.join('')}${body.join('')}${ringFront}${front.join('')}</svg>`;
+}
+
+/* ---------- カード ---------- */
+const ownedKeys = () => new Set(seenPulls().map(p => p.pn));
+const ownCount = k => seenPulls().filter(p => p.pn === k).length;
+const iconKey = () => { const k = S.gacha.icon; return k && k !== 'earth' && ownedKeys().has(k) && planetByKey(k) ? k : 'earth'; };
+function planetCard(key, opt = {}) {
+  const sp = planetSpec(key), rk = sp.r, cls = rk < 0 ? 'home' : RAR[rk];
+  const [dv, du] = sp.solar ? [sp.sunDist, '億km'] : sp.home ? ['0', '光年'] : fmtDist(sp.d);
+  const badge = opt.isNew ? '<span class="pc-new">NEW</span>' : opt.dup ? `<span class="pc-new dup">かさなり ×${opt.dup}</span>` : '';
+  return `<div class="pcard r-${cls} ${opt.mini ? 'pc-mini' : ''}">
+    <div class="pc-in">
+      <div class="pc-head"><b>${esc(sp.name)}</b><span class="rb">${rk < 0 ? 'HOME' : RAR[rk]}</span></div>
+      <div class="pc-art">${planetArt(sp)}${badge}${!opt.mini && sp.tags && sp.tags.length ? `<div class="pc-tags">${sp.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}${opt.mini && opt.count > 1 ? `<span class="pc-cnt">×${opt.count}</span>` : ''}</div>
+      ${opt.mini ? '' : `<div class="pc-type">${esc(sp.type || '')}</div>
+      <p class="pc-desc">${esc(sp.desc)}</p>
+      <div class="pc-mini3"><div><span>大きさ</span><b>地球の${fmtRe(sp.re, sp.reEst)}</b></div><div><span>温度${sp.tEst ? '（推定）' : ''}</span><b>${fmtTemp(sp.t)}</b></div><div><span>1年</span><b>${fmtPeriod(sp.p)}</b></div></div>
+      <div class="pc-stat"><span>${sp.solar ? '太陽からの<br>距離' : '地球からの<br>距離'}</span><b>${dv}<small>${du}</small></b></div>
+      <div class="pc-foot"><span>単語カード 星図鑑</span><span>${sp.y ? `${sp.y}年発見` : sp.solar ? '太陽系' : ''}</span></div>`}
+    </div>
+    ${rk >= 3 ? '<div class="pc-holo"></div>' : ''}
+  </div>`;
+}
+
+/* ---------- パックの在庫 ---------- */
+function pendingPacks() {
+  const L = levelInfo().lv, g = S.gacha, list = [];
+  for (let lv = g.claimedLv + 1; lv <= L; lv++) {
+    const n = packsFor(lv);
+    for (let i = lv === g.claimedLv + 1 ? g.partial : 0; i < n; i++) list.push({ lv, i, n, sure: lv % 10 === 0 && i === n - 1 });
+  }
+  return list;
+}
+const unseenPulls = () => S.gacha.pulls.filter(p => p.seen === false);
+const packsToOpen = () => unseenPulls().length + pendingPacks().length;
+const seenPulls = () => S.gacha.pulls.filter(p => p.seen !== false);
+function drawRarity(sure) {
+  const g = S.gacha;
+  let min = sure ? 2 : 0;
+  if (g.sinceSSR >= PITY - 1) min = 3;
+  const w = RATES.map((v, i) => i >= min ? v : 0), sum = w.reduce((a, b) => a + b, 0);
+  let x = Math.random() * sum;
+  for (let i = 0; i < 6; i++) { x -= w[i]; if (x < 0) return i; }
+  return 0;
+}
+async function drawPack(p) {
+  const g = S.gacha;
+  const r = p.dev ? (p.rk >= 0 ? p.rk : drawRarity(false)) : drawRarity(p.sure);
+  const list = pdb().tiers[r];
+  const pn = list[Math.floor(Math.random() * list.length)];
+  const pull = { id: uid(), pn, r, lv: p.lv, at: Date.now(), seen: false };
+  g.pulls.push(pull);
+  if (!p.dev) {
+    g.sinceSSR = r >= 3 ? 0 : g.sinceSSR + 1;
+    if (p.i === p.n - 1) { g.claimedLv = p.lv; g.partial = 0; } else g.partial = p.i + 1;
+  }
+  await saveMeta('gacha');          // 開ける前に保存（途中でアプリを閉じても消えない）
+  return pull;
+}
+/* カードを見せたときに「見た」にする。レア度がいまのアイコン以上なら、アイコンにする */
+async function markSeen(pull) {
+  const g = S.gacha;
+  const isNew = !ownedKeys().has(pull.pn);
+  pull.seen = true;
+  let auto = false;
+  if (isNew && pull.r >= (planetByKey(iconKey())?.r ?? -1)) { g.icon = pull.pn; auto = true; }
+  await saveMeta('gacha');
+  return { auto, isNew };
+}
+
+/* ---------- 効果音 ---------- */
+function sfx(kind, step = 0) {
+  if (!S.settings.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t0 = actx.currentTime, out = actx.destination;
+    const tone = (f, d, type = 'sine', g = .14, at = 0, f2) => {
+      const o = actx.createOscillator(), v = actx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t0 + at); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + at + d);
+      v.gain.setValueAtTime(.0001, t0 + at); v.gain.exponentialRampToValueAtTime(g, t0 + at + .012); v.gain.exponentialRampToValueAtTime(.0001, t0 + at + d);
+      o.connect(v).connect(out); o.start(t0 + at); o.stop(t0 + at + d + .05);
+    };
+    const noise = (d, f1, f2, g = .18, at = 0) => {
+      const len = Math.floor(actx.sampleRate * d), buf = actx.createBuffer(1, len, actx.sampleRate), ch = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const s = actx.createBufferSource(), bp = actx.createBiquadFilter(), v = actx.createGain();
+      s.buffer = buf; bp.type = 'bandpass'; bp.Q.value = 1.2; bp.frequency.setValueAtTime(f1, t0 + at); bp.frequency.exponentialRampToValueAtTime(f2, t0 + at + d);
+      v.gain.setValueAtTime(g, t0 + at); v.gain.exponentialRampToValueAtTime(.0001, t0 + at + d);
+      s.connect(bp).connect(v).connect(out); s.start(t0 + at);
+    };
+    const arp = (notes, gap, d, type = 'triangle', g = .12) => notes.forEach((f, i) => tone(f, d, type, g, i * gap));
+    switch (kind) {
+      case 'thud': tone(70 + step * 22, .32, 'sine', .32, 0, 40 + step * 10); tone(260 + step * 70, .12, 'triangle', .07); break;
+      case 'up': tone(90, .5, 'sine', .35, 0, 45); noise(.5, 400, 3000, .2); arp([523, 659, 784, 1047, 1319], .05, .25, 'triangle', .1); break;
+      case 'tear': noise(.38, 1800, 7000, .32); break;
+      case 'flash': arp([1568, 2093, 2637, 3136], .035, .35, 'sine', .06); noise(.6, 3000, 9000, .07); break;
+      case 'rare': tone(110, .9, 'sine', .3, 0, 55); arp([392, 523, 659, 784], .07, .6, 'sawtooth', .035); break;
+      case 'reveal': {
+        const sets = [[880], [784, 1047], [659, 880, 1109], [523, 659, 784, 1047, 1319], [523, 659, 784, 1047, 1319, 1568], [392, 523, 659, 784, 1047, 1319, 1568, 2093]];
+        const n = sets[Math.max(0, step)];
+        arp(n, step >= 3 ? .07 : .06, step >= 3 ? .9 : .45, 'triangle', .11);
+        if (step >= 3) { arp(n.map(f => f * 2), .07, .7, 'sine', .04); tone(n[0] / 2, 1.2, 'sine', .12); }
+        if (step >= 5) { arp([1047, 1319, 1568, 2093, 2637], .09, 1.2, 'sine', .05); }
+        break;
+      }
+      case 'pop': tone(1200, .08, 'sine', .08, 0, 1800); break;
+    }
+  } catch (e) {}
+}
+
+/* ---------- 画面 ---------- */
+function viewGacha() {
+  return `<div class="gacha" id="gacha">
+    <div class="g-stars"></div><div class="g-stars s2"></div>
+    <div class="g-top"><button class="g-x" data-act="gachaClose" aria-label="とじる">${ic('x')}</button>
+      <div class="g-ttl" id="gTtl"></div><div class="g-cnt" id="gCnt"></div></div>
+    <div class="g-stage" id="gStage"></div>
+    <div class="g-bottom" id="gBottom"></div>
+    <div class="g-flash" id="gFlash"></div>
+    <canvas class="g-confetti" id="gConf"></canvas>
+  </div>`;
+}
+function starField(n, seed) {
+  const R = mkR(seed);
+  return Array.from({ length: n }, () => `${Math.round(R.range(0, 100))}vw ${Math.round(R.range(0, 100))}vh 0 ${R.chance(.15) ? 1 : 0}px rgba(255,255,255,${n1(R.range(.3, .9))})`).join(',');
+}
+function mountGacha() {
+  $$('.g-stars')[0].style.boxShadow = starField(70, 1);
+  $$('.g-stars')[1].style.boxShadow = starField(40, 2);
+  const dev = S.devGacha;
+  S.devGacha = null;
+  const queue = dev ? [{ dev: true, rk: dev.rk, lv: levelInfo().lv }] : [...unseenPulls().map(p => ({ replay: p, lv: p.lv })), ...pendingPacks()];
+  S.gs = { queue, idx: 0, results: [], token: Symbol(), busy: false, dev: dev || null };
+  if (!queue.length) return gachaSummary(true);
+  runPack();
+}
+const gAlive = tok => S.gs && S.gs.token === tok && route().name === 'gacha';
+function wait(ms, tok) { return new Promise(r => setTimeout(r, ms)).then(() => gAlive(tok)); }
+function tierSteps(rk) {
+  // 光り方の段階。たまに一段下で止まってから「昇格」する
+  const steps = [0];
+  for (let t = 1; t <= Math.min(rk, 4); t++) steps.push(t);
+  if (rk === 5) steps.push(5);
+  let fake = rk >= 3 && Math.random() < .45 ? steps.length - 1 : -1;
+  return { steps, fake };
+}
+async function runPack() {
+  const gs = S.gs;
+  if (!gs || gs.busy) return;
+  gs.busy = true;
+  const tok = gs.token = Symbol();                       // パックごとに合言葉を変える（前の演出は止まる）
+  const p = gs.queue[gs.idx];
+  const pull = p.replay || await drawPack(p);
+  if (!gAlive(tok)) return;
+  gs.results.push(pull);
+  const rk = pull.r;
+  $('#gTtl').textContent = p.dev ? `開発者モード${p.rk >= 0 ? `（${RAR[p.rk]}）` : ''}` : p.replay ? `Lv ${p.lv} ボーナス（つづき）` : `Lv ${p.lv} ${p.sure ? 'ボーナス（SR以上確定）' : 'ボーナス'}`;
+  $('#gCnt').textContent = gs.dev ? `${gs.idx + 1} / ∞` : `${gs.idx + 1} / ${gs.queue.length}`;
+  $('#gBottom').innerHTML = '';
+  const stage = $('#gStage');
+  stage.className = 'g-stage';
+  stage.style.setProperty('--tc', TIER_COL[0]);
+  stage.innerHTML = `
+    <div class="g-rays"></div>
+    <div class="g-aura"></div>
+    <div class="pack enter" id="pack">
+      <div class="pk-top"><div class="pk-zig"></div></div>
+      <div class="pk-body">
+        <div class="pk-sheen"></div>
+        <div class="pk-logo">${ic('card')}</div>
+        <div class="pk-title">星のパック</div>
+        <div class="pk-sub">PLANET PACK</div>
+        <div class="pk-dots">${'<i></i>'.repeat(5)}</div>
+        <div class="pk-zig b"></div>
+      </div>
+      <div class="pk-line"><i id="tearBar"></i></div>
+      <div class="pk-light"></div>
+    </div>`;
+  if (!await wait(650, tok)) return;
+  // ── 光の演出 ──
+  const { steps, fake } = tierSteps(rk);
+  for (let si = 1; si < steps.length; si++) {
+    const t = steps[si];
+    if (si === fake) {                                   // じらしてから昇格
+      if (!await wait(1050, tok)) return;
+      flash(.85); shake(); sfx('up'); buzz([30, 30, 60]);
+    } else { sfx('thud', si); buzz(18); }
+    setTier(stage, t);
+    if (!await wait(si === fake ? 750 : 560, tok)) return;
+  }
+  if (!await wait(250, tok)) return;
+  // ── 開ける ──
+  $('#gBottom').innerHTML = `<div class="g-hint"><span class="arrow">${ic('right')}</span>パックの上をなぞって開ける</div>`;
+  await waitTear(tok);
+  if (!gAlive(tok)) return;
+  const pack = $('#pack');
+  pack.classList.add('torn');
+  sfx('tear'); buzz(25);
+  $('#gBottom').innerHTML = '';
+  if (!await wait(380, tok)) return;
+  flash(1); sfx('flash');
+  if (!await wait(260, tok)) return;
+  // ── レア度の文字 ──
+  if (rk >= 2) {
+    stage.innerHTML = `<div class="g-rays on"></div><div class="g-aura"></div>
+      <div class="rtext rt-${RAR[rk]}">${rk === 5 ? '<small>LEGEND RARE</small>' : rk === 4 ? '<small>ULTRA RARE</small>' : ''}<b>${RAR[rk]}</b></div>`;
+    setTier(stage, rk);
+    sfx(rk >= 3 ? 'rare' : 'thud', 3); buzz(rk >= 4 ? [40, 40, 80] : 30);
+    if (rk >= 4) shake();
+    if (!await wait(rk === 5 ? 2400 : rk === 4 ? 1900 : rk === 3 ? 1500 : 1150, tok)) return;
+    flash(.9);
+  }
+  // ── カード ──
+  stage.innerHTML = `${rk >= 3 ? '<div class="g-rays on soft"></div>' : ''}<div class="g-aura soft"></div>
+    <div class="reveal" id="reveal"><div class="rv-in"><div class="rv-back"><div class="rv-logo">${ic('card')}</div></div><div class="rv-front" id="rvFront">${planetCard(pull.pn, { isNew: !ownedKeys().has(pull.pn) })}</div></div></div>`;
+  setTier(stage, Math.max(0, rk));
+  if (!await wait(60, tok)) return;
+  $('#reveal').classList.add('flip');
+  if (!await wait(420, tok)) return;
+  const { auto, isNew } = await markSeen(pull);
+  if (!gAlive(tok)) return;
+  if (!isNew) $('#rvFront').innerHTML = planetCard(pull.pn, { dup: ownCount(pull.pn) });
+  sfx('reveal', rk); buzz(rk >= 3 ? [20, 30, 20] : 12);
+  if (rk >= 3) confetti(rk);
+  $('#reveal').classList.add('pop');
+  const last = !gs.dev && gs.idx === gs.queue.length - 1;
+  const sp = planetSpec(pull.pn);
+  $('#gBottom').innerHTML = `<div class="g-name"><span class="rb2 r-${RAR[rk]}">${RAR[rk]}</span>${esc(sp.name)}</div>
+    <div class="g-sub">${auto ? 'ホームのアイコンになりました' : !isNew ? 'もう持っている星（かさなり）' : iconKey() === pull.pn ? '' : `<button class="g-link" data-act="setIcon" data-id="${esc(pull.pn)}">アイコンにする</button>`}</div>
+    ${gs.dev ? `<div class="row2"><button class="btn" data-act="gachaDone">まとめ</button><button class="btn primary g-next" data-act="gachaNext">もう1回引く</button></div>`
+      : `<button class="btn primary block g-next" data-act="${last ? 'gachaDone' : 'gachaNext'}">${last ? 'まとめを見る' : `次のパックを開ける（あと${gs.queue.length - gs.idx - 1}）`}</button>`}`;
+  gs.busy = false;
+}
+function setTier(stage, t) {
+  stage.style.setProperty('--tc', TIER_COL[Math.max(0, t)]);
+  stage.dataset.tier = t;
+  const a = stage.querySelector('.g-aura');
+  if (a) { a.classList.remove('pulse'); void a.offsetWidth; a.classList.add('pulse'); }
+}
+function flash(o = 1) { const f = $('#gFlash'); if (!f) return; f.style.setProperty('--o', o); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+function shake() { const g = $('#gacha'); if (!g) return; g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); }
+function waitTear(tok) {
+  return new Promise(res => {
+    const pack = $('#pack'), bar = $('#tearBar');
+    if (!pack) return res();
+    let sx = 0, sy = 0, t0 = 0, on = false, prog = 0, done = false;
+    const finish = () => { if (done) return; done = true; clearInterval(chk); res(); };
+    const chk = setInterval(() => { if (!gAlive(tok)) finish(); }, 300);
+    pack.addEventListener('pointerdown', e => { on = true; sx = e.clientX; sy = e.clientY; t0 = performance.now(); try { pack.setPointerCapture(e.pointerId); } catch (_) {} });
+    pack.addEventListener('pointermove', e => {
+      if (!on) return;
+      prog = Math.max(prog, Math.min(1, (e.clientX - sx) / (pack.offsetWidth * .8)));
+      bar.style.width = (prog * 100) + '%';
+      pack.style.setProperty('--tilt', `${n1(Math.min(8, Math.max(-8, (e.clientX - sx) / 20)))}deg`);
+      if (prog >= 1) finish();
+    });
+    pack.addEventListener('pointerup', e => {
+      if (!on) return;
+      on = false;
+      const tap = Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - t0 < 350;
+      if (prog > .5 || tap) { bar.style.width = '100%'; finish(); }
+      else { prog = 0; bar.style.width = '0'; pack.style.setProperty('--tilt', '0deg'); }
+    });
+    pack.addEventListener('pointercancel', () => { on = false; });
+  });
+}
+function confetti(rk) {
+  const cv = $('#gConf');
+  if (!cv) return;
+  const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const cols = rk >= 5 ? ['#FF5E7E', '#FFB347', '#FFE066', '#5FE08A', '#4FC3F7', '#9B7BFF', '#FF8AD8'] : rk === 4 ? ['#FF5C8A', '#FFC2D8', '#fff', '#FFD86B', '#B48CFF'] : ['#FFD24A', '#FFF1B8', '#fff', '#E0A630', '#B48CFF'];
+  const N = rk >= 5 ? 170 : rk === 4 ? 140 : 100;
+  const ps = Array.from({ length: N }, () => ({ x: W / 2 + (Math.random() - .5) * 60, y: H * .42, vx: (Math.random() - .5) * 13, vy: -Math.random() * 14 - 4, s: Math.random() * 6 + 4, a: Math.random() * 6.28, va: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)], star: Math.random() < .25 }));
+  const t0 = performance.now();
+  const tick = now => {
+    const el = now - t0;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of ps) {
+      p.vy += .32; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.globalAlpha = Math.max(0, 1 - el / 2800); ctx.fillStyle = p.c;
+      if (p.star) { ctx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? p.s * .3 : p.s * .8, b = i * Math.PI / 4; ctx.lineTo(Math.cos(b) * r, Math.sin(b) * r); } ctx.fill(); }
+      else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      ctx.restore();
+    }
+    if (el < 2900 && $('#gConf') === cv) requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H);
+  };
+  requestAnimationFrame(tick);
+}
+function gachaSummary(empty) {
+  const gs = S.gs;
+  $('#gTtl').textContent = empty ? '' : 'まとめ';
+  $('#gCnt').textContent = '';
+  const res = (gs?.results || []).slice().sort((a, b) => b.r - a.r);
+  $('#gStage').innerHTML = empty
+    ? `<div class="g-empty">${ic('card')}<p>未開封のパックはありません。<br>問題を解いてレベルを上げると、パックがもらえます。</p></div>`
+    : `<div class="g-sum" data-scroll>${res.map(p => `<button class="g-sumcard" data-act="showPlanet" data-id="${esc(p.pn)}">${planetCard(p.pn, { mini: true })}</button>`).join('')}</div>`;
+  $('#gBottom').innerHTML = `<div class="row2"><button class="btn" data-act="openZukan">星図鑑を見る</button><button class="btn primary" data-act="gachaClose">閉じる</button></div>`;
+}
+
+/* ---------- 星図鑑 ---------- */
+function viewZukan() {
+  const g = S.gacha, pend = packsToOpen();
+  const seen = seenPulls();
+  // 星ごとに1枚（新しく見つけた順）
+  const order = [], cnt = new Map();
+  for (let i = seen.length - 1; i >= 0; i--) { const k = seen[i].pn; if (!cnt.has(k)) order.push(k); cnt.set(k, (cnt.get(k) || 0) + 1); }
+  const all = ['earth', ...order];
+  const tiers = pdb().tiers;
+  const counts = RAR.map((_, i) => order.filter(k => planetByKey(k)?.r === i).length);
+  const f = S.ui.zf ?? -1;
+  const shown = f < 0 ? all : all.filter(k => planetByKey(k)?.r === f);
+  const favIds = g.favs.filter(k => all.includes(k));
+  const L = levelInfo();
+  const ik = iconKey();
+  const item = k => `<button class="z-item ${k === ik ? 'cur' : ''}" data-act="showPlanet" data-id="${esc(k)}">${planetCard(k, { mini: true, count: cnt.get(k) || 1 })}${favIds.includes(k) ? `<span class="z-fav">${ic('starFill')}</span>` : ''}${k === ik ? '<span class="z-cur">アイコン</span>' : ''}</button>`;
+  return `<div class="topbar"><a class="round-btn" href="#/home" aria-label="もどる">${ic('back')}</a></div>
+    <h1 class="h1">星図鑑</h1>
+    <div class="z-sum"><div><b>${all.length.toLocaleString()}<small> / ${totalPlanets().toLocaleString()}</small></b><span>見つけた星</span></div><div><b>Lv ${L.lv}</b><span>次まで あと${L.remain}問</span></div></div>
+    <div class="z-rar"><button class="rb2 zf ${f < 0 ? 'on' : ''}" data-act="zFilter" data-v="-1">すべて</button>${RAR.map((r, i) => `<button class="rb2 zf r-${r} ${f === i ? 'on' : ''}" data-act="zFilter" data-v="${i}">${r}<b>${counts[i]}/${tiers[i].length.toLocaleString()}</b></button>`).join('')}</div>
+    ${pend ? `<button class="pack-row" data-act="openGacha"><span class="pr-ic">${ic('card')}</span><span class="pr-t"><b>未開封のパック</b><small>タップして開ける</small></span><span class="pr-n">×${pend}</span></button>` : ''}
+    ${f < 0 ? `<div class="z-label">${ic('starFill')}お気に入り${favIds.length ? `<span>${favIds.length}</span>` : ''}</div>
+    ${favIds.length ? `<div class="z-grid z-favs">${favIds.map(item).join('')}</div>` : `<div class="z-empty">星をタップして「お気に入り」にすると、ここに並びます。</div>`}` : ''}
+    <div class="z-label">${f < 0 ? 'すべての星' : RAR[f] + ' の星'}<span>${shown.length}</span></div>
+    ${shown.length ? `<div class="z-grid">${shown.map(item).join('')}</div>` : `<div class="z-empty">まだ見つけていません。</div>`}
+    <details class="z-rates"><summary>星のパックについて</summary>
+      <p>どの星も、実際に見つかっている本物の惑星です（太陽系の外の惑星 約5,300個と、太陽系の仲間）。絵はデータをもとにした想像図です。</p>
+      <p>レベルが上がるとパックが1つもらえます。<b>Lv5の倍数では2つ、Lv10の倍数では3つ</b>（3つめはSR以上が確定）。</p>
+      <p>出る確率：${RAR.map((r, i) => `${r} ${RATES[i]}%`).join(' ／ ')}。めずらしい性質をもつ星ほど、レア度が高くなります。</p>
+      <p>SSR以上が${PITY}パック続けて出なかったときは、次のパックでSSR以上が確定します。</p>
+      <p class="z-src">惑星データ：Open Exoplanet Catalogue（2023年10月時点）ほか</p>
+    </details>`;
+}
+function showPlanet(key) {
+  const o = planetByKey(key);
+  if (!o) return;
+  const isIcon = iconKey() === key;
+  const fav = () => S.gacha.favs.includes(key);
+  const inGacha = route().name === 'gacha';
+  openSheet(`<div class="planet-sheet">${planetCard(key)}</div>
+    <button class="fav-btn ${fav() ? 'on' : ''}" data-x="fav">${ic('starFill')}<span>${fav() ? 'お気に入り' : 'お気に入りにする'}</span></button>
+    ${isIcon ? `<p class="note" style="text-align:center;margin:14px 0 4px">いまホームのアイコンです</p><button class="btn block" data-x="close">閉じる</button>`
+      : `<div class="row2" style="margin-top:16px"><button class="btn" data-x="close">閉じる</button><button class="btn primary" data-x="icon">アイコンにする</button></div>`}`,
+    el => el.addEventListener('click', async e => {
+      const b = e.target.closest('[data-x]');
+      if (!b) return;
+      if (b.dataset.x === 'fav') {
+        const g = S.gacha;
+        if (fav()) g.favs = g.favs.filter(x => x !== key); else g.favs.unshift(key);
+        await saveMeta('gacha');
+        b.classList.toggle('on', fav());
+        b.querySelector('span').textContent = fav() ? 'お気に入り' : 'お気に入りにする';
+        if (fav()) sound('done');
+        if (!inGacha) render();
+        return;
+      }
+      if (b.dataset.x === 'icon') { S.gacha.icon = key; await saveMeta('gacha'); toast('アイコンにしました'); }
+      closeSheet();
+      if (!inGacha) render();
+    }));
 }
 
 /* ---------------- 画像 ---------------- */
@@ -774,6 +1649,17 @@ function sound(kind) {
 }
 const buzz = ms => { if (S.settings.vibe && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
 
+/* iPhone は、最初に指が触れたときでないと音を出せないので、そのときに準備しておく */
+function unlockAudio() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+    s.buffer = b; s.connect(actx.destination); s.start(0);
+  } catch (e) {}
+}
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!actx || actx.state !== 'running') unlockAudio(); }, { passive: true }));
+
 /* ---------------- シート・トースト ---------------- */
 let sheetClose = null;
 function openSheet(html, mount, onClose, opt = {}) {
@@ -815,6 +1701,21 @@ function promptText(title, value = '', placeholder = '', ok = '決定') {
         $('[data-x=no]', el).onclick = () => fin(null);
         $('[data-x=yes]', el).onclick = go;
         inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) go(); });
+        setTimeout(() => inp.focus(), 60);
+      }, () => fin(null));
+  });
+}
+function promptPass() {
+  return new Promise(res => {
+    let done = false;
+    const fin = v => { if (done) return; done = true; closeSheet(); res(v); };
+    openSheet(`<h2>開発者モード</h2><div class="field"><input type="password" id="pw" placeholder="パスワード" autocomplete="off" enterkeyhint="done"></div>
+      <div class="row2"><button class="btn" data-x="no">キャンセル</button><button class="btn primary" data-x="yes">OK</button></div>`,
+      el => {
+        const inp = $('#pw', el);
+        $('[data-x=no]', el).onclick = () => fin(null);
+        $('[data-x=yes]', el).onclick = () => fin(inp.value);
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) fin(inp.value); });
         setTimeout(() => inp.focus(), 60);
       }, () => fin(null));
   });
@@ -867,6 +1768,8 @@ function render() {
     case 'records': html = viewRecords(); break;
     case 'settings': html = viewSettings(); break;
     case 'scan': html = viewScan(arg); break;
+    case 'zukan': html = viewZukan(); break;
+    case 'gacha': v.className = 'full'; html = viewGacha(); break;
     case 'study':
       if (!S.sess) return go('#/home', true);
       v.className = 'full'; html = viewStudy(); break;
@@ -875,8 +1778,11 @@ function render() {
   document.body.classList.toggle('hide-tab', !main);
   $$('#tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (main ? (name === 'home' || !TABS[name] ? 'home' : name) : '')));
   v.innerHTML = html;
+  updateScrollLock();
   hydrate(v);
   if (name === 'study') mountStudy();
+  if (name === 'gacha') mountGacha(); else if (S.gs) S.gs = null;
+  if (['home', 'folders', 'records', 'zukan'].includes(name)) S.lastMain = location.hash || '#/home';
   if (S.lastHash !== location.hash) { window.scrollTo(0, 0); S.lastHash = location.hash; }
 }
 
@@ -898,17 +1804,19 @@ function viewHome() {
   const todayN = todayQueue().length;
   const weakN = S.cards.filter(c => c.weak).length;
   const d = new Date();
+  const isp = planetSpec(iconKey()), pend = packsToOpen();
   return top + `<p class="eyebrow">${d.getMonth() + 1}月${d.getDate()}日 ${WD[d.getDay()]}曜日</p>
   <section class="level">
-    <button class="level-head" data-act="levels" aria-label="レベルの一覧">
+    <button class="level-head" data-act="openZukan" aria-label="星図鑑">
       <div class="lv"><small>Lv</small><b>${L.lv}</b></div>
       <div class="lv-mid">
-        <div class="lv-name">${esc(L.cur.name)}<span>${L.next ? `あと ${L.remain}問` : '最高レベル'}</span></div>
+        <div class="lv-name"><em>${esc(isp.name)}</em></div>
         <div class="bar"><i style="width:${L.pct}%"></i></div>
-        <div class="lv-dist">${esc(L.cur.dist)}</div>
+        <div class="lv-dist"><span>${isp.home ? 'ここから旅がはじまる' : isp.solar ? '太陽系の仲間' : isp.d != null ? `地球から ${fmtDist(isp.d).join('')}` : esc(isp.type || '')}</span><span>次まで あと${L.remain}問</span></div>
       </div>
-      <div class="avatar">${planetSVG(L.cur.key)}</div>
+      <div class="avatar">${planetArt(isp)}${pend ? `<span class="av-badge">${pend}</span>` : ''}</div>
     </button>
+    ${pend ? `<button class="pack-row" data-act="openGacha"><span class="pr-ic">${ic('card')}</span><span class="pr-t"><b>未開封のパック</b><small>タップして開ける</small></span><span class="pr-n">×${pend}</span></button>` : ''}
     <div class="modes">
     <button class="mode" data-act="studyToday"><span class="mode-ic solid">${ic('play')}</span>
       <span><div class="mode-t">自動出題</div><div class="mode-s">今日の問題</div></span><span class="mode-n">${todayN}</span>${ic('chev', 'chev')}</button>
@@ -1239,11 +2147,13 @@ function flipCard() {
   updateStudyUI();
 }
 function bindSwipe(el) {
-  let sx = 0, sy = 0, dx = 0, t0 = 0, active = false, horiz = null;
+  let sx = 0, sy = 0, dx = 0, t0 = 0, active = false, horiz = null, raf = 0;
+  const paint = () => { raf = 0; setCardT(el, dx); setTips(dx); };
   el.addEventListener('pointerdown', e => {
     if (e.target.closest('button') || S.sess.lock) return;
     active = true; horiz = null; sx = e.clientX; sy = e.clientY; dx = 0; t0 = performance.now();
     el.classList.remove('enter', 'enter-r', 'enter-l');
+    el.classList.add('dragging');
     el.style.transition = 'none';
     try { el.setPointerCapture(e.pointerId); } catch (_) {}
   });
@@ -1254,11 +2164,13 @@ function bindSwipe(el) {
     if (!horiz) return;
     dx = mx;
     if (dx > 0 && S.sess.i === 0) dx = dx * 0.35;          // 最初のカードでは右に動きにくく
-    setCardT(el, dx); setTips(dx);
+    if (!raf) raf = requestAnimationFrame(paint);
   });
   const end = () => {
     if (!active) return;
     active = false;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    el.classList.remove('dragging');
     const dt = performance.now() - t0, v = Math.abs(dx) / Math.max(dt, 1);
     el.style.transition = '';
     const fast = v > 0.55 && Math.abs(dx) > 30;
@@ -1270,7 +2182,8 @@ function bindSwipe(el) {
   el.addEventListener('pointerup', end);
   el.addEventListener('pointercancel', () => {         // スクロールなどで中断されたときは裏返さない
     if (!active) return;
-    active = false; el.style.transition = ''; setCardT(el, 0); setTips(0);
+    active = false; if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    el.classList.remove('dragging'); el.style.transition = ''; setCardT(el, 0); setTips(0);
   });
 }
 /* 今のカードの結果を記録（裏を見たカードだけ） */
@@ -1359,16 +2272,19 @@ function showResult(fresh) {
   $('#sn').textContent = '';
   $('#sbar').style.width = '100%';
   $('#hint').textContent = '';
-  const L0 = levelInfo(s.xp0), L = levelInfo(), up = L.lv > L0.lv;
+  const L0 = levelInfo(s.xp0), L = levelInfo(), up = L.lv > L0.lv, pend = packsToOpen();
+  const isp = planetSpec(iconKey());
   if (fresh) { up ? (sound('up'), buzz([20, 40, 20])) : sound('done'); }
   $('#stage').innerHTML = `<div class="result">
-    <div class="res-planet ${up ? 'up' : ''}">${planetSVG(L.cur.key)}</div>
-    ${up ? `<div class="lvup">LEVEL UP</div><div class="res-big">${esc(L.cur.name)}に到着！</div>` : `<div class="res-big">おつかれさま！</div>`}
+    <div class="res-planet ${up ? 'up' : ''}">${planetArt(isp)}</div>
+    ${up ? `<div class="lvup">LEVEL UP</div><div class="res-big">Lv ${L.lv} になった！</div>` : `<div class="res-big">おつかれさま！</div>`}
     <div class="res-stats"><div><b>${s.answered}</b><span>解いた</span></div><div><b>${s.answered - s.weakN}</b><span>わかった</span></div><div class="w"><b>${s.weakN}</b><span>苦手</span></div></div>
-    <div class="res-lv">Lv ${L.lv} ${esc(L.cur.name)} ・ ${L.next ? `次の星まで あと ${L.remain}問` : '最高レベル'}</div>
+    <div class="res-lv">Lv ${L.lv} ・ 次のレベルまで あと ${L.remain}問</div>
     <div class="bar"><i style="width:${L.pct}%"></i></div>
   </div>`;
-  $('#sact').innerHTML = (s.weakN ? `<button class="btn" data-act="againWeak">苦手を復習</button>` : '') + `<button class="btn primary" data-act="leaveStudy">終わる</button>`;
+  $('#sact').innerHTML = pend
+    ? `<button class="btn" data-act="leaveStudy">終わる</button><button class="btn primary" data-act="studyToGacha">${ic('card')}パックを開ける（${pend}）</button>`
+    : (s.weakN ? `<button class="btn" data-act="againWeak">苦手を復習</button>` : '') + `<button class="btn primary" data-act="leaveStudy">終わる</button>`;
 }
 
 /* =========================================================
@@ -1460,7 +2376,16 @@ function viewSettings() {
       <button class="item" data-act="offline">${ic('wifi')}オフラインで使うには${chev}</button>
     </div>
     <div class="list" style="margin-top:28px"><button class="item danger" data-act="wipe">データを全部削除</button></div>
-    <p class="ver">単語カード ${APP_VERSION}</p>`;
+    ${S.dev ? `<div class="sec-label">開発者モード</div>
+    <div class="list">
+      <button class="item" data-act="devGacha">${ic('card')}パックを無限に引く<span class="val">${S.devRk >= 0 ? RAR[S.devRk] + ' 確定' : 'ふつうの確率'}</span>${ic('chev', 'chev')}</button>
+      <button class="item" data-act="devRk">出るレア度<span class="val">${S.devRk >= 0 ? RAR[S.devRk] : 'ランダム'}</span>${ic('chev', 'chev')}</button>
+      <button class="item" data-act="devPack">未開封のパックを1つ増やす${ic('chev', 'chev')}</button>
+      <button class="item" data-act="devResetZukan">図鑑を空にする${ic('chev', 'chev')}</button>
+      <button class="item" data-act="devOff">開発者モードを終わる${ic('chev', 'chev')}</button>
+    </div>` : ''}
+    <p class="ver">単語カード ${APP_VERSION}</p>
+    ${S.dev ? '' : `<button class="dev-link" data-act="devOn">開発者モード</button>`}`;
 }
 function pickOption(title, opts, cur) {
   return new Promise(res => {
@@ -1476,7 +2401,7 @@ function showHowto() {
     <li><b>カードを作る</b><br>「自分で書く」で入力するか、専用プリントに手書きしてスキャンしたPDFを「プリントから」で読み込みます。</li>
     <li><b>カードをタップで裏返す</b><br>答えが出ます。<b>左へスワイプで次のカード</b>、右へスワイプで前のカードに戻ります。</li>
     <li><b>わからなかったら「苦手」</b><br>裏の「苦手」ボタンを押すと、苦手な問題に入ります。続けてわかれば卒業です。</li>
-    <li><b>解くほどレベルアップ</b><br>地球を出発して、遠くの星へ進みます。次はどの星かはお楽しみに。</li>
+    <li><b>解くほどレベルアップ</b><br>レベルが上がると「星のパック」がもらえます。開けると、宇宙のどこかの星が見つかります。遠い星ほどめずらしい星です。</li>
     <li><b>ときどきバックアップ</b><br>データはこの端末の中だけにあります。設定の「学習データを書き出す」で保存しておきましょう。</li>
   </ol><button class="btn primary block" data-x="ok">はじめる</button>`,
     el => $('[data-x=ok]', el).onclick = () => closeSheet(),
@@ -1492,19 +2417,6 @@ function showOffline() {
     <p class="note" style="margin-bottom:16px">iPhone では、Safari でひらいたときとホーム画面からひらいたときで、保存場所が別々です。いつも同じ方法でひらいてください。うつすときは「書き出す」→「読み込む」を使います。</p>
     <button class="btn primary block" data-x="ok">わかった</button>`, el => $('[data-x=ok]', el).onclick = () => closeSheet());
 }
-function showLevels() {
-  const L = levelInfo();
-  const reached = LEVELS.slice(0, L.lv);
-  const mystery = `<span class="pl mystery"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1A1430"/><g fill="#fff" opacity=".6"><circle cx="18" cy="22" r="1"/><circle cx="80" cy="16" r="1.2"/><circle cx="84" cy="74" r=".9"/><circle cx="14" cy="80" r=".8"/></g><circle cx="50" cy="50" r="28" fill="none" stroke="#8C7BD9" stroke-width="2" stroke-dasharray="3 5" opacity=".8"/><text x="50" y="62" text-anchor="middle" font-size="34" font-weight="700" fill="#B9ADF2" font-family="sans-serif">?</text></svg></span>`;
-  openSheet(`<h2>星の旅</h2><p class="p">問題を解くほど、地球から遠くの星へ進みます。次はどんな星にたどり着くかは、着いてからのお楽しみ。いま <b>${S.stats.xp}</b>問。</p>
-    <div class="list lvlist">${L.next ? `<div class="item lock-next">${mystery}<span><div class="nm"><small>Lv ${L.lv + 1}</small>？？？</div><div class="ds">まだ見ぬ星</div></span><span class="val">あと ${L.remain}問</span></div>` : ''}${reached.map((l, i) => {
-      const cur = i + 1 === L.lv;
-      return `<div class="item ${cur ? 'cur' : ''}"><span class="pl">${planetSVG(l.key)}</span>
-        <span><div class="nm"><small>Lv ${i + 1}</small>${esc(l.name)}</div><div class="ds">${esc(l.dist)}</div></span>
-        <span class="val">${cur ? 'いまここ' : ic('check')}</span></div>`;
-    }).reverse().join('')}</div>`);
-}
-
 
 /* ---------- 専用プリント（PDF） ---------- */
 const PRINT_PDF = 'print-sheet.pdf', PRINT_NAME = '単語カード_専用プリント.pdf';
@@ -1543,7 +2455,7 @@ async function buildBackup() {
   const images = {};
   for (const r of await DB.all('images')) images[r.id] = await blobToDataURL(r.blob);
   return JSON.stringify({ app: 'tangocard', format: 1, appVersion: APP_VERSION, exportedAt: new Date().toISOString(),
-    folders: S.folders, cards: S.cards, images, meta: { settings: S.settings, stats: S.stats, log: S.log, daily: S.daily } });
+    folders: S.folders, cards: S.cards, images, meta: { settings: S.settings, stats: S.stats, log: S.log, daily: S.daily, gacha: S.gacha } });
 }
 async function exportFlow() {
   toast('バックアップを準備しています…');
@@ -1618,7 +2530,7 @@ function importFlow() {
     if (d.cards.length) await DB.put('cards', ...d.cards);
     for (let i = 0; i < imgs.length; i += 50) await DB.put('images', ...imgs.slice(i, i + 50));
     const m = d.meta || {};
-    await DB.put('meta', ...['settings', 'stats', 'log', 'daily'].filter(k => m[k]).map(k => ({ key: k, value: m[k] })));
+    await DB.put('meta', ...['settings', 'stats', 'log', 'daily', 'gacha'].filter(k => m[k]).map(k => ({ key: k, value: m[k] })));
     urlCache.forEach(u => URL.revokeObjectURL(u)); urlCache.clear();
     await loadState();
     toast('読み込みました');
@@ -1933,7 +2845,20 @@ const ACT = {
     toast('見本のフォルダを入れました');
     go('#/folder/' + f.id);
   },
-  levels: showLevels,
+  openZukan() { go('#/zukan'); },
+  openGacha() { go('#/gacha'); },
+  studyToGacha() { S.sess = null; go('#/gacha', true); },
+  gachaNext() {
+    const gs = S.gs;
+    if (!gs || gs.busy) return;
+    if (gs.dev) gs.queue.push({ dev: true, rk: gs.dev.rk, lv: levelInfo().lv });
+    if (gs.idx >= gs.queue.length - 1) return;
+    gs.idx++; runPack();
+  },
+  gachaDone() { if (!S.gs || S.gs.busy) return; S.gs.busy = true; gachaSummary(false); },
+  gachaClose() { S.gs = null; history.length > 1 && S.lastMain ? go(S.lastMain, true) : go('#/home', true); },
+  async setIcon(el) { const box = el.parentElement; S.gacha.icon = el.dataset.id; await saveMeta('gacha'); if (box) box.textContent = 'ホームのアイコンになりました'; },
+  showPlanet(el) { showPlanet(el.dataset.id); },
   howto: showHowto,
   offline: showOffline,
   studyToday() {
@@ -2089,6 +3014,7 @@ const ACT = {
     startStudy(cs, '苦手だけもう一度');
     if (S.sess) { S.sess.from = from; render(); }
   },
+  zFilter(el) { const v = Number(el.dataset.v); S.ui.zf = S.ui.zf === v ? -1 : v; render(); },
   recMetric(el) { S.ui.recMetric = el.dataset.k; render(); },
   recDay(el) { S.ui.recSel = el.dataset.k; render(); },
   recMonth(el) {
@@ -2110,6 +3036,30 @@ const ACT = {
     const v = await pickOption('1日の新しいカード', [[10, '10枚'], [20, '20枚'], [30, '30枚'], [50, '50枚'], [100, '100枚'], [0, '制限なし']], S.settings.newPerDay);
     if (v == null) return;
     S.settings.newPerDay = v; await saveMeta('settings'); render();
+  },
+  async devOn() {
+    const pw = await promptPass();
+    if (pw == null) return;
+    if (hashStr(pw + '|tangocard') !== 2234778729) return toast('パスワードがちがいます');
+    S.dev = true; sessionStorage.setItem('tc-dev', '1'); toast('開発者モードになりました'); render();
+  },
+  devOff() { S.dev = false; sessionStorage.removeItem('tc-dev'); render(); },
+  devGacha() { S.devGacha = { rk: S.devRk ?? -1 }; S.lastMain = '#/settings'; go('#/gacha'); },
+  async devRk() {
+    const v = await pickOption('出るレア度', [[-1, 'ランダム（ふつうの確率）'], ...RAR.map((r, i) => [i, `${r} 確定`])], S.devRk ?? -1);
+    if (v == null) return;
+    S.devRk = v; render();
+  },
+  async devPack() {
+    // 経験値を次のレベルまで足して、パックを1つ増やす
+    const L = levelInfo();
+    S.stats.xp += L.remain; await saveMeta('stats');
+    toast(`Lv ${levelInfo().lv} になりました（パック +${packsFor(levelInfo().lv)}）`); render();
+  },
+  async devResetZukan() {
+    if (!(await ask('図鑑を空にする', '集めた星・お気に入り・アイコンをすべて消します。レベルはそのままです。', '空にする', true))) return;
+    Object.assign(S.gacha, { pulls: [], favs: [], icon: 'earth', sinceSSR: 0 });
+    await saveMeta('gacha'); toast('図鑑を空にしました'); render();
   },
   printSheet: savePrintSheet,
   export: exportFlow,
@@ -2251,6 +3201,38 @@ document.addEventListener('pointerdown', e => {
   document.addEventListener('scroll', () => { if (cur) { cur.classList.remove('is-pressed'); cur = null; } }, { passive: true, capture: true });
   document.addEventListener('touchstart', () => {}, { passive: true });   // iOS で :active を有効にする
 })();
+
+/* 縦揺れ止め：
+   出題画面は常に固定。ほかの画面は「中身が画面に収まっているとき」は動かないようにする
+   （記録・設定や、カードが多いフォルダなど、はみ出すときだけスクロールできる） */
+function pageScrollable() {
+  const name = route().name;
+  if (name === 'study' || name === 'gacha') return false;
+  if (name === 'zukan') return true;
+  if (name === 'records' || name === 'settings') return true;
+  const v = $('#view'), last = v.lastElementChild;
+  if (!last) return false;
+  let bottom = 0;
+  for (const el of v.children) { const r = el.getBoundingClientRect(); if (r.height) bottom = Math.max(bottom, r.bottom); }
+  const reserve = document.body.classList.contains('hide-tab') ? 16 : 100;   // 下のタブバーのぶん
+  return bottom + window.scrollY > window.innerHeight - reserve + 1;
+}
+function updateScrollLock() {
+  document.body.classList.toggle('lock', ['study', 'gacha'].includes(route().name));
+}
+document.addEventListener('touchmove', e => {
+  if (e.touches.length > 1) return;                       // ピンチは止めない
+  const t = e.target;
+  const sheet = t.closest && t.closest('.sheet');
+  if (sheet) {                                           // シートの中は、中身がはみ出すときだけ
+    if (sheet.scrollHeight <= sheet.clientHeight + 1 && !t.closest('textarea')) e.preventDefault();
+    return;
+  }
+  if (t.closest && t.closest('textarea')) return;
+  const inner = t.closest && t.closest('[data-scroll]');
+  if (inner && inner.scrollHeight > inner.clientHeight + 1) return;
+  if (!pageScrollable()) e.preventDefault();
+}, { passive: false });
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('[data-change=scanFile]') && t.files.length) processScanFiles([...t.files]);
@@ -2298,7 +3280,7 @@ let booted = false;
     return;
   }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if (route().name === 'study' || route().name === 'scan') history.replaceState(null, '', '#/home');
+  if (['study', 'scan', 'gacha'].includes(route().name)) history.replaceState(null, '', '#/home');
   booted = true;
   render();
   if (!S.onboarded) setTimeout(showHowto, 400);
