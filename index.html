@@ -517,7 +517,7 @@ body.lock{position:fixed;inset:0;overflow:hidden;width:100%}
 .planet-sheet{display:flex;justify-content:center;padding:6px 0 4px}
 
 /* ---------- ガチャ画面 ---------- */
-.gacha{position:fixed;inset:0;overflow:hidden;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;
+.gacha{position:fixed;inset:0;cursor:default;overflow:hidden;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;
   background:radial-gradient(120% 80% at 50% 38%,#2C1B63 0%,#140D33 45%,#07061A 100%)}
 .g-stars{position:absolute;left:0;top:0;width:1px;height:1px;border-radius:50%;animation:twinkle 4s ease-in-out infinite}
 .g-stars.s2{animation-delay:-2s;animation-duration:3s}
@@ -609,6 +609,8 @@ body.lock{position:fixed;inset:0;overflow:hidden;width:100%}
 .ten-c.r4 .ten-front{filter:drop-shadow(0 0 12px #FF5C8A)}
 .ten-c.r5 .ten-front{filter:drop-shadow(0 0 14px #fff)}
 .g-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:700;letter-spacing:.06em;opacity:.9;animation:fadeIn .4s}
+.g-hint .arrow2{display:grid;place-items:center;animation:nudge2 1.1s ease-in-out infinite}
+@keyframes nudge2{50%{transform:translateX(-8px)}}
 .g-hint .arrow{display:grid;place-items:center;animation:nudge 1.1s ease-in-out infinite}
 .g-hint .i{width:18px;height:18px}
 @keyframes nudge{50%{transform:translateX(8px)}}
@@ -759,6 +761,14 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
   .cal-head b{font-size:16px}.cal-nav button{width:32px;height:32px}
   .day .d{font-size:10.5px;height:16px;line-height:16px}
 }
+
+.big-ov{position:absolute;inset:0;top:0;bottom:0;z-index:6;background:rgba(7,6,26,.88);display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:fadeIn .25s;touch-action:none}
+.big-ov.out{opacity:0;transition:opacity .25s}
+.big-ov .reveal{position:relative}
+.big-name{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;letter-spacing:.05em;position:relative;animation:fadeIn .4s .5s both}
+.big-tap{font-size:12px;opacity:.65;letter-spacing:.1em;position:relative;animation:fadeIn .4s 1s both,blink 1.6s 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (max-height:700px){.big-ov .pcard{transform:scale(.82);margin:-30px 0}}
 </style>
 </head>
 <body>
@@ -780,7 +790,7 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.7.1';
+const APP_VERSION = '1.7.6';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -1378,7 +1388,8 @@ function drawRarity(sure) {
 async function drawPack(p) {
   const g = S.gacha;
   const r = p.dev ? (p.rk >= 0 ? p.rk : drawRarity(false)) : drawRarity(p.sure);
-  const list = pdb().tiers[r];
+  let list = pdb().tiers[r];
+  if (!list.length) list = pdb().tiers.find(t => t.length) || ['sol:mars'];   // 念のため（データが読めなかったとき）
   const pn = list[Math.floor(Math.random() * list.length)];
   const pull = { id: uid(), pn, r, lv: p.lv, at: Date.now(), seen: false };
   g.pulls.push(pull);
@@ -1494,9 +1505,10 @@ function wait(ms, tok) { return new Promise(r => setTimeout(r, ms)).then(() => g
 function waitSkip(ms, tok) {
   return new Promise(r => {
     const g = $('#gacha');
-    const done = () => { clearTimeout(t); g && g.removeEventListener('pointerdown', done); r(gAlive(tok)); };
+    let fin = false;
+    const done = () => { if (fin) return; fin = true; clearTimeout(t); clearTimeout(t2); g && g.removeEventListener('pointerdown', done); r(gAlive(tok)); };
     const t = setTimeout(done, ms);
-    g && setTimeout(() => g.addEventListener('pointerdown', done), 250);
+    const t2 = g && setTimeout(() => { if (!fin) g.addEventListener('pointerdown', done); }, 250);
   });
 }
 function tierSteps(rk) {
@@ -1511,7 +1523,6 @@ function packHTML(ten) {
   return `<div class="pack enter ${ten ? 'ten' : ''}" id="pack">
       <div class="pk-top">
         <div class="pk-crimp"></div>
-        <div class="pk-open">${ic('right')}ここから切る</div>
       </div>
       <div class="pk-body">
         <div class="pk-sheen"></div>
@@ -1534,7 +1545,7 @@ async function openPack(tok, rk, ten, title) {
   stage.dataset.tier = 0;
   stage.style.setProperty('--tc', TIER_COL[0]);
   stage.innerHTML = `<div class="g-rays"></div><div class="g-aura"></div>${packHTML(ten)}`;
-  $('#gBottom').innerHTML = `<div class="g-hint"><span class="arrow">${ic('right')}</span>切り口を、左から右へなぞって開ける</div>`;
+  $('#gBottom').innerHTML = `<div class="g-hint"><span class="arrow2">${ic('left')}</span>切り取り線にそって、横になぞって開ける<span class="arrow">${ic('right')}</span></div>`;
   const { steps, fake } = tierSteps(rk);
   const real = steps.filter((_, i) => i > 0 && i !== fake);   // 切っている途中で出す段階
   let shown = 0;
@@ -1561,42 +1572,73 @@ async function openPack(tok, rk, ten, title) {
 }
 /* 指で切る。触った瞬間から反応する。タップだけでも自動で切れる */
 function tearPack(tok, onProgress) {
+  // 画面のどこから指をすべらせても、パックの上を横切れば切れる（左からでも右からでも）
   return new Promise(res => {
-    const pack = $('#pack'), line = $('#cutLine'), tip = $('#cutTip'), top = pack.querySelector('.pk-top');
-    let on = false, sx = 0, sy = 0, t0 = 0, prog = 0, lastRip = 0, done = false, auto = 0;
-    const set = p => {
-      prog = Math.max(prog, Math.min(1, p));
-      line.style.width = (prog * 100) + '%';
-      tip.style.left = (prog * 100) + '%';
+    const area = $('#gacha'), pack = $('#pack'), line = $('#cutLine'), tip = $('#cutTip'), top = pack.querySelector('.pk-top');
+    let on = false, sx = 0, sy = 0, t0 = 0, prog = 0, maxProg = 0, lastRip = 0, done = false, auto = 0, dir = 0, pid = null;
+    const draw = () => {
+      const pct = prog * 100;
+      if (dir < 0) { line.style.left = 'auto'; line.style.right = '0'; tip.style.left = (100 - pct) + '%'; top.style.transformOrigin = '0 100%'; }
+      else { line.style.right = 'auto'; line.style.left = '0'; tip.style.left = pct + '%'; top.style.transformOrigin = '100% 100%'; }
+      line.style.width = pct + '%';
       tip.style.opacity = prog > 0 && prog < 1 ? 1 : 0;
-      top.style.transform = `translateY(${-prog * 5}px) rotate(${-prog * 7}deg)`;
-      if (prog - lastRip > .07) { lastRip = prog; sfx('rip'); buzz(6); }
-      onProgress(prog);
+      top.style.transform = `translateY(${-prog * 5}px) rotate(${-dir * prog * 7}deg)`;
+    };
+    // 指の位置に切れ目がついてくる（もどしても反応する）。光はいちばん進んだところで決まる
+    const set = p => {
+      p = Math.max(0, Math.min(1, p));
+      if (p === prog) return;
+      prog = p; draw();
+      if (Math.abs(prog - lastRip) > .07) { lastRip = prog; sfx('rip'); buzz(6); }
+      if (prog > maxProg) { maxProg = prog; onProgress(maxProg); }
       if (prog >= 1) finish(true);
     };
-    const finish = v => { if (done) return; done = true; clearInterval(chk); cancelAnimationFrame(auto); pack.classList.remove('cutting'); res(v && gAlive(tok)); };
+    const finish = v => {
+      if (done) return; done = true; clearInterval(chk); cancelAnimationFrame(auto);
+      area.removeEventListener('pointerdown', down); area.removeEventListener('pointermove', move);
+      area.removeEventListener('pointerup', up); area.removeEventListener('pointercancel', cancel);
+      pack.classList.remove('cutting'); res(v && gAlive(tok));
+    };
     const chk = setInterval(() => { if (!gAlive(tok)) finish(false); }, 300);
-    const xOf = e => { const r = pack.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
-    pack.addEventListener('pointerdown', e => {
-      if (done || auto) return;
-      on = true; sx = e.clientX; sy = e.clientY; t0 = performance.now();
-      pack.classList.add('cutting');
-      try { pack.setPointerCapture(e.pointerId); } catch (_) {}
-      if (prog === 0) set(Math.max(.02, Math.min(.12, xOf(e))));   // 端から切りはじめる
-    });
-    pack.addEventListener('pointermove', e => { if (on && !done) set(xOf(e)); });
+    const rect = () => pack.getBoundingClientRect();
+    const progAt = x => { const r = rect(); return dir > 0 ? (x - r.left) / r.width : (r.right - x) / r.width; };
+    const down = e => {
+      if (done || auto || e.target.closest('button')) return;
+      on = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; t0 = performance.now();
+      try { area.setPointerCapture(pid); } catch (_) {}
+    };
+    const move = e => {
+      if (!on || done || e.pointerId !== pid) return;
+      const dx = e.clientX - sx;
+      if (!dir) {                                     // 向きが決まるまで（助走中）
+        if (Math.abs(dx) < 8) return;
+        dir = dx > 0 ? 1 : -1;
+        pack.classList.add('cutting');
+      }
+      const r = rect();
+      if (e.clientX < r.left - 4 && dir > 0) return;  // まだパックに届いていない
+      if (e.clientX > r.right + 4 && dir < 0) return;
+      set(progAt(e.clientX));
+    };
     const up = e => {
-      if (!on || done) return;
+      if (!on || done || e.pointerId !== pid) return;
       on = false;
       const tap = Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - t0 < 300;
-      if (tap || prog > .8) {                                     // タップ／ほぼ切れていたら、自動で最後まで
-        const p0 = prog, ts = performance.now(), dur = 650 * (1 - p0) + 150;
+      const r = rect();
+      const onPack = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if ((tap && onPack) || prog > .75) {            // パックをタップ／ほとんど切れていたら、自動で最後まで
+        if (!dir) dir = 1;
+        pack.classList.add('cutting');
+        const p0 = prog, ts = performance.now(), dur = 650 * (1 - p0) + 150;   // ここから最後まで自動で
         const step = now => { const k = Math.min(1, (now - ts) / dur); set(p0 + (1 - p0) * k); if (k < 1 && !done) auto = requestAnimationFrame(step); };
         auto = requestAnimationFrame(step);
-      } else pack.classList.remove('cutting');
+      } else if (prog === 0) { dir = 0; maxProg = 0; pack.classList.remove('cutting'); }
     };
-    pack.addEventListener('pointerup', up);
-    pack.addEventListener('pointercancel', () => { on = false; pack.classList.remove('cutting'); });
+    const cancel = () => { on = false; if (prog === 0) dir = 0; };
+    area.addEventListener('pointerdown', down);
+    area.addEventListener('pointermove', move);
+    area.addEventListener('pointerup', up);
+    area.addEventListener('pointercancel', cancel);
   });
 }
 function nextButtons() {
@@ -1671,23 +1713,63 @@ async function runTen() {
   const cards = $$('.ten-c', stage);
   // ふつうのカードから順に、レアなカードは最後にためてめくる
   const order = pulls.map((p, i) => i).sort((a, b) => (pulls[a].r >= 3) - (pulls[b].r >= 3) || a - b);
-  let skip = false;
+  let skip = false, flipping = true;
   const g = $('#gacha'), onSkip = () => { skip = true; };
-  setTimeout(() => g && g.addEventListener('pointerdown', onSkip), 300);
+  const listenSkip = () => setTimeout(() => { if (flipping && g) g.addEventListener('pointerdown', onSkip); }, 300);
+  listenSkip();
   for (const i of order) {
     const r = pulls[i].r;
-    if (r >= 3 && !skip) { cards[i].classList.add('tease'); if (!await wait(450, tok)) return; flash(.6); }
+    if (r >= 3) {
+      // SSR以上は、1枚を大きく出して登場シーンを見せる
+      g && g.removeEventListener('pointerdown', onSkip);
+      cards[i].classList.add('tease');
+      if (!await wait(450, tok)) return;
+      if (!await bigReveal(tok, pulls[i], news[i])) return;
+      cards[i].classList.add('flip');
+      sfx('pop'); if (!await wait(200, tok)) return;
+      skip = false; listenSkip();
+      continue;
+    }
     cards[i].classList.add('flip');
-    sfx(r >= 3 ? 'reveal' : 'pop', r); buzz(r >= 3 ? 20 : 5);
-    if (r >= 3) { confetti(r); if (!await wait(skip ? 60 : 650, tok)) return; }
-    else if (!await wait(skip ? 30 : 150, tok)) return;
+    sfx('pop', r); buzz(5);
+    if (!await wait(skip ? 30 : 150, tok)) return;
   }
+  flipping = false;
   g && g.removeEventListener('pointerdown', onSkip);
   for (const p of pulls) await markSeen(p);
   if (!gAlive(tok)) return;
   const best = pulls.reduce((a, b) => b.r > a.r ? b : a);
   $('#gBottom').innerHTML = `<div class="g-sub">いちばんレア：<b>${RAR[best.r]} ${esc(planetSpec(best.pn).name)}</b> ・ カードをタップでくわしく</div>${nextButtons()}`;
   gs.busy = false;
+}
+/* 10連のSSR以上：大きなカードで登場シーン */
+async function bigReveal(tok, pull, isNew) {
+  const rk = pull.r, g = $('#gacha');
+  const ov = document.createElement('div');
+  ov.className = 'g-stage big-ov';
+  ov.innerHTML = `<div class="g-rays on"></div><div class="g-aura"></div>
+    <div class="rtext rt-${RAR[rk]}">${rk === 5 ? '<small>LEGEND RARE</small>' : rk === 4 ? '<small>ULTRA RARE</small>' : ''}<b>${RAR[rk]}</b></div>`;
+  g.appendChild(ov);
+  flash(.8); setTier(ov, rk);
+  sfx('rare'); buzz(rk >= 4 ? [40, 40, 80] : 30);
+  if (rk >= 4) shake();
+  if (!await waitSkip(rk === 5 ? 2000 : rk === 4 ? 1500 : 1100, tok)) { ov.remove(); return false; }
+  flash(.9);
+  ov.innerHTML = `<div class="g-rays on soft"></div><div class="g-aura soft"></div>
+    <div class="reveal" id="bigRv"><div class="rv-in"><div class="rv-back"><div class="rv-logo">${ic('card')}</div></div><div class="rv-front">${planetCard(pull.pn, { isNew })}</div></div></div>
+    <div class="big-name"><span class="rb2 r-${RAR[rk]}">${RAR[rk]}</span>${esc(planetSpec(pull.pn).name)}</div>
+    <div class="big-tap">タップで つづける</div>`;
+  setTier(ov, rk);
+  if (!await wait(40, tok)) { ov.remove(); return false; }
+  $('#bigRv', ov).classList.add('flip');
+  if (!await wait(380, tok)) { ov.remove(); return false; }
+  sfx('reveal', rk); buzz([20, 30, 20]); confetti(rk);
+  $('#bigRv', ov).classList.add('pop');
+  await new Promise(r => setTimeout(() => { ov.addEventListener('pointerdown', r, { once: true }); setTimeout(r, 15000); }, 700));
+  ov.classList.add('out');
+  await new Promise(r => setTimeout(r, 250));
+  ov.remove();
+  return gAlive(tok);
 }
 function setTier(stage, t) {
   stage.style.setProperty('--tc', TIER_COL[Math.max(0, t)]);
@@ -2605,7 +2687,7 @@ function viewSettings() {
       <button class="item" data-act="devOff">開発者モードを終わる${ic('chev', 'chev')}</button>
     </div>` : ''}
     <p class="ver">単語カード ${APP_VERSION}</p>
-    ${S.dev ? '' : `<button class="dev-link" data-act="devOn">開発者モード</button>`}`;
+    ${S.dev ? '' : `<button class="dev-link" data-act="devOn">開発者モードはこちら ›</button>`}`;
 }
 function pickOption(title, opts, cur) {
   return new Promise(res => {
