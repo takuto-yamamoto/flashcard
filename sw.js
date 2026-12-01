@@ -3,7 +3,7 @@
    - 画面（HTML）は「キャッシュを先に表示 → 裏でネットから最新を取得」。次に開いたときに更新が反映されます
    - pdf.js などの大きいファイルはキャッシュ優先
    ファイルを大きく変えたときは VERSION を上げると、古いキャッシュが確実に入れ替わります */
-const VERSION = 'v1.6.1';
+const VERSION = 'v1.7.1';
 const CACHE = 'tangocard-' + VERSION;
 const ASSETS = [
   './',

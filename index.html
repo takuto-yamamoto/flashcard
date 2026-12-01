@@ -548,34 +548,66 @@ body.lock{position:fixed;inset:0;overflow:hidden;width:100%}
 .g-stage[data-tier="5"] .g-rays{background:repeating-conic-gradient(#FF5E7E 0deg 5deg,transparent 5deg 15deg,#FFE066 15deg 20deg,transparent 20deg 30deg,#4FC3F7 30deg 35deg,transparent 35deg 45deg,#9B7BFF 45deg 50deg,transparent 50deg 60deg);opacity:.6;animation-duration:7s}
 
 /* パック */
-.pack{--tilt:0deg;position:relative;width:200px;height:318px;transform:rotate(var(--tilt));transition:transform .2s;animation:bob 3s ease-in-out infinite;touch-action:none;cursor:grab}
-.pack.enter{animation:packIn .6s cubic-bezier(.2,1.2,.4,1),bob 3s .6s ease-in-out infinite}
-@keyframes packIn{from{transform:translateY(60px) scale(.7);opacity:0}}
-@keyframes bob{50%{translate:0 -8px}}
-.pk-top,.pk-body{position:absolute;left:0;right:0;background:linear-gradient(165deg,#FFFFFF 0%,#F1ECFF 30%,#FBFAFF 48%,#E6DEFF 72%,#F7F4FF 100%);background-size:100% 318px}
-.pk-top{top:0;height:44px;border-radius:6px 6px 0 0;transition:transform .55s cubic-bezier(.3,.6,.2,1),opacity .55s}
-.pk-body{top:44px;bottom:0;border-radius:0 0 8px 8px;background-position:0 -44px;display:flex;flex-direction:column;align-items:center;padding-top:50px;overflow:hidden}
-.pack::before{content:"";position:absolute;inset:-2px;border-radius:10px;box-shadow:0 0 34px 6px var(--tc);box-shadow:0 0 34px 6px var(--tc),0 0 90px 10px color-mix(in srgb,var(--tc) 55%,transparent);opacity:.7;transition:box-shadow .35s;pointer-events:none}
-.g-stage[data-tier="0"] .pack::before{opacity:.25}
-.pack::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 22px 40px -14px rgba(0,0,0,.6);pointer-events:none}
-.pk-zig{position:absolute;left:0;right:0;top:-6px;height:8px;background:linear-gradient(135deg,#fff 33%,transparent 33%) 0 0/10px 10px,linear-gradient(225deg,#fff 33%,transparent 33%) 0 0/10px 10px;transform:scaleY(-1)}
-.pk-zig.b{top:auto;bottom:-2px;transform:none;background:linear-gradient(315deg,#F0EBFF 33%,transparent 33%) 0 0/10px 10px,linear-gradient(45deg,#F0EBFF 33%,transparent 33%) 0 0/10px 10px}
+.pack{--tilt:0deg;position:relative;width:204px;height:324px;transform:rotate(var(--tilt));animation:bob 3s ease-in-out infinite;touch-action:none;cursor:grab;filter:drop-shadow(0 22px 30px rgba(0,0,0,.45))}
+.pack.enter{animation:packIn .5s cubic-bezier(.2,1.2,.4,1),bob 3s .5s ease-in-out infinite}
+.pack.cutting{animation:none}
+@keyframes packIn{from{transform:translateY(50px) scale(.75);opacity:0}}
+@keyframes bob{50%{translate:0 -7px}}
+.pk-top,.pk-body{position:absolute;left:0;right:0;background:linear-gradient(170deg,#FFFFFF 0%,#EEE8FF 28%,#FCFBFF 46%,#E3D9FF 70%,#F6F2FF 100%);background-size:100% 324px}
+.pk-top{top:0;height:50px;border-radius:4px 4px 0 0;transform-origin:100% 100%;transition:transform .12s;clip-path:polygon(0 0,100% 0,100% calc(100% - 5px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 5px))}
+.pk-body{top:50px;bottom:0;border-radius:0 0 4px 4px;background-position:0 -50px;display:flex;flex-direction:column;align-items:center;padding-top:42px;overflow:hidden;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 5px,100% 100%,0 100%,0 5px)}
+.pk-crimp{position:absolute;left:0;right:0;top:0;height:16px;background:repeating-linear-gradient(90deg,rgba(120,96,220,.14) 0 2px,transparent 2px 5px)}
+.pk-crimp::after{content:"";position:absolute;left:0;right:0;top:-1px;height:6px;background:linear-gradient(135deg,#0D0A22 33%,transparent 33%) 0 0/8px 8px,linear-gradient(225deg,#0D0A22 33%,transparent 33%) 0 0/8px 8px;opacity:.9}
+.pk-crimp.b{top:auto;bottom:0}
+.pk-crimp.b::after{top:auto;bottom:-1px;transform:scaleY(-1)}
+.pk-open{position:absolute;left:12px;bottom:9px;display:flex;align-items:center;gap:2px;font-size:9px;font-weight:800;letter-spacing:.12em;color:#7A62D8}
+.pk-open .i{width:11px;height:11px;stroke-width:2.6;animation:nudge 1.1s ease-in-out infinite}
+.pack::before{content:"";position:absolute;inset:-2px;border-radius:8px;box-shadow:0 0 34px 6px var(--tc);box-shadow:0 0 34px 6px var(--tc),0 0 90px 10px color-mix(in srgb,var(--tc) 55%,transparent);opacity:.75;transition:box-shadow .3s,opacity .3s;pointer-events:none}
+.g-stage[data-tier="0"] .pack::before{opacity:.22}
 .pk-sheen{position:absolute;inset:-40% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 48%,rgba(200,180,255,.5) 52%,transparent 60%);animation:sheen 2.8s ease-in-out infinite;pointer-events:none}
 @keyframes sheen{0%{transform:translateX(-45%)}60%,100%{transform:translateX(45%)}}
-.pk-logo{width:78px;height:78px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#7B5EF2,#4529B0);box-shadow:0 12px 24px -10px rgba(69,41,176,.8);position:relative}
-.pk-logo .i{width:38px;height:38px}
-.pk-title{margin-top:22px;font-size:22px;font-weight:800;letter-spacing:.14em;color:#3A2490;position:relative}
+.pk-logo{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#7B5EF2,#4529B0);box-shadow:0 12px 24px -10px rgba(69,41,176,.8);position:relative}
+.pk-logo .i{width:36px;height:36px}
+.pk-title{margin-top:20px;font-size:22px;font-weight:800;letter-spacing:.14em;color:#3A2490;position:relative}
 .pk-sub{font-size:10px;font-weight:800;letter-spacing:.42em;color:#9A88E0;margin-top:2px;position:relative}
-.pk-dots{display:flex;gap:7px;margin-top:22px;position:relative}
-.pk-dots i{width:5px;height:5px;border-radius:50%;background:#C9BCF5}
-.pk-line{position:absolute;left:6px;right:6px;top:44px;height:2px;border-top:1.5px dashed rgba(120,96,220,.35)}
-.pk-line i{position:absolute;left:0;top:-2px;height:3px;width:0;border-radius:2px;background:#fff;box-shadow:0 0 8px 2px var(--tc),0 0 2px #fff;transition:width .08s}
-.pk-light{position:absolute;left:50%;top:44px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 40px 20px #fff,0 0 90px 40px var(--tc)}
+.pk-note{margin-top:20px;font-size:10px;font-weight:700;color:#8C7AD6;letter-spacing:.1em;position:relative}
+.pk-ten{margin-top:14px;font-size:22px;font-weight:900;font-style:italic;letter-spacing:.06em;color:#fff;background:linear-gradient(135deg,#FF5C8A,#7B5EF2);padding:2px 16px;border-radius:10px;position:relative;box-shadow:0 8px 16px -8px rgba(123,94,242,.9)}
+.pack.ten .pk-top,.pack.ten .pk-body{background:linear-gradient(170deg,#F4EEFF 0%,#D9CBFF 30%,#F7F3FF 48%,#CBB8FF 72%,#EDE5FF 100%);background-size:100% 324px}
+.pack.ten .pk-body{background-position:0 -50px}
+.pk-line{position:absolute;left:0;right:0;top:50px;height:0;border-top:1.5px dashed rgba(120,96,220,.4);pointer-events:none}
+.pk-line i{position:absolute;left:0;top:-2.5px;height:3px;width:0;border-radius:2px;background:#fff;box-shadow:0 0 8px 2px var(--tc),0 0 2px #fff}
+.pk-line b{position:absolute;top:-7px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 12px 5px var(--tc),0 0 30px 8px #fff;transition:opacity .15s}
+.pk-notch{position:absolute;top:45px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.pk-notch.l{left:-1px;border-left:6px solid rgba(120,96,220,.55)}
+.pk-notch.r{right:-1px;border-right:6px solid rgba(120,96,220,.55)}
+.pk-light{position:absolute;left:50%;top:50px;width:10px;height:10px;margin:-5px;border-radius:50%;background:#fff;opacity:0;box-shadow:0 0 40px 20px #fff,0 0 90px 40px var(--tc)}
 .pack.torn{animation:none}
-.pack.torn .pk-top{transform:translate(130px,-150px) rotate(38deg);opacity:0}
-.pack.torn .pk-line{opacity:0}
-.pack.torn .pk-light{animation:light .6s ease-out forwards}
+.pack.torn .pk-top{transition:transform .5s cubic-bezier(.3,.6,.2,1),opacity .5s;transform:translate(140px,-160px) rotate(40deg)!important;opacity:0}
+.pack.torn .pk-line,.pack.torn .pk-notch{opacity:0}
+.pack.torn .pk-light{animation:light .55s ease-out forwards}
 @keyframes light{0%{opacity:0;transform:scale(.2)}40%{opacity:1}100%{opacity:1;transform:scale(9,4)}}
+.row3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+/* 10連 */
+.ten-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(94vw,440px);padding:0 4px}
+.ten-c{perspective:600px;min-width:0}
+.ten-in{position:relative;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ten-c.flip .ten-in{transform:rotateY(0)}
+.ten-front,.ten-back{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ten-back{position:absolute;inset:0;transform:rotateY(180deg);border-radius:12px;display:grid;place-items:center;color:rgba(255,255,255,.8);background:radial-gradient(circle at 50% 40%,#7B5EF2,#3A2490 75%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.2)}
+.ten-back .i{width:22px;height:22px}
+.ten-c .pcard.pc-mini{padding:3px;border-radius:12px}
+.ten-c .pc-mini .pc-in{padding:4px;border-radius:9px}
+.ten-c .pc-mini .pc-head b{font-size:8px}
+.ten-c .pc-mini .rb{font-size:7px;padding:0 4px}
+.ten-c .pc-new{font-size:7px;padding:1px 4px;top:3px;right:3px}
+.ten-c{animation:tenIn .4s calc(var(--d) * 40ms) both cubic-bezier(.2,1.2,.4,1)}
+@keyframes tenIn{from{transform:translateY(20px) scale(.8);opacity:0}}
+.ten-c.tease .ten-back{animation:tease .45s ease-in-out;box-shadow:inset 0 0 0 3px rgba(255,255,255,.4),0 0 24px 6px var(--tc)}
+@keyframes tease{25%{transform:rotateY(180deg) translateX(-3px) rotate(-3deg)}75%{transform:rotateY(180deg) translateX(3px) rotate(3deg)}}
+.ten-c.flip.r3 .pcard,.ten-c.flip.r4 .pcard,.ten-c.flip.r5 .pcard{animation:cardpop .5s cubic-bezier(.2,1.5,.4,1)}
+.ten-c.r3 .ten-front{filter:drop-shadow(0 0 10px #FFC24A)}
+.ten-c.r4 .ten-front{filter:drop-shadow(0 0 12px #FF5C8A)}
+.ten-c.r5 .ten-front{filter:drop-shadow(0 0 14px #fff)}
 .g-hint{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13.5px;font-weight:700;letter-spacing:.06em;opacity:.9;animation:fadeIn .4s}
 .g-hint .arrow{display:grid;place-items:center;animation:nudge 1.1s ease-in-out infinite}
 .g-hint .i{width:18px;height:18px}
@@ -654,6 +686,79 @@ button.rb2.zf:not(.r-N):not(.r-R):not(.r-SR):not(.r-SSR):not(.r-UR):not(.r-LR){b
 .z-src{font-size:11px;color:var(--faint)}
 
 .dev-link{display:block;margin:10px auto 0;font-size:10.5px;color:#C9C6D0;letter-spacing:.08em;padding:6px 10px}
+
+.ed-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ed-side{margin-bottom:0;padding:11px 12px 12px;display:flex;flex-direction:column}
+.ed-side textarea{flex:1;min-height:104px;font-size:16px}
+.ed-side .eimg{margin-top:6px}
+.ed-side .eimg img{max-height:80px}
+.ed-bar{display:flex;gap:8px;margin:10px 0 0}
+.ed-weak{display:flex;align-items:center;gap:6px;height:48px;padding:0 16px;border-radius:16px;font-weight:700;font-size:14px;color:var(--sub);background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh);transition:.15s}
+.ed-weak .i{width:17px;height:17px}
+.ed-weak.on{background:var(--red);color:#fff;border-color:var(--red)}
+.ed-add{flex:1;height:48px}
+.ed-bar:not(:has(.ed-add)) .ed-weak{flex:1;justify-content:center}
+body:has(.sheet-bg) #toast{bottom:auto;top:calc(var(--safe-t) + 14px);transform:translate(-50%,-16px)}
+body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
+
+/* ホームを、どのiPhoneでもタブバーに重ならないように */
+.logo-t{display:flex;flex-direction:column;line-height:1.25}
+.logo-t small{font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.06em;margin-top:2px}
+.create{margin-top:12px}
+.tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:0;padding:14px 14px}
+.tile .ic{flex:none;width:42px;height:42px;border-radius:13px}
+.tile .tx{min-width:0}
+.tt{margin-top:0;font-size:15.5px;white-space:nowrap}
+.ts{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode{padding:11px 18px}
+.mode-ic{width:44px;height:44px;border-radius:14px}
+.mode + .mode::before{left:76px}
+.pack-row{padding:10px 18px}
+.pr-ic{width:44px;height:44px}
+@media (max-height:780px){
+  .topbar{min-height:50px;margin-bottom:6px}
+  .level-head{padding:16px 16px 16px 18px;gap:12px}
+  .lv b{font-size:34px}
+  .avatar{width:58px;height:58px}
+  .mode{padding:8px 16px}
+  .mode-ic,.pr-ic{width:38px;height:38px;border-radius:12px}
+  .mode-ic .i,.pr-ic .i{width:18px;height:18px}
+  .mode-t{font-size:15px}
+  .mode-n{font-size:24px}
+  .mode + .mode::before{left:68px}
+  .pack-row{padding:8px 16px}
+  .pr-t b{font-size:14.5px}
+  .pr-n{font-size:20px}
+  .tile{padding:11px 12px}
+  .tile .ic{width:36px;height:36px}
+  #tabbar a{padding:6px 0 5px}
+}
+@media (max-height:680px){
+  .mode-s,.lv-dist{display:none}
+  .level-head{padding:12px 14px 12px 16px}
+  .avatar{width:50px;height:50px}
+}
+
+/* 記録：1画面に収める */
+.rec-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;margin:4px 0 6px}
+.rec-top .streak{margin:0}
+.rec-sum{margin:0 4px}
+.seg{margin:14px 0 12px}
+.cal{padding:14px 10px 4px}
+.cal-head{padding:0 8px 8px}
+.cal-grid{row-gap:2px}
+.day .ringw{width:var(--ring,42px);height:var(--ring,42px)}
+.ring{width:86%;height:86%}
+.day.sel .ringw{border-color:transparent}
+.day.today .ringw{border-color:var(--ac-l)}
+.cal-foot{padding:8px 8px 6px;text-align:center}
+@media (max-height:700px){
+  .rec-top{min-height:46px}.rec-top .h1{font-size:26px}
+  .rec-sum b{font-size:20px}
+  .seg{margin:10px 0 8px}.seg button{padding:7px 0}
+  .cal-head b{font-size:16px}.cal-nav button{width:32px;height:32px}
+  .day .d{font-size:10.5px;height:16px;line-height:16px}
+}
 </style>
 </head>
 <body>
@@ -675,11 +780,12 @@ button.rb2.zf:not(.r-N):not(.r-R):not(.r-SR):not(.r-SSR):not(.r-UR):not(.r-LR){b
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.6.1';
+const APP_VERSION = '1.7.1';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
 const DEFAULTS = { graduate: 2, newPerDay: 20, shuffle: true, sound: true, vibe: true };
+const NEW_PER_DAY = 20, SHUFFLE = true;   // 自動出題：まだ解いていないカードは1日20枚まで
 
 /* 専用プリント（print-sheet.pdf）のレイアウト。単位 mm（元データは tools/print-sheet-source.html） */
 const TPL = {
@@ -935,9 +1041,9 @@ function todayQueue() {
   const end = startOfDay(Date.now()) + DAY;
   const all = orderedCards();
   const due = all.filter(c => c.seen > 0 && c.due < end);
-  const lim = S.settings.newPerDay ? Math.max(0, S.settings.newPerDay - S.daily.newCount) : Infinity;
+  const lim = Math.max(0, NEW_PER_DAY - S.daily.newCount);
   const fresh = all.filter(c => !c.seen).slice(0, lim);
-  return [...(S.settings.shuffle ? shuffle(due) : due), ...fresh];
+  return [...(SHUFFLE ? shuffle(due) : due), ...fresh];
 }
 
 /* =========================================================
@@ -1331,6 +1437,7 @@ function sfx(kind, step = 0) {
         break;
       }
       case 'pop': tone(1200, .08, 'sine', .08, 0, 1800); break;
+      case 'rip': noise(.07, 2500 + Math.random() * 1500, 5500, .16); break;
     }
   } catch (e) {}
 }
@@ -1356,77 +1463,164 @@ function mountGacha() {
   $$('.g-stars')[1].style.boxShadow = starField(40, 2);
   const dev = S.devGacha;
   S.devGacha = null;
-  const queue = dev ? [{ dev: true, rk: dev.rk, lv: levelInfo().lv }] : [...unseenPulls().map(p => ({ replay: p, lv: p.lv })), ...pendingPacks()];
-  S.gs = { queue, idx: 0, results: [], token: Symbol(), busy: false, dev: dev || null };
-  if (!queue.length) return gachaSummary(true);
+  const queue = dev ? [] : [...unseenPulls().map(p => ({ replay: p, lv: p.lv })), ...pendingPacks()];
+  S.gs = { queue, pos: 0, results: [], token: Symbol(), busy: false, dev: dev || null };
+  if (!dev && !queue.length) return gachaSummary(true);
+  if (!dev && queue.length >= 10) return gachaChooser();
   runPack();
+}
+const gRemain = () => { const gs = S.gs; return gs.dev ? Infinity : gs.queue.length - gs.pos; };
+function gTake(n) {                                      // 次に開けるパックを n 個取り出す
+  const gs = S.gs;
+  if (gs.dev) while (gs.queue.length < gs.pos + n) gs.queue.push({ dev: true, rk: gs.dev.rk, lv: levelInfo().lv });
+  const items = gs.queue.slice(gs.pos, gs.pos + n);
+  gs.pos += items.length;
+  return items;
+}
+/* パックが10以上あるとき：1つずつ／10連 を選ぶ */
+function gachaChooser() {
+  const n = gRemain();
+  $('#gTtl').textContent = '星のパック';
+  $('#gCnt').textContent = '';
+  const stage = $('#gStage');
+  stage.dataset.tier = 0;
+  stage.innerHTML = `<div class="g-aura"></div>${packHTML(true)}`;
+  $('#gBottom').innerHTML = `<div class="g-sub" style="opacity:.85">未開封のパックが <b>${n}</b> こあります</div>
+    <div class="row2"><button class="btn" data-act="gachaNext">1パックずつ</button><button class="btn primary" data-act="gachaTen">10連で開ける</button></div>`;
 }
 const gAlive = tok => S.gs && S.gs.token === tok && route().name === 'gacha';
 function wait(ms, tok) { return new Promise(r => setTimeout(r, ms)).then(() => gAlive(tok)); }
+/* 画面をタップしたら演出を早送り */
+function waitSkip(ms, tok) {
+  return new Promise(r => {
+    const g = $('#gacha');
+    const done = () => { clearTimeout(t); g && g.removeEventListener('pointerdown', done); r(gAlive(tok)); };
+    const t = setTimeout(done, ms);
+    g && setTimeout(() => g.addEventListener('pointerdown', done), 250);
+  });
+}
 function tierSteps(rk) {
   // 光り方の段階。たまに一段下で止まってから「昇格」する
   const steps = [0];
   for (let t = 1; t <= Math.min(rk, 4); t++) steps.push(t);
   if (rk === 5) steps.push(5);
-  let fake = rk >= 3 && Math.random() < .45 ? steps.length - 1 : -1;
+  const fake = rk >= 3 && Math.random() < .45 ? steps.length - 1 : -1;
   return { steps, fake };
 }
-async function runPack() {
-  const gs = S.gs;
-  if (!gs || gs.busy) return;
-  gs.busy = true;
-  const tok = gs.token = Symbol();                       // パックごとに合言葉を変える（前の演出は止まる）
-  const p = gs.queue[gs.idx];
-  const pull = p.replay || await drawPack(p);
-  if (!gAlive(tok)) return;
-  gs.results.push(pull);
-  const rk = pull.r;
-  $('#gTtl').textContent = p.dev ? `開発者モード${p.rk >= 0 ? `（${RAR[p.rk]}）` : ''}` : p.replay ? `Lv ${p.lv} ボーナス（つづき）` : `Lv ${p.lv} ${p.sure ? 'ボーナス（SR以上確定）' : 'ボーナス'}`;
-  $('#gCnt').textContent = gs.dev ? `${gs.idx + 1} / ∞` : `${gs.idx + 1} / ${gs.queue.length}`;
-  $('#gBottom').innerHTML = '';
-  const stage = $('#gStage');
-  stage.className = 'g-stage';
-  stage.style.setProperty('--tc', TIER_COL[0]);
-  stage.innerHTML = `
-    <div class="g-rays"></div>
-    <div class="g-aura"></div>
-    <div class="pack enter" id="pack">
-      <div class="pk-top"><div class="pk-zig"></div></div>
+function packHTML(ten) {
+  return `<div class="pack enter ${ten ? 'ten' : ''}" id="pack">
+      <div class="pk-top">
+        <div class="pk-crimp"></div>
+        <div class="pk-open">${ic('right')}ここから切る</div>
+      </div>
       <div class="pk-body">
         <div class="pk-sheen"></div>
         <div class="pk-logo">${ic('card')}</div>
         <div class="pk-title">星のパック</div>
         <div class="pk-sub">PLANET PACK</div>
-        <div class="pk-dots">${'<i></i>'.repeat(5)}</div>
-        <div class="pk-zig b"></div>
+        ${ten ? '<div class="pk-ten">10連</div>' : `<div class="pk-note">実在する惑星が1つ</div>`}
+        <div class="pk-crimp b"></div>
       </div>
-      <div class="pk-line"><i id="tearBar"></i></div>
+      <div class="pk-line"><i id="cutLine"></i><b id="cutTip"></b></div>
+      <div class="pk-notch l"></div><div class="pk-notch r"></div>
       <div class="pk-light"></div>
     </div>`;
-  if (!await wait(650, tok)) return;
-  // ── 光の演出 ──
+}
+/* パックを出して、指で切ってもらう。切るほど光が強くなる（rk＝中身のいちばん高いレア度） */
+async function openPack(tok, rk, ten, title) {
+  const stage = $('#gStage');
+  $('#gTtl').textContent = title;
+  stage.className = 'g-stage';
+  stage.dataset.tier = 0;
+  stage.style.setProperty('--tc', TIER_COL[0]);
+  stage.innerHTML = `<div class="g-rays"></div><div class="g-aura"></div>${packHTML(ten)}`;
+  $('#gBottom').innerHTML = `<div class="g-hint"><span class="arrow">${ic('right')}</span>切り口を、左から右へなぞって開ける</div>`;
   const { steps, fake } = tierSteps(rk);
-  for (let si = 1; si < steps.length; si++) {
-    const t = steps[si];
-    if (si === fake) {                                   // じらしてから昇格
-      if (!await wait(1050, tok)) return;
-      flash(.85); shake(); sfx('up'); buzz([30, 30, 60]);
-    } else { sfx('thud', si); buzz(18); }
-    setTier(stage, t);
-    if (!await wait(si === fake ? 750 : 560, tok)) return;
-  }
-  if (!await wait(250, tok)) return;
-  // ── 開ける ──
-  $('#gBottom').innerHTML = `<div class="g-hint"><span class="arrow">${ic('right')}</span>パックの上をなぞって開ける</div>`;
-  await waitTear(tok);
-  if (!gAlive(tok)) return;
-  const pack = $('#pack');
-  pack.classList.add('torn');
-  sfx('tear'); buzz(25);
+  const real = steps.filter((_, i) => i > 0 && i !== fake);   // 切っている途中で出す段階
+  let shown = 0;
+  const onProgress = p => {                                    // 進み具合に合わせて光を強める
+    while (shown < real.length && p >= (shown + 1) / (real.length + 1)) {
+      shown++; setTier(stage, real[shown - 1]); sfx('thud', shown); buzz(14);
+    }
+  };
+  const ok = await tearPack(tok, onProgress);
+  if (!ok) return false;
+  while (shown < real.length) { shown++; setTier(stage, real[shown - 1]); }
   $('#gBottom').innerHTML = '';
-  if (!await wait(380, tok)) return;
+  if (fake >= 0) {                                             // じらしてから昇格
+    if (!await wait(650, tok)) return false;
+    flash(.85); shake(); sfx('up'); buzz([30, 30, 60]);
+    setTier(stage, steps[fake]);
+    if (!await wait(550, tok)) return false;
+  }
+  $('#pack').classList.add('torn');
+  sfx('tear'); buzz(25);
+  if (!await wait(300, tok)) return false;
   flash(1); sfx('flash');
-  if (!await wait(260, tok)) return;
+  return await wait(200, tok);
+}
+/* 指で切る。触った瞬間から反応する。タップだけでも自動で切れる */
+function tearPack(tok, onProgress) {
+  return new Promise(res => {
+    const pack = $('#pack'), line = $('#cutLine'), tip = $('#cutTip'), top = pack.querySelector('.pk-top');
+    let on = false, sx = 0, sy = 0, t0 = 0, prog = 0, lastRip = 0, done = false, auto = 0;
+    const set = p => {
+      prog = Math.max(prog, Math.min(1, p));
+      line.style.width = (prog * 100) + '%';
+      tip.style.left = (prog * 100) + '%';
+      tip.style.opacity = prog > 0 && prog < 1 ? 1 : 0;
+      top.style.transform = `translateY(${-prog * 5}px) rotate(${-prog * 7}deg)`;
+      if (prog - lastRip > .07) { lastRip = prog; sfx('rip'); buzz(6); }
+      onProgress(prog);
+      if (prog >= 1) finish(true);
+    };
+    const finish = v => { if (done) return; done = true; clearInterval(chk); cancelAnimationFrame(auto); pack.classList.remove('cutting'); res(v && gAlive(tok)); };
+    const chk = setInterval(() => { if (!gAlive(tok)) finish(false); }, 300);
+    const xOf = e => { const r = pack.getBoundingClientRect(); return (e.clientX - r.left) / r.width; };
+    pack.addEventListener('pointerdown', e => {
+      if (done || auto) return;
+      on = true; sx = e.clientX; sy = e.clientY; t0 = performance.now();
+      pack.classList.add('cutting');
+      try { pack.setPointerCapture(e.pointerId); } catch (_) {}
+      if (prog === 0) set(Math.max(.02, Math.min(.12, xOf(e))));   // 端から切りはじめる
+    });
+    pack.addEventListener('pointermove', e => { if (on && !done) set(xOf(e)); });
+    const up = e => {
+      if (!on || done) return;
+      on = false;
+      const tap = Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - t0 < 300;
+      if (tap || prog > .8) {                                     // タップ／ほぼ切れていたら、自動で最後まで
+        const p0 = prog, ts = performance.now(), dur = 650 * (1 - p0) + 150;
+        const step = now => { const k = Math.min(1, (now - ts) / dur); set(p0 + (1 - p0) * k); if (k < 1 && !done) auto = requestAnimationFrame(step); };
+        auto = requestAnimationFrame(step);
+      } else pack.classList.remove('cutting');
+    };
+    pack.addEventListener('pointerup', up);
+    pack.addEventListener('pointercancel', () => { on = false; pack.classList.remove('cutting'); });
+  });
+}
+function nextButtons() {
+  const gs = S.gs, rem = gRemain();
+  if (gs.dev) return `<div class="row3"><button class="btn" data-act="gachaDone">まとめ</button><button class="btn" data-act="gachaTen">10連</button><button class="btn primary g-next" data-act="gachaNext">もう1回</button></div>`;
+  if (rem <= 0) return `<button class="btn primary block g-next" data-act="gachaDone">まとめを見る</button>`;
+  if (rem >= 10) return `<div class="row2"><button class="btn" data-act="gachaNext">次の1パック</button><button class="btn primary g-next" data-act="gachaTen">10連で開ける（あと${rem}）</button></div>`;
+  return `<button class="btn primary block g-next" data-act="gachaNext">次のパックを開ける（あと${rem}）</button>`;
+}
+async function runPack() {
+  const gs = S.gs;
+  if (!gs || gs.busy) return;
+  gs.busy = true;
+  const tok = gs.token = Symbol();
+  const [p] = gTake(1);
+  if (!p) { gs.busy = false; return gachaSummary(false); }
+  const pull = p.replay || await drawPack(p);
+  if (!gAlive(tok)) return;
+  gs.results.push(pull);
+  const rk = pull.r;
+  $('#gCnt').textContent = gs.dev ? `${gs.pos} / ∞` : `${gs.pos} / ${gs.queue.length}`;
+  const title = p.dev ? `開発者モード${p.rk >= 0 ? `（${RAR[p.rk]}）` : ''}` : p.replay ? `Lv ${p.lv} ボーナス（つづき）` : `Lv ${p.lv} ${p.sure ? 'ボーナス（SR以上確定）' : 'ボーナス'}`;
+  if (!await openPack(tok, rk, false, title)) return;
+  const stage = $('#gStage');
   // ── レア度の文字 ──
   if (rk >= 2) {
     stage.innerHTML = `<div class="g-rays on"></div><div class="g-aura"></div>
@@ -1434,28 +1628,65 @@ async function runPack() {
     setTier(stage, rk);
     sfx(rk >= 3 ? 'rare' : 'thud', 3); buzz(rk >= 4 ? [40, 40, 80] : 30);
     if (rk >= 4) shake();
-    if (!await wait(rk === 5 ? 2400 : rk === 4 ? 1900 : rk === 3 ? 1500 : 1150, tok)) return;
+    if (!await waitSkip(rk === 5 ? 2200 : rk === 4 ? 1700 : rk === 3 ? 1300 : 900, tok)) return;
     flash(.9);
   }
   // ── カード ──
   stage.innerHTML = `${rk >= 3 ? '<div class="g-rays on soft"></div>' : ''}<div class="g-aura soft"></div>
     <div class="reveal" id="reveal"><div class="rv-in"><div class="rv-back"><div class="rv-logo">${ic('card')}</div></div><div class="rv-front" id="rvFront">${planetCard(pull.pn, { isNew: !ownedKeys().has(pull.pn) })}</div></div></div>`;
   setTier(stage, Math.max(0, rk));
-  if (!await wait(60, tok)) return;
+  if (!await wait(40, tok)) return;
   $('#reveal').classList.add('flip');
-  if (!await wait(420, tok)) return;
+  if (!await wait(380, tok)) return;
   const { auto, isNew } = await markSeen(pull);
   if (!gAlive(tok)) return;
   if (!isNew) $('#rvFront').innerHTML = planetCard(pull.pn, { dup: ownCount(pull.pn) });
   sfx('reveal', rk); buzz(rk >= 3 ? [20, 30, 20] : 12);
   if (rk >= 3) confetti(rk);
   $('#reveal').classList.add('pop');
-  const last = !gs.dev && gs.idx === gs.queue.length - 1;
   const sp = planetSpec(pull.pn);
   $('#gBottom').innerHTML = `<div class="g-name"><span class="rb2 r-${RAR[rk]}">${RAR[rk]}</span>${esc(sp.name)}</div>
     <div class="g-sub">${auto ? 'ホームのアイコンになりました' : !isNew ? 'もう持っている星（かさなり）' : iconKey() === pull.pn ? '' : `<button class="g-link" data-act="setIcon" data-id="${esc(pull.pn)}">アイコンにする</button>`}</div>
-    ${gs.dev ? `<div class="row2"><button class="btn" data-act="gachaDone">まとめ</button><button class="btn primary g-next" data-act="gachaNext">もう1回引く</button></div>`
-      : `<button class="btn primary block g-next" data-act="${last ? 'gachaDone' : 'gachaNext'}">${last ? 'まとめを見る' : `次のパックを開ける（あと${gs.queue.length - gs.idx - 1}）`}</button>`}`;
+    ${nextButtons()}`;
+  gs.busy = false;
+}
+/* 10連：パック1つを切ると、10枚が順番にめくれる */
+async function runTen() {
+  const gs = S.gs;
+  if (!gs || gs.busy || gRemain() < 10) return;
+  gs.busy = true;
+  const tok = gs.token = Symbol();
+  const items = gTake(10);
+  const pulls = [];
+  for (const p of items) { pulls.push(p.replay || await drawPack(p)); if (!gAlive(tok)) return; }
+  gs.results.push(...pulls);
+  const max = Math.max(...pulls.map(p => p.r));
+  $('#gCnt').textContent = gs.dev ? `${gs.pos} / ∞` : `${gs.pos} / ${gs.queue.length}`;
+  if (!await openPack(tok, max, true, '10連')) return;
+  const stage = $('#gStage');
+  const news = pulls.map(p => !ownedKeys().has(p.pn) && pulls.findIndex(q => q.pn === p.pn) === pulls.indexOf(p));
+  stage.innerHTML = `${max >= 3 ? '<div class="g-rays on soft"></div>' : ''}<div class="g-aura soft"></div>
+    <div class="ten-grid">${pulls.map((p, i) => `<button class="ten-c r${p.r}" data-act="showPlanet" data-id="${esc(p.pn)}" style="--d:${i}"><div class="ten-in"><div class="ten-back">${ic('card')}</div><div class="ten-front">${planetCard(p.pn, { mini: true, isNew: news[i] })}</div></div></button>`).join('')}</div>`;
+  setTier(stage, Math.max(0, max));
+  const cards = $$('.ten-c', stage);
+  // ふつうのカードから順に、レアなカードは最後にためてめくる
+  const order = pulls.map((p, i) => i).sort((a, b) => (pulls[a].r >= 3) - (pulls[b].r >= 3) || a - b);
+  let skip = false;
+  const g = $('#gacha'), onSkip = () => { skip = true; };
+  setTimeout(() => g && g.addEventListener('pointerdown', onSkip), 300);
+  for (const i of order) {
+    const r = pulls[i].r;
+    if (r >= 3 && !skip) { cards[i].classList.add('tease'); if (!await wait(450, tok)) return; flash(.6); }
+    cards[i].classList.add('flip');
+    sfx(r >= 3 ? 'reveal' : 'pop', r); buzz(r >= 3 ? 20 : 5);
+    if (r >= 3) { confetti(r); if (!await wait(skip ? 60 : 650, tok)) return; }
+    else if (!await wait(skip ? 30 : 150, tok)) return;
+  }
+  g && g.removeEventListener('pointerdown', onSkip);
+  for (const p of pulls) await markSeen(p);
+  if (!gAlive(tok)) return;
+  const best = pulls.reduce((a, b) => b.r > a.r ? b : a);
+  $('#gBottom').innerHTML = `<div class="g-sub">いちばんレア：<b>${RAR[best.r]} ${esc(planetSpec(best.pn).name)}</b> ・ カードをタップでくわしく</div>${nextButtons()}`;
   gs.busy = false;
 }
 function setTier(stage, t) {
@@ -1466,31 +1697,6 @@ function setTier(stage, t) {
 }
 function flash(o = 1) { const f = $('#gFlash'); if (!f) return; f.style.setProperty('--o', o); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
 function shake() { const g = $('#gacha'); if (!g) return; g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); }
-function waitTear(tok) {
-  return new Promise(res => {
-    const pack = $('#pack'), bar = $('#tearBar');
-    if (!pack) return res();
-    let sx = 0, sy = 0, t0 = 0, on = false, prog = 0, done = false;
-    const finish = () => { if (done) return; done = true; clearInterval(chk); res(); };
-    const chk = setInterval(() => { if (!gAlive(tok)) finish(); }, 300);
-    pack.addEventListener('pointerdown', e => { on = true; sx = e.clientX; sy = e.clientY; t0 = performance.now(); try { pack.setPointerCapture(e.pointerId); } catch (_) {} });
-    pack.addEventListener('pointermove', e => {
-      if (!on) return;
-      prog = Math.max(prog, Math.min(1, (e.clientX - sx) / (pack.offsetWidth * .8)));
-      bar.style.width = (prog * 100) + '%';
-      pack.style.setProperty('--tilt', `${n1(Math.min(8, Math.max(-8, (e.clientX - sx) / 20)))}deg`);
-      if (prog >= 1) finish();
-    });
-    pack.addEventListener('pointerup', e => {
-      if (!on) return;
-      on = false;
-      const tap = Math.hypot(e.clientX - sx, e.clientY - sy) < 10 && performance.now() - t0 < 350;
-      if (prog > .5 || tap) { bar.style.width = '100%'; finish(); }
-      else { prog = 0; bar.style.width = '0'; pack.style.setProperty('--tilt', '0deg'); }
-    });
-    pack.addEventListener('pointercancel', () => { on = false; });
-  });
-}
 function confetti(rk) {
   const cv = $('#gConf');
   if (!cv) return;
@@ -1781,6 +1987,7 @@ function render() {
   updateScrollLock();
   hydrate(v);
   if (name === 'study') mountStudy();
+  if (name === 'records') fitCalendar();
   if (name === 'gacha') mountGacha(); else if (S.gs) S.gs = null;
   if (['home', 'folders', 'records', 'zukan'].includes(name)) S.lastMain = location.hash || '#/home';
   if (S.lastHash !== location.hash) { window.scrollTo(0, 0); S.lastHash = location.hash; }
@@ -1790,7 +1997,8 @@ function render() {
    ホーム
    ========================================================= */
 function viewHome() {
-  const top = `<div class="topbar"><div class="logo"><span class="logo-mark">${ic('card')}</span><span>単語カード</span></div>
+  const d0 = new Date();
+  const top = `<div class="topbar"><div class="logo"><span class="logo-mark">${ic('card')}</span><span class="logo-t">単語カード<small>${d0.getMonth() + 1}月${d0.getDate()}日 ${WD[d0.getDay()]}曜日</small></span></div>
     <a class="round-btn" href="#/settings" aria-label="設定">${ic('sliders')}</a></div>`;
   if (!S.folders.length) {
     return top + `<div class="card empty">
@@ -1805,7 +2013,7 @@ function viewHome() {
   const weakN = S.cards.filter(c => c.weak).length;
   const d = new Date();
   const isp = planetSpec(iconKey()), pend = packsToOpen();
-  return top + `<p class="eyebrow">${d.getMonth() + 1}月${d.getDate()}日 ${WD[d.getDay()]}曜日</p>
+  return top + `
   <section class="level">
     <button class="level-head" data-act="openZukan" aria-label="星図鑑">
       <div class="lv"><small>Lv</small><b>${L.lv}</b></div>
@@ -1827,8 +2035,8 @@ function viewHome() {
     </div>
   </section>
   <section class="create">
-    <button class="tile" data-act="homeWrite"><span class="ic">${ic('pencil')}</span><span><div class="tt">自分で書く</div><div class="ts">表と裏を入力</div></span></button>
-    <button class="tile accent" data-act="homeScan"><span class="ic">${ic('scan')}</span><span><div class="tt">プリントから</div><div class="ts">手書きをスキャン</div></span></button>
+    <button class="tile" data-act="homeWrite"><span class="ic">${ic('pencil')}</span><span class="tx"><div class="tt">自分で書く</div><div class="ts">表と裏を入力</div></span></button>
+    <button class="tile accent" data-act="homeScan"><span class="ic">${ic('scan')}</span><span class="tx"><div class="tt">プリントから</div><div class="ts">手書きをスキャン</div></span></button>
   </section>`;
 }
 
@@ -1910,18 +2118,23 @@ function openEditor(cardId, folderId) {
   const imgBlock = side => {
     const has = st[side + 'New'] || st[side + 'Img'];
     const src = st[side + 'New'] ? `src="${st[side + 'URL']}"` : st[side + 'Img'] ? `data-img="${st[side + 'Img']}"` : '';
-    return has ? `<img ${src} alt=""><button class="mini red" data-rm="${side}">${ic('trash')}画像を外す</button>`
-      : `<label class="mini">${ic('image')}画像を追加<input type="file" accept="image/*" data-side="${side}"></label>`;
+    return has ? `<img ${src} alt=""><button class="mini red" data-rm="${side}">${ic('trash')}外す</button>`
+      : `<label class="mini">${ic('image')}画像<input type="file" accept="image/*" data-side="${side}"></label>`;
   };
   openSheet(`<div class="sheet-head">
       <button class="head-btn" id="eClose">${c ? 'キャンセル' : '閉じる'}</button>
       <div class="head-title"><b>${c ? 'カードを編集' : 'カードを追加'}</b><small id="eCount"></small></div>
       <button class="head-btn primary" id="eSave">${c ? '保存' : '完了'}</button>
     </div>
-    <div class="field"><label for="eF">表（問題）</label><textarea id="eF" rows="2" enterkeyhint="next" placeholder="例：あはれ">${esc(c?.fText || '')}</textarea><div class="eimg" id="eFi">${imgBlock('f')}</div></div>
-    <div class="field"><label for="eB">裏（答え）</label><textarea id="eB" rows="3" enterkeyhint="${c ? 'done' : 'send'}" placeholder="例：しみじみとした趣がある">${esc(c?.bText || '')}</textarea><div class="eimg" id="eBi">${imgBlock('b')}</div></div>
-    <p class="note" style="margin:-2px 8px 14px">${c ? '答えで改行キーを押すと保存します。' : '答えで改行キーを押すと追加して、キーボードはそのまま次のカードへ進みます。'}</p>
-    <button class="toggle-row" id="eW">${ic('flag')}苦手な問題にする<span class="sw ${st.weak ? 'on' : ''}"></span></button>
+    <div class="ed-pair">
+      <div class="field ed-side"><label for="eF">表（問題）</label><textarea id="eF" rows="4" placeholder="例：あはれ">${esc(c?.fText || '')}</textarea><div class="eimg" id="eFi">${imgBlock('f')}</div></div>
+      <div class="field ed-side"><label for="eB">裏（答え）</label><textarea id="eB" rows="4" placeholder="例：しみじみとした趣がある">${esc(c?.bText || '')}</textarea><div class="eimg" id="eBi">${imgBlock('b')}</div></div>
+    </div>
+    <div class="ed-bar">
+      <button class="ed-weak ${st.weak ? 'on' : ''}" id="eW" aria-pressed="${st.weak}">${ic('flag')}苦手</button>
+      ${c ? '' : `<button class="btn primary ed-add" id="eAdd">${ic('plus')}追加して次へ</button>`}
+    </div>
+    <p class="note" style="margin:4px 8px 14px">${c ? '改行キーで、四角の中で改行できます。' : '改行キーは四角の中の改行です。書けたら「追加して次へ」で、キーボードを出したまま次のカードへ進みます。'}</p>
     ${c ? `<button class="btn danger block" id="eDel">${ic('trash')}このカードを削除</button>` : ''}`,
     el => {
       const eF = $('#eF', el), eB = $('#eB', el);
@@ -1943,7 +2156,9 @@ function openEditor(cardId, folderId) {
         st[side + 'New'] = null; st[side + 'Img'] = null;
         refresh(side);
       });
-      $('#eW', el).onclick = () => { st.weak = !st.weak; $('#eW .sw', el).classList.toggle('on', st.weak); };
+      $('#eW', el).onclick = () => { st.weak = !st.weak; $('#eW', el).classList.toggle('on', st.weak); };
+      // ボタンを押してもキーボードが下がらないように（入力欄のフォーカスを外さない）
+      $$('#eW,#eAdd', el).forEach(b => ['pointerdown', 'mousedown'].forEach(ev => b.addEventListener(ev, e => { if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') e.preventDefault(); })));
       const hasInput = () => eF.value.trim() || eB.value.trim() || st.fNew || st.bNew;
       // 入力内容を写し取ってから保存（画面はすぐ次の入力に戻せるように）
       const snapshot = () => ({ fText: eF.value.trim(), bText: eB.value.trim(), fNew: st.fNew, bNew: st.bNew, fImg: st.fImg, bImg: st.bImg, weak: st.weak });
@@ -1983,6 +2198,7 @@ function openEditor(cardId, folderId) {
         refresh('f'); refresh('b');
         st.added++;
         $('#eCount', el).textContent = `${st.added}枚追加しました`;
+        st.weak = false; $('#eW', el).classList.remove('on');
         sound('next');
         save(v).then(() => render());
       };
@@ -2003,9 +2219,7 @@ function openEditor(cardId, folderId) {
           if (st.added) { toast(`${st.added}枚のカードを追加しました`); render(); }
         }
       };
-      const enterKey = e => e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229;
-      eF.addEventListener('keydown', e => { if (enterKey(e)) { e.preventDefault(); eB.focus(); } });
-      eB.addEventListener('keydown', e => { if (enterKey(e)) { e.preventDefault(); c ? finish() : addAndNext(); } });
+      if (!c) $('#eAdd', el).onclick = addAndNext;
       $('#eSave', el).onclick = finish;
       $('#eClose', el).onclick = () => { closeSheet(); if (st.added) { toast(`${st.added}枚のカードを追加しました`); render(); } };
       if (c) $('#eDel', el).onclick = async () => {
@@ -2305,6 +2519,16 @@ function streakDays() {
   while (S.log[dayKey(d)]?.a) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
+/* カレンダーが下のタブバーに重ならないよう、輪の大きさを画面に合わせる */
+function fitCalendar() {
+  const cal = $('.cal'), tb = $('#tabbar');
+  if (!cal || !tb) return;
+  let size = 42;
+  const set = () => document.documentElement.style.setProperty('--ring', size + 'px');
+  set();
+  while (size > 22 && cal.getBoundingClientRect().bottom > tb.getBoundingClientRect().top - 10) { size -= 2; set(); }
+}
+window.addEventListener('resize', () => { if (route().name === 'records') fitCalendar(); });
 function viewRecords() {
   const U = S.ui, now = new Date(), today = dayKey(now);
   if (!U.recMonth) U.recMonth = [now.getFullYear(), now.getMonth()];
@@ -2325,17 +2549,15 @@ function viewRecords() {
   }
   const sd = parseKey(U.recSel), sl = S.log[U.recSel];
   const st = streakDays();
-  return `<h1 class="h1">記録</h1>
-    <div class="rec-sum">今まで解いた<b>${total}</b>問<span class="dot">・</span>未学習<b>${unseen}</b>問</div>${st ? `<div class="streak">${ic('check')}${st}日連続で学習中</div>` : ''}
+  return `<div class="rec-top"><h1 class="h1 inline">記録</h1>${st ? `<div class="streak">${ic('check')}${st}日連続</div>` : ''}</div>
+    <div class="rec-sum">今まで解いた<b>${total}</b>問<span class="dot">・</span>未学習<b>${unseen}</b>問</div>
     <div class="seg">${[['a', '総問題数'], ['c', '覚えた問題'], ['w', '苦手な問題']].map(([k, l]) => `<button class="${metric === k ? 'on' : ''}" data-act="recMetric" data-k="${k}">${l}</button>`).join('')}</div>
     <div class="card cal">
       <div class="cal-head"><b>${y}年 ${m + 1}月</b><div class="cal-nav">
         <button data-act="recMonth" data-d="-1" aria-label="前の月">${ic('left')}</button>
         <button data-act="recMonth" data-d="1" aria-label="次の月" ${isCurMonth ? 'disabled' : ''}>${ic('right')}</button></div></div>
       <div class="cal-grid">${cells}</div>
-      <div class="cal-foot">輪：20問でひと回り ・ 点線は記録なし</div>
-      <div class="day-detail"><b>${sd.getMonth() + 1}月${sd.getDate()}日（${WD[sd.getDay()]}）</b>
-        <span>${sl?.a ? `解いた ${sl.a} ・ わかった ${sl.c} ・ 苦手 ${sl.w}` : '記録なし'}</span></div>
+      <div class="cal-foot">輪は20問でひと回り ・ 日にちをタップでくわしく</div>
     </div>`;
 }
 
@@ -2351,10 +2573,8 @@ function viewSettings() {
     <div class="sec-label">学習</div>
     <div class="list">
       <button class="item" data-act="pickGraduate">苦手な問題の卒業<span class="val">${s.graduate}回</span>${chev}</button>
-      <button class="item" data-act="pickNew">1日の新しいカード<span class="val">${s.newPerDay ? s.newPerDay + '枚' : '制限なし'}</span>${chev}</button>
-      <button class="item" data-act="tog" data-k="shuffle">出題をシャッフル<span class="sw ${s.shuffle ? 'on' : ''}"></span></button>
     </div>
-    <p class="note">苦手な問題は、続けてこの回数わかると苦手から外れます。「自動出題」には、復習の日が来たカードと、新しいカード（1日この枚数まで）が入ります。</p>
+    <p class="note">苦手な問題は、続けてこの回数わかると苦手から外れます。</p>
     <div class="sec-label">音と振動</div>
     <div class="list">
       <button class="item" data-act="tog" data-k="sound">効果音<span class="sw ${s.sound ? 'on' : ''}"></span></button>
@@ -2848,13 +3068,8 @@ const ACT = {
   openZukan() { go('#/zukan'); },
   openGacha() { go('#/gacha'); },
   studyToGacha() { S.sess = null; go('#/gacha', true); },
-  gachaNext() {
-    const gs = S.gs;
-    if (!gs || gs.busy) return;
-    if (gs.dev) gs.queue.push({ dev: true, rk: gs.dev.rk, lv: levelInfo().lv });
-    if (gs.idx >= gs.queue.length - 1) return;
-    gs.idx++; runPack();
-  },
+  gachaNext() { runPack(); },
+  gachaTen() { runTen(); },
   gachaDone() { if (!S.gs || S.gs.busy) return; S.gs.busy = true; gachaSummary(false); },
   gachaClose() { S.gs = null; history.length > 1 && S.lastMain ? go(S.lastMain, true) : go('#/home', true); },
   async setIcon(el) { const box = el.parentElement; S.gacha.icon = el.dataset.id; await saveMeta('gacha'); if (box) box.textContent = 'ホームのアイコンになりました'; },
@@ -2867,7 +3082,7 @@ const ACT = {
   },
   studyWeak() {
     const w = orderedCards().filter(c => c.weak);
-    if (!startStudy(S.settings.shuffle ? shuffle(w) : w, '苦手な問題')) toast('苦手な問題はありません');
+    if (!startStudy(SHUFFLE ? shuffle(w) : w, '苦手な問題')) toast('苦手な問題はありません');
   },
   async studyOrder() {
     if (!S.cards.length) return toast('まだカードがありません');
@@ -3016,7 +3231,10 @@ const ACT = {
   },
   zFilter(el) { const v = Number(el.dataset.v); S.ui.zf = S.ui.zf === v ? -1 : v; render(); },
   recMetric(el) { S.ui.recMetric = el.dataset.k; render(); },
-  recDay(el) { S.ui.recSel = el.dataset.k; render(); },
+  recDay(el) {
+    const k = el.dataset.k, d = parseKey(k), l = S.log[k];
+    toast(`${d.getMonth() + 1}月${d.getDate()}日（${WD[d.getDay()]}）　${l?.a ? `解いた ${l.a} ・ わかった ${l.c} ・ 苦手 ${l.w}` : '記録なし'}`);
+  },
   recMonth(el) {
     const [y, m] = S.ui.recMonth, d = new Date(y, m + Number(el.dataset.d), 1);
     S.ui.recMonth = [d.getFullYear(), d.getMonth()];
@@ -3209,13 +3427,14 @@ function pageScrollable() {
   const name = route().name;
   if (name === 'study' || name === 'gacha') return false;
   if (name === 'zukan') return true;
-  if (name === 'records' || name === 'settings') return true;
+  if (name === 'settings') return true;
   const v = $('#view'), last = v.lastElementChild;
   if (!last) return false;
   let bottom = 0;
   for (const el of v.children) { const r = el.getBoundingClientRect(); if (r.height) bottom = Math.max(bottom, r.bottom); }
-  const reserve = document.body.classList.contains('hide-tab') ? 16 : 100;   // 下のタブバーのぶん
-  return bottom + window.scrollY > window.innerHeight - reserve + 1;
+  const tb = $('#tabbar');
+  const limit = document.body.classList.contains('hide-tab') || !tb ? window.innerHeight - 16 : tb.getBoundingClientRect().top - 4;   // 下のタブバーのぶん
+  return bottom + window.scrollY > limit + window.scrollY * 0 + 1;
 }
 function updateScrollLock() {
   document.body.classList.toggle('lock', ['study', 'gacha'].includes(route().name));
