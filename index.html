@@ -783,6 +783,37 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
 /* カードの文字（1行でも複数行でも、同じ書体・太さ・行間） */
 .fbody .txt,.fbody .txt.mid,.fbody .txt.long{display:inline-block;max-width:100%;font-family:var(--mincho);font-weight:600;font-size:34px;line-height:1.6;letter-spacing:.04em;text-align:left;white-space:pre-wrap;word-break:break-word;text-wrap:pretty}
 .fbody{justify-content:center}
+
+/* 5連パック：特別な見た目 */
+.pack.ten{width:214px;height:334px}
+.pack.ten .pk-body{padding-top:30px}
+.pack.ten .pk-title{margin-top:16px}
+.pack.ten .pk-top,.pack.ten .pk-body{background:linear-gradient(160deg,#2B1A6B 0%,#5B3FD0 34%,#2A1866 58%,#7B5EF2 82%,#3A2490 100%);background-size:100% 334px}
+.pack.ten .pk-body{background-position:0 -50px}
+.pack.ten .pk-body::before{content:"";position:absolute;inset:0;mix-blend-mode:overlay;opacity:.7;pointer-events:none;
+  background:linear-gradient(115deg,transparent 15%,#FF6FA8 30%,#FFE066 42%,#6FF0C8 54%,#6FB8FF 66%,transparent 80%);background-size:250% 250%;animation:holo 3s ease-in-out infinite}
+.pack.ten .pk-crimp{background:repeating-linear-gradient(90deg,rgba(255,226,138,.35) 0 2px,transparent 2px 5px)}
+.pack.ten .pk-logo{background:linear-gradient(150deg,#FFE9A8,#E2A93B 55%,#B97A14);color:#3A2490;box-shadow:0 12px 26px -10px rgba(226,169,59,.9),inset 0 0 0 2px rgba(255,255,255,.5)}
+.pack.ten .pk-title{color:#FFF3D0;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.pack.ten .pk-sub{color:#F5D27A}
+.pack.ten .pk-ten{margin-top:12px;font-size:30px;padding:2px 22px;background:linear-gradient(135deg,#FFE9A8,#E2A93B 50%,#FFD36B);color:#3A2490;box-shadow:0 10px 22px -8px rgba(226,169,59,.9)}
+.pk-five-note{margin-top:10px;font-size:10px;font-weight:800;letter-spacing:.14em;color:#F5D27A;position:relative}
+.pk-stars{margin-top:8px;color:#FFE9A8;font-size:12px;letter-spacing:.4em;position:relative;animation:twinkle 1.6s ease-in-out infinite}
+.pack.ten .pk-line{border-top-color:rgba(255,226,138,.55)}
+.pack.ten .pk-notch.l{border-left-color:#F5D27A}.pack.ten .pk-notch.r{border-right-color:#F5D27A}
+.pack.ten::before{opacity:.95;box-shadow:0 0 40px 10px var(--tc),0 0 100px 20px rgba(245,210,122,.35)}
+/* 5連のボタン */
+.btn-five{position:relative;overflow:hidden;background:linear-gradient(135deg,#FF5C8A,#7B5EF2 60%,#4529B0)!important;box-shadow:0 12px 26px -10px rgba(255,92,138,.8)!important}
+.btn-five::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:btnshine 2.4s ease-in-out infinite}
+@keyframes btnshine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+.b5{font-size:12px;font-weight:900;font-style:italic;background:linear-gradient(135deg,#FFE9A8,#E2A93B);color:#3A2490;padding:1px 8px;border-radius:6px;margin-right:2px}
+/* ホームの5連の行 */
+.pack-row.five{background:linear-gradient(90deg,rgba(255,92,138,.12),rgba(123,94,242,.08))}
+.pack-row.five .pr-ic{background:linear-gradient(150deg,#FFE9A8,#E2A93B 55%,#B97A14);color:#3A2490;animation:prpulse5 1.6s infinite}
+.pack-row.five .pr-ic b{font-size:14px;font-weight:900;font-style:italic}
+.pack-row.five .pr-t small{color:#D6465B}
+.pack-row.five .pr-n{color:#E5487A}
+@keyframes prpulse5{0%{box-shadow:0 0 0 0 rgba(226,169,59,.6)}70%{box-shadow:0 0 0 12px rgba(226,169,59,0)}100%{box-shadow:0 0 0 0 rgba(226,169,59,0)}}
 </style>
 </head>
 <body>
@@ -804,7 +835,7 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.8.1';
+const APP_VERSION = '1.8.2';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -1387,6 +1418,13 @@ function pendingPacks() {
   }
   return list;
 }
+const hasFive = () => pendingPacks().some(p => p.five);
+function packRowHTML(pend) {
+  const five = hasFive();
+  const nf = pendingPacks().filter(p => p.five).length, nn = pend - nf;
+  return `<button class="pack-row ${five ? 'five' : ''}" data-act="openGacha"><span class="pr-ic">${five ? '<b>5連</b>' : ic('card')}</span>
+    <span class="pr-t"><b>${five ? 'Lv10記念 5連パック！' : '未開封のパック'}</b><small>${five ? (nn ? `5連 ×${nf} と ふつう ×${nn}` : '5枚入りの特別なパック') : 'タップして開ける'}</small></span><span class="pr-n">×${pend}</span></button>`;
+}
 const unseenPulls = () => S.gacha.pulls.filter(p => p.seen === false);
 const packsToOpen = () => unseenPulls().length + pendingPacks().length;
 const seenPulls = () => S.gacha.pulls.filter(p => p.seen !== false);
@@ -1539,7 +1577,7 @@ function packHTML(ten) {
         <div class="pk-logo">${ic('card')}</div>
         <div class="pk-title">星のパック</div>
         <div class="pk-sub">PLANET PACK</div>
-        ${ten ? '<div class="pk-ten">5連</div>' : `<div class="pk-note">実在する惑星が1つ</div>`}
+        ${ten ? '<div class="pk-ten">5連</div><div class="pk-five-note">Lv10 記念パック・5枚入り</div>' : `<div class="pk-note">実在する惑星が1つ</div>`}
         <div class="pk-crimp b"></div>
       </div>
       <div class="pk-line"><i id="cutLine"></i><b id="cutTip"></b></div>
@@ -1656,7 +1694,7 @@ function nextButtons() {
   if (gs.dev) return `<div class="row3"><button class="btn" data-act="gachaDone">まとめ</button><button class="btn" data-act="gachaFive">5連</button><button class="btn primary g-next" data-act="gachaNext">もう1回</button></div>`;
   if (rem <= 0) return `<button class="btn primary block g-next" data-act="gachaDone">まとめを見る</button>`;
   const nx = gs.queue[gs.pos];
-  if (nx && nx.five) return `<button class="btn primary block g-next" data-act="gachaNext">5連パックを開ける${rem > 1 ? `（あと${rem}）` : ''}</button>`;
+  if (nx && nx.five) return `<button class="btn primary block g-next btn-five" data-act="gachaNext"><span class="b5">5連</span>パックを開ける${rem > 1 ? `（あと${rem}）` : ''}</button>`;
   return `<button class="btn primary block g-next" data-act="gachaNext">次のパックを開ける（あと${rem}）</button>`;
 }
 async function runPack() {
@@ -1843,7 +1881,7 @@ function viewZukan() {
     <h1 class="h1">星図鑑</h1>
     <div class="z-sum"><div><b>${all.length.toLocaleString()}<small> / ${totalPlanets().toLocaleString()}</small></b><span>見つけた星</span></div><div><b>Lv ${L.lv}</b><span>次まで あと${L.remain}問</span></div></div>
     <div class="z-rar"><button class="rb2 zf ${f < 0 ? 'on' : ''}" data-act="zFilter" data-v="-1">すべて</button>${RAR.map((r, i) => `<button class="rb2 zf r-${r} ${f === i ? 'on' : ''}" data-act="zFilter" data-v="${i}">${r}<b>${counts[i]}/${tiers[i].length.toLocaleString()}</b></button>`).join('')}</div>
-    ${pend ? `<button class="pack-row" data-act="openGacha"><span class="pr-ic">${ic('card')}</span><span class="pr-t"><b>未開封のパック</b><small>タップして開ける</small></span><span class="pr-n">×${pend}</span></button>` : ''}
+    ${pend ? packRowHTML(pend) : ''}
     ${f < 0 ? `<div class="z-label">${ic('starFill')}お気に入り${favIds.length ? `<span>${favIds.length}</span>` : ''}</div>
     ${favIds.length ? `<div class="z-grid z-favs">${favIds.map(item).join('')}</div>` : `<div class="z-empty">星をタップして「お気に入り」にすると、ここに並びます。</div>`}` : ''}
     <div class="z-label">${f < 0 ? 'すべての星' : RAR[f] + ' の星'}<span>${shown.length}</span></div>
@@ -2115,7 +2153,7 @@ function viewHome() {
       </div>
       <div class="avatar">${planetArt(isp)}${pend ? `<span class="av-badge">${pend}</span>` : ''}</div>
     </button>
-    ${pend ? `<button class="pack-row" data-act="openGacha"><span class="pr-ic">${ic('card')}</span><span class="pr-t"><b>未開封のパック</b><small>タップして開ける</small></span><span class="pr-n">×${pend}</span></button>` : ''}
+    ${pend ? packRowHTML(pend) : ''}
     <div class="modes">
     ${rs ? `<button class="mode resume" data-act="studyResume"><span class="mode-ic solid">${ic('play')}</span>
       <span><div class="mode-t">前回の続きから</div><div class="mode-s">${esc(rs.title)} ・ あと${rs.left}枚</div></span>${ic('chev', 'chev')}</button>` : ''}
@@ -2623,7 +2661,7 @@ function showResult(fresh) {
     <div class="bar"><i style="width:${L.pct}%"></i></div>
   </div>`;
   $('#sact').innerHTML = pend
-    ? `<button class="btn" data-act="leaveStudy">終わる</button><button class="btn primary" data-act="studyToGacha">${ic('card')}パックを開ける（${pend}）</button>`
+    ? `<button class="btn" data-act="leaveStudy">終わる</button>${hasFive() ? `<button class="btn primary btn-five" data-act="studyToGacha"><span class="b5">5連</span>パックを開ける</button>` : `<button class="btn primary" data-act="studyToGacha">${ic('card')}パックを開ける（${pend}）</button>`}`
     : (s.weakN ? `<button class="btn" data-act="againWeak">苦手を復習</button>` : '') + `<button class="btn primary" data-act="leaveStudy">終わる</button>`;
 }
 
