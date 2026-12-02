@@ -587,7 +587,7 @@ body.lock{position:fixed;inset:0;overflow:hidden;width:100%}
 .pack.torn .pk-light{animation:light .55s ease-out forwards}
 @keyframes light{0%{opacity:0;transform:scale(.2)}40%{opacity:1}100%{opacity:1;transform:scale(9,4)}}
 .row3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
-/* 10連 */
+/* 5連 */
 .ten-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:min(94vw,440px);padding:0 4px}
 .ten-c{perspective:600px;min-width:0}
 .ten-in{position:relative;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -769,6 +769,20 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
 .big-tap{font-size:12px;opacity:.65;letter-spacing:.1em;position:relative;animation:fadeIn .4s 1s both,blink 1.6s 1.4s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 @media (max-height:700px){.big-ov .pcard{transform:scale(.82);margin:-30px 0}}
+
+.ten-grid.five{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:min(92vw,400px)}
+.ten-grid.five .ten-c{width:calc(33.3% - 8px)}
+.ten-grid.five .pc-mini .pc-head b{font-size:10px}
+.ten-grid.five .pc-mini .rb{font-size:8.5px;padding:1px 5px}
+.ten-grid.five .pc-new{font-size:8.5px;padding:2px 6px;top:5px;right:5px}
+
+.mode.resume{background:linear-gradient(90deg,rgba(91,63,208,.07),transparent)}
+.mode.resume .mode-s{color:var(--ac);font-weight:600}
+.resume-chip{flex:1}
+
+/* カードの文字（1行でも複数行でも、同じ書体・太さ・行間） */
+.fbody .txt,.fbody .txt.mid,.fbody .txt.long{display:inline-block;max-width:100%;font-family:var(--mincho);font-weight:600;font-size:34px;line-height:1.6;letter-spacing:.04em;text-align:left;white-space:pre-wrap;word-break:break-word;text-wrap:pretty}
+.fbody{justify-content:center}
 </style>
 </head>
 <body>
@@ -790,7 +804,7 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.7.6';
+const APP_VERSION = '1.8.1';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -1024,10 +1038,10 @@ function migrateGacha() {
 async function loadState() {
   S.folders = (await DB.all('folders')).sort(byOrder);
   S.cards = await DB.all('cards');
-  S.settings = { ...DEFAULTS }; S.stats = { xp: 0 }; S.log = {}; S.daily = { date: '', newCount: 0 }; S.lastBackup = 0; S.onboarded = false; S.gacha = null;
+  S.settings = { ...DEFAULTS }; S.stats = { xp: 0 }; S.log = {}; S.daily = { date: '', newCount: 0 }; S.lastBackup = 0; S.onboarded = false; S.gacha = null; S.resume = null;
   for (const m of await DB.all('meta')) {
     if (m.key === 'settings') S.settings = { ...DEFAULTS, ...m.value };
-    else if (['stats', 'log', 'daily', 'lastBackup', 'onboarded', 'gacha'].includes(m.key)) S[m.key] = m.value;
+    else if (['stats', 'log', 'daily', 'lastBackup', 'onboarded', 'gacha', 'resume'].includes(m.key)) S[m.key] = m.value;
   }
   S.gacha = { claimedLv: 1, partial: 0, pulls: [], icon: 'earth', sinceSSR: 0, favs: [], ...(S.gacha || {}) };
   if (!Array.isArray(S.gacha.favs)) S.gacha.favs = [];
@@ -1058,7 +1072,7 @@ function todayQueue() {
 
 /* =========================================================
    星のパック（ガチャ）
-   - レベルが上がるとパックがもらえる（Lv5の倍数は2つ、Lv10の倍数は3つ）
+   - レベルが上がるとパックがもらえる（Lv5の倍数は2つ、Lv10の倍数は5枚入りの「5連パック」）
    - 中身は、乱数の種（seed）から毎回同じ形に描ける惑星。だから無数にある
    ========================================================= */
 const RAR = ['N', 'R', 'SR', 'SSR', 'UR', 'LR'];
@@ -1066,7 +1080,7 @@ const RAR_NAME = ['ノーマル', 'レア', 'スーパーレア', 'ダブルス�
 const RATES = [52, 28, 13, 5, 1.6, 0.4];                 // ％
 const PITY = 20;                                          // SSR以上が出ないまま20パック → 次はSSR以上
 const TIER_COL = ['#F3F1FA', '#5AA2FF', '#A57BFF', '#FFC24A', '#FF5C8A', '#FFFFFF'];
-const packsFor = lv => lv % 10 === 0 ? 3 : lv % 5 === 0 ? 2 : 1;
+const packsFor = lv => lv % 10 === 0 ? 1 : lv % 5 === 0 ? 2 : 1;   // Lv10の倍数は「5連パック」1つ
 const levelReq = L => Math.min(20 + 10 * L, 150);         // Lv L → L+1 に必要な問題数
 function levelInfo(xp = S.stats.xp) {
   let lv = 1, base = 0;
@@ -1369,7 +1383,7 @@ function pendingPacks() {
   const L = levelInfo().lv, g = S.gacha, list = [];
   for (let lv = g.claimedLv + 1; lv <= L; lv++) {
     const n = packsFor(lv);
-    for (let i = lv === g.claimedLv + 1 ? g.partial : 0; i < n; i++) list.push({ lv, i, n, sure: lv % 10 === 0 && i === n - 1 });
+    for (let i = lv === g.claimedLv + 1 ? g.partial : 0; i < n; i++) list.push({ lv, i, n, five: lv % 10 === 0 });
   }
   return list;
 }
@@ -1385,20 +1399,28 @@ function drawRarity(sure) {
   for (let i = 0; i < 6; i++) { x -= w[i]; if (x < 0) return i; }
   return 0;
 }
-async function drawPack(p) {
+function makePull(p, sure) {
   const g = S.gacha;
-  const r = p.dev ? (p.rk >= 0 ? p.rk : drawRarity(false)) : drawRarity(p.sure);
+  const r = p.dev ? (p.rk >= 0 ? p.rk : drawRarity(false)) : drawRarity(sure);
   let list = pdb().tiers[r];
   if (!list.length) list = pdb().tiers.find(t => t.length) || ['sol:mars'];   // 念のため（データが読めなかったとき）
   const pn = list[Math.floor(Math.random() * list.length)];
   const pull = { id: uid(), pn, r, lv: p.lv, at: Date.now(), seen: false };
   g.pulls.push(pull);
-  if (!p.dev) {
-    g.sinceSSR = r >= 3 ? 0 : g.sinceSSR + 1;
-    if (p.i === p.n - 1) { g.claimedLv = p.lv; g.partial = 0; } else g.partial = p.i + 1;
-  }
-  await saveMeta('gacha');          // 開ける前に保存（途中でアプリを閉じても消えない）
+  if (!p.dev) g.sinceSSR = r >= 3 ? 0 : g.sinceSSR + 1;
   return pull;
+}
+/* パック1つ分を引く。5連パックなら5枚（そのうち1枚はSR以上） */
+async function drawPack(p) {
+  const g = S.gacha;
+  let out;
+  if (p.five) {
+    out = [];
+    for (let k = 0; k < 5; k++) out.push(makePull(p, k === 4 && !out.some(q => q.r >= 2)));
+  } else out = makePull(p, false);
+  if (!p.dev) { if (p.i === p.n - 1) { g.claimedLv = p.lv; g.partial = 0; } else g.partial = p.i + 1; }
+  await saveMeta('gacha');          // 開ける前に保存（途中でアプリを閉じても消えない）
+  return out;
 }
 /* カードを見せたときに「見た」にする。レア度がいまのアイコン以上なら、アイコンにする */
 async function markSeen(pull) {
@@ -1477,7 +1499,6 @@ function mountGacha() {
   const queue = dev ? [] : [...unseenPulls().map(p => ({ replay: p, lv: p.lv })), ...pendingPacks()];
   S.gs = { queue, pos: 0, results: [], token: Symbol(), busy: false, dev: dev || null };
   if (!dev && !queue.length) return gachaSummary(true);
-  if (!dev && queue.length >= 10) return gachaChooser();
   runPack();
 }
 const gRemain = () => { const gs = S.gs; return gs.dev ? Infinity : gs.queue.length - gs.pos; };
@@ -1487,17 +1508,6 @@ function gTake(n) {                                      // 次に開けるパ�
   const items = gs.queue.slice(gs.pos, gs.pos + n);
   gs.pos += items.length;
   return items;
-}
-/* パックが10以上あるとき：1つずつ／10連 を選ぶ */
-function gachaChooser() {
-  const n = gRemain();
-  $('#gTtl').textContent = '星のパック';
-  $('#gCnt').textContent = '';
-  const stage = $('#gStage');
-  stage.dataset.tier = 0;
-  stage.innerHTML = `<div class="g-aura"></div>${packHTML(true)}`;
-  $('#gBottom').innerHTML = `<div class="g-sub" style="opacity:.85">未開封のパックが <b>${n}</b> こあります</div>
-    <div class="row2"><button class="btn" data-act="gachaNext">1パックずつ</button><button class="btn primary" data-act="gachaTen">10連で開ける</button></div>`;
 }
 const gAlive = tok => S.gs && S.gs.token === tok && route().name === 'gacha';
 function wait(ms, tok) { return new Promise(r => setTimeout(r, ms)).then(() => gAlive(tok)); }
@@ -1529,7 +1539,7 @@ function packHTML(ten) {
         <div class="pk-logo">${ic('card')}</div>
         <div class="pk-title">星のパック</div>
         <div class="pk-sub">PLANET PACK</div>
-        ${ten ? '<div class="pk-ten">10連</div>' : `<div class="pk-note">実在する惑星が1つ</div>`}
+        ${ten ? '<div class="pk-ten">5連</div>' : `<div class="pk-note">実在する惑星が1つ</div>`}
         <div class="pk-crimp b"></div>
       </div>
       <div class="pk-line"><i id="cutLine"></i><b id="cutTip"></b></div>
@@ -1643,9 +1653,10 @@ function tearPack(tok, onProgress) {
 }
 function nextButtons() {
   const gs = S.gs, rem = gRemain();
-  if (gs.dev) return `<div class="row3"><button class="btn" data-act="gachaDone">まとめ</button><button class="btn" data-act="gachaTen">10連</button><button class="btn primary g-next" data-act="gachaNext">もう1回</button></div>`;
+  if (gs.dev) return `<div class="row3"><button class="btn" data-act="gachaDone">まとめ</button><button class="btn" data-act="gachaFive">5連</button><button class="btn primary g-next" data-act="gachaNext">もう1回</button></div>`;
   if (rem <= 0) return `<button class="btn primary block g-next" data-act="gachaDone">まとめを見る</button>`;
-  if (rem >= 10) return `<div class="row2"><button class="btn" data-act="gachaNext">次の1パック</button><button class="btn primary g-next" data-act="gachaTen">10連で開ける（あと${rem}）</button></div>`;
+  const nx = gs.queue[gs.pos];
+  if (nx && nx.five) return `<button class="btn primary block g-next" data-act="gachaNext">5連パックを開ける${rem > 1 ? `（あと${rem}）` : ''}</button>`;
   return `<button class="btn primary block g-next" data-act="gachaNext">次のパックを開ける（あと${rem}）</button>`;
 }
 async function runPack() {
@@ -1655,6 +1666,7 @@ async function runPack() {
   const tok = gs.token = Symbol();
   const [p] = gTake(1);
   if (!p) { gs.busy = false; return gachaSummary(false); }
+  if (p.five) return runFive(tok, p);
   const pull = p.replay || await drawPack(p);
   if (!gAlive(tok)) return;
   gs.results.push(pull);
@@ -1692,23 +1704,20 @@ async function runPack() {
     ${nextButtons()}`;
   gs.busy = false;
 }
-/* 10連：パック1つを切ると、10枚が順番にめくれる */
-async function runTen() {
+
+/* 5連パック：パック1つを切ると、5枚が順番にめくれる（呼ぶ側で busy と合言葉を用意） */
+async function runFive(tok, p) {
   const gs = S.gs;
-  if (!gs || gs.busy || gRemain() < 10) return;
-  gs.busy = true;
-  const tok = gs.token = Symbol();
-  const items = gTake(10);
-  const pulls = [];
-  for (const p of items) { pulls.push(p.replay || await drawPack(p)); if (!gAlive(tok)) return; }
+  const pulls = await drawPack(p);
+  if (!gAlive(tok)) return;
   gs.results.push(...pulls);
   const max = Math.max(...pulls.map(p => p.r));
   $('#gCnt').textContent = gs.dev ? `${gs.pos} / ∞` : `${gs.pos} / ${gs.queue.length}`;
-  if (!await openPack(tok, max, true, '10連')) return;
+  if (!await openPack(tok, max, true, p.dev ? '開発者モード（5連）' : `Lv ${p.lv} 記念 5連パック`)) return;
   const stage = $('#gStage');
   const news = pulls.map(p => !ownedKeys().has(p.pn) && pulls.findIndex(q => q.pn === p.pn) === pulls.indexOf(p));
   stage.innerHTML = `${max >= 3 ? '<div class="g-rays on soft"></div>' : ''}<div class="g-aura soft"></div>
-    <div class="ten-grid">${pulls.map((p, i) => `<button class="ten-c r${p.r}" data-act="showPlanet" data-id="${esc(p.pn)}" style="--d:${i}"><div class="ten-in"><div class="ten-back">${ic('card')}</div><div class="ten-front">${planetCard(p.pn, { mini: true, isNew: news[i] })}</div></div></button>`).join('')}</div>`;
+    <div class="ten-grid five">${pulls.map((p, i) => `<button class="ten-c r${p.r}" data-act="showPlanet" data-id="${esc(p.pn)}" style="--d:${i}"><div class="ten-in"><div class="ten-back">${ic('card')}</div><div class="ten-front">${planetCard(p.pn, { mini: true, isNew: news[i] })}</div></div></button>`).join('')}</div>`;
   setTier(stage, Math.max(0, max));
   const cards = $$('.ten-c', stage);
   // ふつうのカードから順に、レアなカードは最後にためてめくる
@@ -1742,7 +1751,7 @@ async function runTen() {
   $('#gBottom').innerHTML = `<div class="g-sub">いちばんレア：<b>${RAR[best.r]} ${esc(planetSpec(best.pn).name)}</b> ・ カードをタップでくわしく</div>${nextButtons()}`;
   gs.busy = false;
 }
-/* 10連のSSR以上：大きなカードで登場シーン */
+/* 5連のSSR以上：大きなカードで登場シーン */
 async function bigReveal(tok, pull, isNew) {
   const rk = pull.r, g = $('#gacha');
   const ov = document.createElement('div');
@@ -1841,7 +1850,7 @@ function viewZukan() {
     ${shown.length ? `<div class="z-grid">${shown.map(item).join('')}</div>` : `<div class="z-empty">まだ見つけていません。</div>`}
     <details class="z-rates"><summary>星のパックについて</summary>
       <p>どの星も、実際に見つかっている本物の惑星です（太陽系の外の惑星 約5,300個と、太陽系の仲間）。絵はデータをもとにした想像図です。</p>
-      <p>レベルが上がるとパックが1つもらえます。<b>Lv5の倍数では2つ、Lv10の倍数では3つ</b>（3つめはSR以上が確定）。</p>
+      <p>レベルが上がるとパックが1つもらえます。<b>Lv5の倍数では2つ</b>。<b>Lv10の倍数では、5枚入りの「5連パック」</b>（1枚はSR以上が確定）。</p>
       <p>出る確率：${RAR.map((r, i) => `${r} ${RATES[i]}%`).join(' ／ ')}。めずらしい性質をもつ星ほど、レア度が高くなります。</p>
       <p>SSR以上が${PITY}パック続けて出なかったときは、次のパックでSSR以上が確定します。</p>
       <p class="z-src">惑星データ：Open Exoplanet Catalogue（2023年10月時点）ほか</p>
@@ -2094,7 +2103,7 @@ function viewHome() {
   const todayN = todayQueue().length;
   const weakN = S.cards.filter(c => c.weak).length;
   const d = new Date();
-  const isp = planetSpec(iconKey()), pend = packsToOpen();
+  const isp = planetSpec(iconKey()), pend = packsToOpen(), rs = resumeInfo();
   return top + `
   <section class="level">
     <button class="level-head" data-act="openZukan" aria-label="星図鑑">
@@ -2108,7 +2117,9 @@ function viewHome() {
     </button>
     ${pend ? `<button class="pack-row" data-act="openGacha"><span class="pr-ic">${ic('card')}</span><span class="pr-t"><b>未開封のパック</b><small>タップして開ける</small></span><span class="pr-n">×${pend}</span></button>` : ''}
     <div class="modes">
-    <button class="mode" data-act="studyToday"><span class="mode-ic solid">${ic('play')}</span>
+    ${rs ? `<button class="mode resume" data-act="studyResume"><span class="mode-ic solid">${ic('play')}</span>
+      <span><div class="mode-t">前回の続きから</div><div class="mode-s">${esc(rs.title)} ・ あと${rs.left}枚</div></span>${ic('chev', 'chev')}</button>` : ''}
+    <button class="mode" data-act="studyToday"><span class="mode-ic ${rs ? '' : 'solid'}">${ic('play')}</span>
       <span><div class="mode-t">自動出題</div><div class="mode-s">今日の問題</div></span><span class="mode-n">${todayN}</span>${ic('chev', 'chev')}</button>
     <button class="mode" data-act="studyWeak"><span class="mode-ic">${ic('flag')}</span>
       <span><div class="mode-t">苦手な問題</div><div class="mode-s">苦手にした問題だけ</div></span><span class="mode-n">${weakN}</span>${ic('chev', 'chev')}</button>
@@ -2171,6 +2182,7 @@ function viewFolder(id) {
     <div class="fstat"><span class="pill"><b>${cs.length}</b> 枚</span><span class="pill">覚えた <b>${l}</b></span><span class="pill w">苦手 <b>${w}</b></span><span class="pill">未学習 <b>${u}</b></span></div>
     ${U.select || U.sort ? '' : `
     <div class="chips">
+      ${(() => { const rs = resumeInfo(); return rs && rs.from === '#/folder/' + f.id ? `<button class="chip primary resume-chip" data-act="studyResume">${ic('play')}続きから（あと${rs.left}枚）</button></div><div class="chips">` : ''; })()}
       <button class="chip primary" data-act="fStudy" data-m="order">${ic('play')}順番に</button>
       <button class="chip" data-act="fStudy" data-m="shuffle">${ic('shuffle')}シャッフル</button>
       <button class="chip" data-act="fStudy" data-m="weak">${ic('flag')}苦手だけ</button>
@@ -2351,9 +2363,24 @@ async function reorderFolder(id, d) {
 /* =========================================================
    出題（カードの表裏）
    ========================================================= */
-function startStudy(cards, title) {
+/* 前回の続き：途中でやめた出題を、その位置から再開する */
+function resumeInfo() {
+  const r = S.resume;
+  if (!r || !Array.isArray(r.ids)) return null;
+  const left = r.ids.slice(r.i).filter(id => S.cards.some(c => c.id === id));
+  if (!left.length) return null;
+  return { ...r, left: left.length };
+}
+async function saveResume() {
+  const s = S.sess;
+  if (!s || s.noResume) return;
+  S.resume = { ids: s.ids, i: s.i, title: s.title, from: s.from, at: Date.now() };
+  await saveMeta('resume');
+}
+async function clearResume() { S.resume = null; await saveMeta('resume'); }
+function startStudy(cards, title, startAt = 0) {
   if (!cards.length) return false;
-  S.sess = { ids: cards.map(c => c.id), i: 0, side: 'front', flip: 0, weak: false, seenBack: false, answers: {},
+  S.sess = { ids: cards.map(c => c.id), i: Math.min(startAt, cards.length - 1), side: 'front', flip: 0, weak: false, seenBack: false, answers: {},
     answered: 0, weakN: 0, weakIds: [], xp0: S.stats.xp, title, done: false, from: location.hash || '#/home', lock: false };
   go('#/study');
   return true;
@@ -2373,7 +2400,7 @@ const curCard = () => S.cards.find(c => c.id === S.sess.ids[S.sess.i]);
 function faceContent(text, img) {
   let h = '';
   if (img) h += `<img data-img="${img}" alt="">`;
-  if (text) h += `<div class="txt ${text.length > 30 || text.includes('\n') ? 'long' : text.length > 10 ? 'mid' : ''}">${esc(text)}</div>`;
+  if (text) h += `<div class="txt">${esc(text)}</div>`;
   return h || `<div class="none-face">（なし）</div>`;
 }
 /* from: 'next'（右から入る）/ 'prev'（左から入る）/ 省略（その場） */
@@ -2383,6 +2410,7 @@ function showCard(from) {
   let c = curCard();
   while (!c && s.i < s.ids.length) { s.ids.splice(s.i, 1); c = curCard(); }
   if (!c) return finishStudy();
+  saveResume();
   const n = $('#sn');
   n.textContent = `${s.i + 1} / ${s.ids.length}`;
   if (from) { n.classList.remove('bump'); void n.offsetWidth; n.classList.add('bump'); }
@@ -2406,8 +2434,23 @@ function showCard(from) {
     </div>
     ${from === 'prev' ? `<div class="back-badge">${ic('left')}前のカードに戻りました</div>` : ''}`;
   hydrate(stage);
+  fitCardText(stage);
+  $$('img', stage).forEach(im => im.addEventListener('load', () => fitCardText(stage), { once: true }));
   updateStudyUI();
   bindSwipe($('#c3d'));
+}
+/* カードの文字：表も裏も同じ書体・同じ大きさから始めて、入りきらないときだけ小さくする */
+function fitCardText(root) {
+  $$('.fbody', root).forEach(box => {
+    const t = box.querySelector('.txt');
+    if (!t) return;
+    const hasImg = !!box.querySelector('img');
+    let size = hasImg ? 24 : 34;
+    t.style.fontSize = size + 'px';
+    while (size > 14 && (box.scrollHeight > box.clientHeight + 1 || t.scrollWidth > box.clientWidth + 1)) {
+      size -= 1; t.style.fontSize = size + 'px';
+    }
+  });
 }
 function updateStudyUI() {
   const s = S.sess;
@@ -2561,6 +2604,7 @@ async function record(c, weak) {
 function finishStudy() {
   const s = S.sess;
   s.done = true;
+  if (s.i >= s.ids.length) clearResume();          // 最後まで終わったら「続き」は消す
   showResult(true);
 }
 function showResult(fresh) {
@@ -3151,13 +3195,26 @@ const ACT = {
   openGacha() { go('#/gacha'); },
   studyToGacha() { S.sess = null; go('#/gacha', true); },
   gachaNext() { runPack(); },
-  gachaTen() { runTen(); },
+  gachaFive() {                                   // 開発者モード：5連パックを試す
+    const gs = S.gs;
+    if (!gs || !gs.dev || gs.busy) return;
+    gs.queue.splice(gs.pos, 0, { dev: true, five: true, rk: gs.dev.rk, lv: levelInfo().lv });
+    runPack();
+  },
   gachaDone() { if (!S.gs || S.gs.busy) return; S.gs.busy = true; gachaSummary(false); },
   gachaClose() { S.gs = null; history.length > 1 && S.lastMain ? go(S.lastMain, true) : go('#/home', true); },
   async setIcon(el) { const box = el.parentElement; S.gacha.icon = el.dataset.id; await saveMeta('gacha'); if (box) box.textContent = 'ホームのアイコンになりました'; },
   showPlanet(el) { showPlanet(el.dataset.id); },
   howto: showHowto,
   offline: showOffline,
+  studyResume() {
+    const r = resumeInfo();
+    if (!r) return toast('続きはありません');
+    const cards = r.ids.map(id => S.cards.find(c => c.id === id)).filter(Boolean);
+    const at = cards.findIndex(c => c.id === r.ids.slice(r.i).find(id => cards.some(x => x.id === id)));
+    if (!startStudy(cards, r.title, Math.max(0, at))) return;
+    S.sess.from = r.from && !r.from.startsWith('#/study') ? r.from : '#/home';
+  },
   studyToday() {
     if (!S.cards.length) return toast('まだカードがありません');
     if (!startStudy(todayQueue(), '自動出題')) toast('今日の問題はおわりました。「順番に出題」で復習できます');
