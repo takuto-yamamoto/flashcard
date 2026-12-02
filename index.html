@@ -814,6 +814,16 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
 .pack-row.five .pr-t small{color:#D6465B}
 .pack-row.five .pr-n{color:#E5487A}
 @keyframes prpulse5{0%{box-shadow:0 0 0 0 rgba(226,169,59,.6)}70%{box-shadow:0 0 0 12px rgba(226,169,59,0)}100%{box-shadow:0 0 0 0 rgba(226,169,59,0)}}
+
+#toast.lv{background:linear-gradient(135deg,#7B5EF2,#4529B0)}
+#toast.gold{background:linear-gradient(135deg,#FF5C8A,#7B5EF2);box-shadow:0 14px 30px -10px rgba(255,92,138,.7);font-size:14.5px;padding:13px 20px;animation:goldpop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes goldpop{0%{transform:translate(-50%,10px) scale(.7)}}
+.five-get{display:flex;align-items:center;gap:12px;text-align:left;margin:12px 0 2px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,#2B1A6B,#5B3FD0 60%,#7B5EF2);color:#fff;box-shadow:0 14px 30px -12px rgba(91,63,208,.8);animation:cardpop .7s .3s cubic-bezier(.2,1.5,.4,1) both;position:relative;overflow:hidden}
+.five-get::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;animation:btnshine 2.4s ease-in-out infinite}
+.five-get b{display:block;font-size:15px;letter-spacing:.04em}
+.five-get small{font-size:11px;color:#F5D27A}
+.fg-pack{width:40px;height:56px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(160deg,#2B1A6B,#7B5EF2);box-shadow:0 0 0 1.5px #F5D27A,0 0 18px 2px rgba(245,210,122,.6);flex:none}
+.fg-pack .b5{font-size:10px;padding:1px 5px;margin:0}
 </style>
 </head>
 <body>
@@ -835,7 +845,7 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.8.2';
+const APP_VERSION = '1.8.4';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -1112,7 +1122,7 @@ const RATES = [52, 28, 13, 5, 1.6, 0.4];                 // ％
 const PITY = 20;                                          // SSR以上が出ないまま20パック → 次はSSR以上
 const TIER_COL = ['#F3F1FA', '#5AA2FF', '#A57BFF', '#FFC24A', '#FF5C8A', '#FFFFFF'];
 const packsFor = lv => lv % 10 === 0 ? 1 : lv % 5 === 0 ? 2 : 1;   // Lv10の倍数は「5連パック」1つ
-const levelReq = L => Math.min(20 + 10 * L, 150);         // Lv L → L+1 に必要な問題数
+const levelReq = L => 30;                                  // どのレベルも、次のレベルまで30問（ずっと同じペース）
 function levelInfo(xp = S.stats.xp) {
   let lv = 1, base = 0;
   while (xp >= base + levelReq(lv)) { base += levelReq(lv); lv++; }
@@ -2067,10 +2077,17 @@ function pickFolder(title, withAll = false) {
       () => fin(null));
   });
 }
-function toast(msg) {
+/* 出題中にレベルが上がったら、その場で知らせる */
+function levelUpNotice(lv) {
+  const five = lv % 10 === 0;
+  toast(five ? `Lv ${lv} 達成！ 5連パックを手に入れた` : lv % 5 === 0 ? `Lv ${lv} 達成！ パックを2つ手に入れた` : `Lv ${lv} にアップ！ パックを手に入れた`, five ? 'gold' : 'lv');
+  sound('up'); buzz(five ? [30, 40, 30, 40, 60] : [20, 30, 20]);
+}
+function toast(msg, kind = '') {
   const t = $('#toast');
+  t.className = kind;
   t.textContent = msg; t.classList.add('on');
-  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2400);
+  clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), kind ? 3200 : 2400);
 }
 
 /* ---------------- ルーター ---------------- */
@@ -2571,7 +2588,10 @@ function settleCurrent() {
   if (!prev) {
     if (!s.seenBack) return;
     s.answers[c.id] = { weak: s.weak };
+    const lv0 = levelInfo().lv;
     record(c, s.weak);
+    const lv1 = levelInfo().lv;
+    if (lv1 > lv0) levelUpNotice(lv1);
   } else if (s.weak && !prev.weak) {
     prev.weak = true;
     markWeakLater(c);
@@ -2651,12 +2671,15 @@ function showResult(fresh) {
   $('#sbar').style.width = '100%';
   $('#hint').textContent = '';
   const L0 = levelInfo(s.xp0), L = levelInfo(), up = L.lv > L0.lv, pend = packsToOpen();
+  let gotFive = 0;
+  for (let v = L0.lv + 1; v <= L.lv; v++) if (v % 10 === 0) gotFive = v;
   const isp = planetSpec(iconKey());
   if (fresh) { up ? (sound('up'), buzz([20, 40, 20])) : sound('done'); }
   $('#stage').innerHTML = `<div class="result">
     <div class="res-planet ${up ? 'up' : ''}">${planetArt(isp)}</div>
     ${up ? `<div class="lvup">LEVEL UP</div><div class="res-big">Lv ${L.lv} になった！</div>` : `<div class="res-big">おつかれさま！</div>`}
     <div class="res-stats"><div><b>${s.answered}</b><span>解いた</span></div><div><b>${s.answered - s.weakN}</b><span>わかった</span></div><div class="w"><b>${s.weakN}</b><span>苦手</span></div></div>
+    ${gotFive ? `<div class="five-get"><div class="fg-pack"><span class="b5">5連</span></div><div><b>5連パックを手に入れた！</b><small>Lv${gotFive} 記念・5枚入りの特別なパック</small></div></div>` : ''}
     <div class="res-lv">Lv ${L.lv} ・ 次のレベルまで あと ${L.remain}問</div>
     <div class="bar"><i style="width:${L.pct}%"></i></div>
   </div>`;
