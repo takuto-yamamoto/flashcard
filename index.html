@@ -686,6 +686,14 @@ body.lock{position:fixed;inset:0;overflow:hidden;width:100%}
 button.rb2.zf:not(.r-N):not(.r-R):not(.r-SR):not(.r-SSR):not(.r-UR):not(.r-LR){background:var(--ink2)}
 .rb2.zf.is-pressed{transform:scale(.94)}
 .z-src{font-size:11px;color:var(--faint)}
+/* 星図鑑の並べ替え */
+.z-sort{display:flex;gap:8px;margin:-2px 2px 12px}
+.z-sbtn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh);font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:transform .14s var(--ease),background-color .14s}
+.z-sbtn .i{width:15px;height:15px;color:var(--ac)}
+.z-sbtn.z-dir{color:var(--ac-d);background:var(--ac-ll);border-color:var(--ac-l);box-shadow:none}
+.z-sbtn.is-pressed{transform:scale(.95)}
+.z-val{display:block;margin-top:5px;text-align:center;font-size:11px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+.z-item.has-val .z-cur{bottom:auto;top:-8px}
 
 .dev-link{display:block;margin:10px auto 0;font-size:10.5px;color:#C9C6D0;letter-spacing:.08em;padding:6px 10px}
 
@@ -781,8 +789,12 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
 .resume-chip{flex:1}
 
 /* カードの文字（1行でも複数行でも、同じ書体・太さ・行間） */
-.fbody .txt,.fbody .txt.mid,.fbody .txt.long{display:inline-block;max-width:100%;font-family:var(--mincho);font-weight:600;font-size:34px;line-height:1.6;letter-spacing:.04em;text-align:left;white-space:pre-wrap;word-break:break-word;text-wrap:pretty}
+.fbody .txt,.fbody .txt.mid,.fbody .txt.long{display:inline-block;max-width:100%;font-family:var(--mincho);font-weight:600;font-size:34px;line-height:1.6;letter-spacing:.04em;text-align:left;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;line-break:strict;text-wrap:wrap}
 .fbody{justify-content:center}
+/* 改行で分けた行どうしに間をあける。折り返しただけの行はつめたまま */
+.fbody .txt{line-height:1.45}
+.fbody .txt .ln + .ln{margin-top:.45em}
+.fbody .txt .ln.hang{padding-left:1em;text-indent:-1em}
 
 /* 5連パック：特別な見た目 */
 .pack.ten{width:214px;height:334px}
@@ -845,7 +857,7 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.8.4';
+const APP_VERSION = '1.9.0';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -1872,6 +1884,64 @@ function gachaSummary(empty) {
 }
 
 /* ---------- 星図鑑 ---------- */
+/* 並べ替え：[名前, 1つめの向き, 反対の向き] */
+const Z_SORTS = {
+  new: ['見つけた順', '新しい順', '古い順'],
+  rare: ['レア度', '高い順', '低い順'],
+  dist: ['地球からの距離', '近い順', '遠い順'],
+  size: ['大きさ', '大きい順', '小さい順'],
+  temp: ['温度', '熱い順', '冷たい順'],
+  year: ['1年の長さ', '短い順', '長い順'],
+  found: ['発見された年', '古い順', '新しい順'],
+  name: ['名前', 'A→Z', 'Z→A'],
+  count: ['かさなりの数', '多い順', '少ない順'],
+};
+const SOLAR_FOUND = { 'sol:uranus': 1781, 'sol:neptune': 1846, 'sol:pluto': 1930 };   // ほかは大昔から知られている
+const zPref = (() => { try { return JSON.parse(localStorage.getItem('tc-zsort')) || {}; } catch (e) { return {}; } })();
+if (Z_SORTS[zPref.k]) { S.ui.zs = zPref.k; S.ui.zd = zPref.d === -1 ? -1 : 1; }
+function saveZPref() { try { localStorage.setItem('tc-zsort', JSON.stringify({ k: S.ui.zs, d: S.ui.zd })); } catch (e) {} }
+/* 並べ替えに使う数（小さいほど先。わからないときは null で、いつも最後） */
+function zSortVal(k, key, cnt) {
+  const o = planetByKey(k);
+  if (!o) return null;
+  switch (key) {
+    case 'rare': return -o.r;
+    case 'dist': return o.home ? 0 : o.solar ? o.sunDist * 1e-8 : o.d ?? null;   // 太陽系の星は、どの系外惑星よりも近い
+    case 'size': return o.re == null ? null : -o.re;
+    case 'temp': return o.t == null ? null : -o.t;
+    case 'year': return o.p ?? null;
+    case 'found': return o.home ? null : o.solar ? (SOLAR_FOUND[k] ?? -1e4) : o.y ?? null;
+    case 'count': return -(cnt.get(k) || 1);
+  }
+  return null;
+}
+/* カードの下に出す、並べ替えた項目の値 */
+function zSortLabel(k, key, cnt) {
+  const o = planetByKey(k);
+  if (!o) return '';
+  switch (key) {
+    case 'dist': return o.home ? 'ここ' : o.solar ? `太陽から${o.sunDist}億km` : o.d != null ? fmtDist(o.d).join('') : '不明';
+    case 'size': return o.re == null ? '不明' : `地球の${fmtRe(o.re, o.reEst)}`;
+    case 'temp': return fmtTemp(o.t);
+    case 'year': return fmtPeriod(o.p);
+    case 'found': return o.home ? '—' : o.solar ? (SOLAR_FOUND[k] ? `${SOLAR_FOUND[k]}年` : '古代から') : o.y ? `${o.y}年` : '不明';
+    case 'count': return `×${cnt.get(k) || 1}`;
+  }
+  return '';
+}
+function zSort(list, key, dir, cnt) {
+  const rank = new Map(list.map((k, i) => [k, i]));          // もとの順（見つけた順）
+  if (key === 'new') return dir > 0 ? list.slice() : [list[0], ...list.slice(1).reverse()];   // 地球はいつも先頭
+  if (key === 'name') {
+    const nm = k => planetByKey(k)?.name || '';
+    return list.slice().sort((a, b) => dir * nm(a).localeCompare(nm(b), 'ja', { numeric: true }) || rank.get(a) - rank.get(b));
+  }
+  return list.slice().sort((a, b) => {
+    const va = zSortVal(a, key, cnt), vb = zSortVal(b, key, cnt);
+    if (va == null || vb == null) return (va == null) - (vb == null) || rank.get(a) - rank.get(b);
+    return dir * (va - vb) || rank.get(a) - rank.get(b);
+  });
+}
 function viewZukan() {
   const g = S.gacha, pend = packsToOpen();
   const seen = seenPulls();
@@ -1882,20 +1952,26 @@ function viewZukan() {
   const tiers = pdb().tiers;
   const counts = RAR.map((_, i) => order.filter(k => planetByKey(k)?.r === i).length);
   const f = S.ui.zf ?? -1;
-  const shown = f < 0 ? all : all.filter(k => planetByKey(k)?.r === f);
+  const sk = Z_SORTS[S.ui.zs] ? S.ui.zs : 'new', sd = S.ui.zd === -1 ? -1 : 1;
+  const shown = zSort(f < 0 ? all : all.filter(k => planetByKey(k)?.r === f), sk, sd, cnt);
   const favIds = g.favs.filter(k => all.includes(k));
   const L = levelInfo();
   const ik = iconKey();
-  const item = k => `<button class="z-item ${k === ik ? 'cur' : ''}" data-act="showPlanet" data-id="${esc(k)}">${planetCard(k, { mini: true, count: cnt.get(k) || 1 })}${favIds.includes(k) ? `<span class="z-fav">${ic('starFill')}</span>` : ''}${k === ik ? '<span class="z-cur">アイコン</span>' : ''}</button>`;
+  const item = (k, withVal) => {
+    const val = withVal ? zSortLabel(k, sk, cnt) : '';
+    return `<button class="z-item ${k === ik ? 'cur' : ''} ${val ? 'has-val' : ''}" data-act="showPlanet" data-id="${esc(k)}">${planetCard(k, { mini: true, count: cnt.get(k) || 1 })}${favIds.includes(k) ? `<span class="z-fav">${ic('starFill')}</span>` : ''}${k === ik ? '<span class="z-cur">アイコン</span>' : ''}${val ? `<span class="z-val">${esc(val)}</span>` : ''}</button>`;
+  };
+  const sortBar = `<div class="z-sort"><button class="z-sbtn" data-act="zSort">${ic('sort')}<span>${Z_SORTS[sk][0]}</span></button><button class="z-sbtn z-dir" data-act="zDir">${ic(sd > 0 ? 'down' : 'up')}<span>${Z_SORTS[sk][sd > 0 ? 1 : 2]}</span></button></div>`;
   return `<div class="topbar"><a class="round-btn" href="#/home" aria-label="もどる">${ic('back')}</a></div>
     <h1 class="h1">星図鑑</h1>
     <div class="z-sum"><div><b>${all.length.toLocaleString()}<small> / ${totalPlanets().toLocaleString()}</small></b><span>見つけた星</span></div><div><b>Lv ${L.lv}</b><span>次まで あと${L.remain}問</span></div></div>
     <div class="z-rar"><button class="rb2 zf ${f < 0 ? 'on' : ''}" data-act="zFilter" data-v="-1">すべて</button>${RAR.map((r, i) => `<button class="rb2 zf r-${r} ${f === i ? 'on' : ''}" data-act="zFilter" data-v="${i}">${r}<b>${counts[i]}/${tiers[i].length.toLocaleString()}</b></button>`).join('')}</div>
     ${pend ? packRowHTML(pend) : ''}
     ${f < 0 ? `<div class="z-label">${ic('starFill')}お気に入り${favIds.length ? `<span>${favIds.length}</span>` : ''}</div>
-    ${favIds.length ? `<div class="z-grid z-favs">${favIds.map(item).join('')}</div>` : `<div class="z-empty">星をタップして「お気に入り」にすると、ここに並びます。</div>`}` : ''}
+    ${favIds.length ? `<div class="z-grid z-favs">${favIds.map(k => item(k, false)).join('')}</div>` : `<div class="z-empty">星をタップして「お気に入り」にすると、ここに並びます。</div>`}` : ''}
     <div class="z-label">${f < 0 ? 'すべての星' : RAR[f] + ' の星'}<span>${shown.length}</span></div>
-    ${shown.length ? `<div class="z-grid">${shown.map(item).join('')}</div>` : `<div class="z-empty">まだ見つけていません。</div>`}
+    ${shown.length > 1 ? sortBar : ''}
+    ${shown.length ? `<div class="z-grid">${shown.map(k => item(k, true)).join('')}</div>` : `<div class="z-empty">まだ見つけていません。</div>`}
     <details class="z-rates"><summary>星のパックについて</summary>
       <p>どの星も、実際に見つかっている本物の惑星です（太陽系の外の惑星 約5,300個と、太陽系の仲間）。絵はデータをもとにした想像図です。</p>
       <p>レベルが上がるとパックが1つもらえます。<b>Lv5の倍数では2つ</b>。<b>Lv10の倍数では、5枚入りの「5連パック」</b>（1枚はSR以上が確定）。</p>
@@ -2455,7 +2531,10 @@ const curCard = () => S.cards.find(c => c.id === S.sess.ids[S.sess.i]);
 function faceContent(text, img) {
   let h = '';
   if (img) h += `<img data-img="${img}" alt="">`;
-  if (text) h += `<div class="txt">${esc(text)}</div>`;
+  // 改行ごとに1つのまとまりにする（まとまりのあいだに少し間をあける）
+  // ①や★で始まる行は、折り返したときに記号のうしろにそろえる
+  if (text) h += `<div class="txt">${String(text).split(/\r?\n/).map(l =>
+    `<div class="ln${/^[①-⑳★☆・●○◆◇■□※▶▷→]/.test(l) ? ' hang' : ''}">${l ? esc(l) : '&nbsp;'}</div>`).join('')}</div>`;
   return h || `<div class="none-face">（なし）</div>`;
 }
 /* from: 'next'（右から入る）/ 'prev'（左から入る）/ 省略（その場） */
@@ -2494,17 +2573,26 @@ function showCard(from) {
   updateStudyUI();
   bindSwipe($('#c3d'));
 }
-/* カードの文字：表も裏も同じ書体・同じ大きさから始めて、入りきらないときだけ小さくする */
+/* カードの文字：表も裏も同じ書体・同じ大きさから始めて、入りきらないときだけ小さくする
+   1. まず、書いた行を途中で折り返さずに収まる大きさをさがす（少しなら小さくしてでも1行に）
+   2. それでも入らない長い行だけ、カードの幅いっぱいで折り返す */
 function fitCardText(root) {
   $$('.fbody', root).forEach(box => {
     const t = box.querySelector('.txt');
     if (!t) return;
     const hasImg = !!box.querySelector('img');
-    let size = hasImg ? 24 : 34;
-    t.style.fontSize = size + 'px';
-    while (size > 14 && (box.scrollHeight > box.clientHeight + 1 || t.scrollWidth > box.clientWidth + 1)) {
-      size -= 1; t.style.fontSize = size + 'px';
-    }
+    const max = hasImg ? 24 : 34, keepLine = hasImg ? 16 : 22, min = 14;
+    const over = () => box.scrollHeight > box.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1;
+    const set = s => { size = s; t.style.fontSize = s + 'px'; };
+    let size = max;
+    // 1. 折り返さない
+    t.style.whiteSpace = 'pre'; t.style.width = '';
+    set(max);
+    while (size > keepLine && over()) set(size - 1);
+    if (!over()) return;
+    // 2. 折り返す（幅いっぱいを使うので、変なところで細く折れない）
+    t.style.whiteSpace = 'pre-wrap'; t.style.width = '100%';
+    while (size > min && over()) set(size - 1);
   });
 }
 function updateStudyUI() {
@@ -3430,6 +3518,15 @@ const ACT = {
     if (S.sess) { S.sess.from = from; render(); }
   },
   zFilter(el) { const v = Number(el.dataset.v); S.ui.zf = S.ui.zf === v ? -1 : v; render(); },
+  async zSort() {
+    const keys = Object.keys(Z_SORTS), cur = keys.indexOf(S.ui.zs ?? 'new');
+    const v = await pickOption('並べ替え', keys.map((k, i) => [i, Z_SORTS[k][0]]), cur < 0 ? 0 : cur);
+    if (v == null) return;
+    const y = window.scrollY;
+    if (keys[v] !== S.ui.zs) S.ui.zd = 1;                // 項目を変えたら、ふつうの向きから
+    S.ui.zs = keys[v]; saveZPref(); render(); window.scrollTo(0, y);
+  },
+  zDir() { const y = window.scrollY; S.ui.zd = S.ui.zd === -1 ? 1 : -1; saveZPref(); render(); window.scrollTo(0, y); },
   recMetric(el) { S.ui.recMetric = el.dataset.k; render(); },
   recDay(el) {
     const k = el.dataset.k, d = parseKey(k), l = S.log[k];
