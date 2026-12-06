@@ -836,6 +836,23 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
 .five-get small{font-size:11px;color:#F5D27A}
 .fg-pack{width:40px;height:56px;border-radius:6px;display:grid;place-items:center;background:linear-gradient(160deg,#2B1A6B,#7B5EF2);box-shadow:0 0 0 1.5px #F5D27A,0 0 18px 2px rgba(245,210,122,.6);flex:none}
 .fg-pack .b5{font-size:10px;padding:1px 5px;margin:0}
+
+/* ---------- カードの検索 ---------- */
+.search{display:flex;align-items:center;gap:8px;height:48px;padding:0 4px 0 14px;margin:0 0 14px;background:var(--surface);border:1px solid var(--hair);border-radius:16px;box-shadow:var(--sh);transition:box-shadow .15s,border-color .15s}
+.search:focus-within{border-color:rgba(91,63,208,.45);box-shadow:0 0 0 4px rgba(91,63,208,.1)}
+.search > .i{width:18px;height:18px;color:var(--sub)}
+.search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font-size:16px;padding:0;-webkit-appearance:none;appearance:none}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.search input::placeholder{color:var(--faint)}
+.search .sx{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--faint);flex:none;transition:transform .14s var(--ease)}
+.search .sx .i{width:17px;height:17px}
+.search .sx.hide{visibility:hidden}
+.search .sx.is-pressed{transform:scale(.88)}
+mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
+.sr-in{flex:1;min-width:0}
+.sr-cols{display:flex;align-items:center;gap:12px}
+.sr-f{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;color:var(--faint);letter-spacing:.04em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sr-f .i{width:12px;height:12px;flex:none}
 </style>
 </head>
 <body>
@@ -857,7 +874,7 @@ body:has(.sheet-bg) #toast.on{transform:translate(-50%,0)}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.10.0';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -914,6 +931,42 @@ const oneLine = s => String(s || '').replace(/\s+/g, ' ').trim();
 const fmtSize = b => b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + 'KB' : (b / 1024 / 1024).toFixed(1) + 'MB';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+/* ---------------- 検索 ----------------
+   ひらがな／カタカナ、全角／半角、大文字／小文字のちがいは気にせずさがす */
+const normCh = ch => ch.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+function normMap(s) {                        // 変換後の文字が、もとの文章のどこにあたるかも記録する
+  let out = '', i = 0;
+  const st = [], en = [];
+  for (const ch of String(s || '')) {
+    const n = normCh(ch);
+    for (let k = 0; k < n.length; k++) { st.push(i); en.push(i + ch.length); }
+    out += n; i += ch.length;
+  }
+  return { out, st, en };
+}
+const searchTerms = q => normMap(q).out.split(/\s+/).filter(Boolean);   // スペースで区切ると「すべてふくむ」
+function cardMatches(c, terms) {
+  if (!terms.length) return true;
+  const t = normMap(c.fText).out + '\n' + normMap(c.bText).out;
+  return terms.every(w => t.includes(w));
+}
+function markText(s, terms) {                // 見つかった部分に色をつける
+  s = String(s || '');
+  if (!terms.length) return esc(s);
+  const { out, st, en } = normMap(s), rs = [];
+  for (const w of terms) for (let i = out.indexOf(w); i >= 0; i = out.indexOf(w, i + 1)) rs.push([st[i], en[i + w.length - 1]]);
+  if (!rs.length) return esc(s);
+  rs.sort((a, b) => a[0] - b[0]);
+  let h = '', p = 0;
+  for (const [a, b] of rs) {
+    if (b <= p) continue;
+    const from = Math.max(a, p);
+    h += esc(s.slice(p, from)) + '<mark>' + esc(s.slice(from, b)) + '</mark>';
+    p = b;
+  }
+  return h + esc(s.slice(p));
+}
+
 const I = {
   home: '<path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/>',
   folder: '<path d="M3 7.2A2.2 2.2 0 0 1 5.2 5h3.9l2.2 2.4h7.5A2.2 2.2 0 0 1 21 9.6v8.2a2.2 2.2 0 0 1-2.2 2.2H5.2A2.2 2.2 0 0 1 3 17.8Z"/>',
@@ -948,6 +1001,7 @@ const I = {
   book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>',
   star: '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
   starFill: '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z" fill="currentColor"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
   wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor"/>',
 };
 const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
@@ -2189,7 +2243,8 @@ function render() {
   v.className = '';
   let html = '';
   const main = ['home', 'folders', 'records'].includes(name);
-  if (name !== 'folder') { S.ui.select = false; S.ui.sort = false; S.ui.selected.clear(); }
+  if (name !== 'folder') { S.ui.select = false; S.ui.sort = false; S.ui.selected.clear(); S.ui.fq = ''; }
+  if (name !== 'folders') S.ui.q = '';
   switch (name) {
     case 'folders': html = viewFolders(); break;
     case 'folder': html = viewFolder(arg); break;
@@ -2267,7 +2322,30 @@ function viewHome() {
 /* =========================================================
    フォルダ一覧
    ========================================================= */
+const searchBox = (key, q, ph) => `<div class="search">${ic('search')}<input type="search" data-search="${key}" value="${esc(q)}" placeholder="${esc(ph)}" aria-label="${esc(ph)}" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="sx ${q ? '' : 'hide'}" data-act="searchClear" aria-label="検索の文字を消す">${ic('x')}</button></div>`;
+/* 検索結果の1行（どのフォルダのカードかも出す） */
+function searchRow(c, terms) {
+  const fn = S.folders.find(f => f.id === c.folderId)?.name || '';
+  return `<div class="crow" data-act="cardTap" role="button" tabindex="0" data-id="${c.id}">
+    <div class="sr-in"><div class="sr-cols">${cardSide(c.fText, c.fImg, 'f', terms)}${cardSide(c.bText, c.bImg, 'b', terms)}</div>
+      <div class="sr-f">${ic('folder')}${esc(fn)}</div></div>
+    ${c.weak ? `<span class="flag">${ic('flag')}</span>` : ''}
+  </div>`;
+}
 function viewFolders() {
+  return `<div class="topbar"><h1 class="h1 inline">フォルダ</h1><button class="round-btn" data-act="newFolder" aria-label="フォルダを作る">${ic('plus')}</button></div>
+    ${S.cards.length ? searchBox('q', S.ui.q || '', 'すべてのカードから検索') : ''}
+    <div id="sBody">${foldersBody()}</div>`;
+}
+function foldersBody() {
+  const terms = searchTerms(S.ui.q || '');
+  if (terms.length) {
+    const hits = orderedCards().filter(c => cardMatches(c, terms));
+    return `<div class="toolbar"><b>${hits.length}枚 見つかりました</b></div>
+      ${hits.length ? `<div class="list">${hits.map(c => searchRow(c, terms)).join('')}</div>`
+        : `<div class="card empty-list">「${esc(S.ui.q.trim())}」をふくむカードはありません。</div>`}
+      <p class="note">タップすると編集できます。表と裏の文字からさがします（プリントから読み込んだ、画像だけのカードは文字で検索できません）。</p>`;
+  }
   const list = S.folders.map(f => {
     const cs = folderCards(f.id);
     const w = cs.filter(c => c.weak).length;
@@ -2278,34 +2356,24 @@ function viewFolders() {
       <button class="more" data-act="folderMenu" data-id="${f.id}" aria-label="メニュー">${ic('more')}</button>
     </div>`;
   }).join('');
-  return `<div class="topbar"><h1 class="h1 inline">フォルダ</h1><button class="round-btn" data-act="newFolder" aria-label="フォルダを作る">${ic('plus')}</button></div>
-    ${list || `<div class="card empty-list">フォルダがありません。<br>右上の ＋ から作れます。</div>`}
+  return `${list || `<div class="card empty-list">フォルダがありません。<br>右上の ＋ から作れます。</div>`}
     ${S.folders.length ? `<p class="note">右の数字は「覚えた枚数 / カードの枚数」です。</p>` : ''}`;
 }
 
 /* =========================================================
    フォルダの中
    ========================================================= */
-function cardSide(text, img, cls) {
-  const inner = img ? `<img data-img="${img}" alt="">` : text ? `<span class="clip">${esc(text)}</span>` : `<span class="none">（なし）</span>`;
+function cardSide(text, img, cls, terms = []) {
+  const inner = img ? `<img data-img="${img}" alt="">` : text ? `<span class="clip">${markText(text, terms)}</span>` : `<span class="none">（なし）</span>`;
   return `<span class="cs ${cls}">${inner}</span>`;
 }
 function viewFolder(id) {
   const f = S.folders.find(x => x.id === id);
   if (!f) { setTimeout(() => go('#/folders', true)); return ''; }
-  if (S.ui.folderId !== id) { S.ui.select = false; S.ui.sort = false; S.ui.selected.clear(); }
+  if (S.ui.folderId !== id) { S.ui.select = false; S.ui.sort = false; S.ui.selected.clear(); S.ui.fq = ''; }
   S.ui.folderId = id;
   const U = S.ui, cs = folderCards(id);
   const w = cs.filter(c => c.weak).length, l = cs.filter(learned).length, u = cs.filter(c => !c.seen).length;
-  const rows = cs.map((c, i) => {
-    const sel = U.selected.has(c.id);
-    return `<div class="crow ${U.sort ? 'sorting' : ''}" ${U.sort ? '' : 'data-act="cardTap" role="button" tabindex="0"'} data-id="${c.id}">
-      ${U.select ? `<span class="ck ${sel ? 'on' : ''}">${ic('check')}</span>` : ''}
-      ${cardSide(c.fText, c.fImg, 'f')}${cardSide(c.bText, c.bImg, 'b')}
-      ${c.weak && !U.sort ? `<span class="flag">${ic('flag')}</span>` : ''}
-      ${U.sort ? `<span class="grip" aria-label="つまんで並び替え">${ic('grip')}</span>` : ''}
-    </div>`;
-  }).join('');
   const n = U.selected.size;
   return `<div class="topbar"><a class="round-btn" href="#/folders" aria-label="もどる">${ic('back')}</a>
       <button class="round-btn" data-act="folderMenu" data-id="${f.id}" aria-label="メニュー">${ic('more')}</button></div>
@@ -2322,17 +2390,36 @@ function viewFolder(id) {
       <button class="add" data-act="addCard">${ic('pencil')}自分で書く</button>
       <a class="add" href="#/scan/${f.id}">${ic('scan')}プリントから</a>
       <button class="add" data-act="bulk">${ic('list')}まとめて入力</button>
-    </div>`}
-    <div class="toolbar"><b>${U.select ? `${n}枚を選択中` : U.sort ? '右の ≡ をつまんで並び替え' : `カード ${cs.length}枚`}</b>
-      <span class="tb">${cs.length ? (U.select || U.sort
-        ? `${U.select ? `<button class="tbtn" data-act="selAll">${n === cs.length ? '選択を解除' : 'すべて選択'}</button>` : ''}<button class="tbtn on" data-act="modeDone">完了</button>`
-        : `<button class="tbtn" data-act="selMode">選択</button><button class="tbtn" data-act="sortMode">並び替え</button>`) : ''}</span></div>
-    <div class="list">${rows || `<div class="empty-list">まだカードがありません。<br>「自分で書く」か「プリントから」で追加しましょう。</div>`}</div>
+    </div>
+    ${cs.length ? searchBox('fq', U.fq || '', 'このフォルダのカードを検索') : ''}`}
+    <div id="sBody">${folderBody(f)}</div>
     ${U.select ? `<div class="actionbar">
       <button data-act="selMove" ${n ? '' : 'disabled'}>${ic('move')}移動</button>
       <button data-act="selWeak" data-v="1" ${n ? '' : 'disabled'}>${ic('flag')}苦手にする</button>
       <button data-act="selWeak" data-v="0" ${n ? '' : 'disabled'}>${ic('unflag')}苦手を外す</button>
       <button class="del" data-act="selDelete" ${n ? '' : 'disabled'}>${ic('trash')}削除</button></div><div style="height:80px"></div>` : ''}`;
+}
+
+/* フォルダの中のカード一覧（検索の文字を打つたびに、ここだけ書きかえる） */
+function folderBody(f) {
+  const U = S.ui, cs = folderCards(f.id), n = U.selected.size;
+  const terms = U.select || U.sort ? [] : searchTerms(U.fq || '');
+  const shown = terms.length ? cs.filter(c => cardMatches(c, terms)) : cs;
+  const rows = shown.map(c => {
+    const sel = U.selected.has(c.id);
+    return `<div class="crow ${U.sort ? 'sorting' : ''}" ${U.sort ? '' : 'data-act="cardTap" role="button" tabindex="0"'} data-id="${c.id}">
+      ${U.select ? `<span class="ck ${sel ? 'on' : ''}">${ic('check')}</span>` : ''}
+      ${cardSide(c.fText, c.fImg, 'f', terms)}${cardSide(c.bText, c.bImg, 'b', terms)}
+      ${c.weak && !U.sort ? `<span class="flag">${ic('flag')}</span>` : ''}
+      ${U.sort ? `<span class="grip" aria-label="つまんで並び替え">${ic('grip')}</span>` : ''}
+    </div>`;
+  }).join('');
+  const empty = terms.length ? `「${esc(U.fq.trim())}」をふくむカードはありません。` : 'まだカードがありません。<br>「自分で書く」か「プリントから」で追加しましょう。';
+  return `<div class="toolbar"><b>${U.select ? `${n}枚を選択中` : U.sort ? '右の ≡ をつまんで並び替え' : terms.length ? `${shown.length}枚 / 全${cs.length}枚` : `カード ${cs.length}枚`}</b>
+      <span class="tb">${cs.length ? (U.select || U.sort
+        ? `${U.select ? `<button class="tbtn" data-act="selAll">${n === cs.length ? '選択を解除' : 'すべて選択'}</button>` : ''}<button class="tbtn on" data-act="modeDone">完了</button>`
+        : `<button class="tbtn" data-act="selMode">選択</button><button class="tbtn" data-act="sortMode">並び替え</button>`) : ''}</span></div>
+    <div class="list">${rows || `<div class="empty-list">${empty}</div>`}</div>`;
 }
 
 /* ---------- カードの編集 ---------- */
@@ -3427,8 +3514,13 @@ const ACT = {
     await DB.put('cards', ...cs);
     render();
   },
-  selMode() { S.ui.select = true; S.ui.sort = false; S.ui.selected.clear(); render(); },
-  sortMode() { S.ui.sort = true; S.ui.select = false; render(); },
+  selMode() { S.ui.select = true; S.ui.sort = false; S.ui.selected.clear(); S.ui.fq = ''; render(); },
+  sortMode() { S.ui.sort = true; S.ui.select = false; S.ui.fq = ''; render(); },
+  searchClear(el) {
+    const inp = el.parentElement.querySelector('input');
+    if (!inp) return;
+    inp.value = ''; updateSearch(inp); inp.focus();
+  },
   modeDone() { S.ui.select = false; S.ui.sort = false; S.ui.selected.clear(); render(); },
   selAll() {
     const cs = folderCards(S.ui.folderId);
@@ -3749,6 +3841,21 @@ document.addEventListener('touchmove', e => {
   if (inner && inner.scrollHeight > inner.clientHeight + 1) return;
   if (!pageScrollable()) e.preventDefault();
 }, { passive: false });
+/* 検索：打つたびに一覧だけを書きかえる（入力欄はそのままなので、キーボードは下がらない） */
+function updateSearch(inp) {
+  S.ui[inp.dataset.search] = inp.value;
+  inp.parentElement.querySelector('.sx')?.classList.toggle('hide', !inp.value);
+  const box = $('#sBody');
+  if (!box) return;
+  const name = route().name;
+  if (name === 'folders') box.innerHTML = foldersBody();
+  else if (name === 'folder') { const f = S.folders.find(x => x.id === S.ui.folderId); if (f) box.innerHTML = folderBody(f); }
+  hydrate(box);
+}
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-search]')) updateSearch(e.target); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.isComposing && e.target.matches && e.target.matches('[data-search]')) { e.preventDefault(); e.target.blur(); }   // 決定でキーボードを下げる
+});
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.matches('[data-change=scanFile]') && t.files.length) processScanFiles([...t.files]);
