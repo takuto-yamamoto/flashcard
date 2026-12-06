@@ -853,6 +853,7 @@ mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
 .sr-cols{display:flex;align-items:center;gap:12px}
 .sr-f{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;color:var(--faint);letter-spacing:.04em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sr-f .i{width:12px;height:12px;flex:none}
+.top-btns{display:flex;gap:8px}
 </style>
 </head>
 <body>
@@ -874,7 +875,7 @@ mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '1.11.0';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -2283,6 +2284,7 @@ function viewHome() {
       <h2>まずフォルダを1つ作りましょう</h2>
       <p>教科やテーマごとにフォルダを作って、その中にカードを入れていきます。</p>
       <div class="row2"><button class="btn primary" data-act="newFolder">フォルダを作る</button><button class="btn" data-act="sample">見本を入れる</button></div>
+      <button class="btn block" data-act="importCards" style="margin-top:10px">${ic('upload')}カードのファイルを読み込む</button>
     </div>`;
   }
   const L = levelInfo();
@@ -2333,7 +2335,7 @@ function searchRow(c, terms) {
   </div>`;
 }
 function viewFolders() {
-  return `<div class="topbar"><h1 class="h1 inline">フォルダ</h1><button class="round-btn" data-act="newFolder" aria-label="フォルダを作る">${ic('plus')}</button></div>
+  return `<div class="topbar"><h1 class="h1 inline">フォルダ</h1><div class="top-btns"><button class="round-btn" data-act="importCards" aria-label="ファイルからカードを読み込む">${ic('upload')}</button><button class="round-btn" data-act="newFolder" aria-label="フォルダを作る">${ic('plus')}</button></div></div>
     ${S.cards.length ? searchBox('q', S.ui.q || '', 'すべてのカードから検索') : ''}
     <div id="sBody">${foldersBody()}</div>`;
 }
@@ -2557,6 +2559,64 @@ function parseLines(txt) {
     return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).replace(/^\u3000+/, '').trim()] : [l, ''];
   }).filter(([a]) => a);
 }
+/* ---------- カードのファイルを読み込む（今あるデータは消さずに、カードを足す） ----------
+   形式：{ "app": "tangocard-cards", "format": 1, "folder": "フォルダ名", "cards": [{ "f": "表", "b": "裏" }, …] }
+   表・裏の中の改行（\n）は、そのままカードの改行になる。
+   「まとめて入力」と同じ形の .txt（1行1枚・全角スペース区切り）も読める。 */
+const CARDS_APP = 'tangocard-cards';
+function pickFile(accept) {                // ファイル選択はボタンを押したその場で開く（iPhone のため）
+  return new Promise(res => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = accept; inp.hidden = true;
+    inp.onchange = () => { res(inp.files[0] || null); inp.remove(); };
+    document.body.appendChild(inp);
+    inp.click();
+    setTimeout(() => inp.isConnected && !inp.files.length && inp.remove(), 60000);   // キャンセルしたときのお掃除
+  });
+}
+function parseCardFile(txt, fname, ftype) {
+  txt = txt.replace(/^﻿/, '');
+  const base = fname.replace(/\.[^.]+$/, '').replace(/[_ ]?単語カード$/, '').trim().slice(0, 40) || 'カード';
+  let d = null;
+  try { d = JSON.parse(txt); } catch (e) {}
+  if (d && typeof d === 'object' && !Array.isArray(d)) {
+    if (d.app === 'tangocard') throw new Error('これは学習データのバックアップです。設定の「書き出したデータを読み込む」を使ってください');
+    if (d.app !== CARDS_APP || !Array.isArray(d.cards)) throw new Error('単語カードのファイルではないようです');
+    const clean = v => (typeof v === 'string' || typeof v === 'number' ? String(v) : '').replace(/\r\n?/g, '\n').trim();
+    const cards = d.cards.filter(c => c && typeof c === 'object').map(c => [clean(c.f), clean(c.b)]).filter(([f]) => f);
+    return { name: String(d.folder || '').trim().slice(0, 40) || base, cards };
+  }
+  if (/^text\//.test(ftype) || /\.(txt|tsv)$/i.test(fname)) return { name: base, cards: parseLines(txt) };
+  throw new Error('単語カードのファイルではないようです');
+}
+async function importCardsFlow(fid) {
+  const file = await pickFile('.json,.txt,application/json,text/plain');
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) return toast('ファイルが大きすぎます');
+  let p;
+  try { p = parseCardFile(await file.text(), file.name, file.type); }
+  catch (e) { return toast(e.message || 'ファイルを読み込めませんでした'); }
+  if (!p.cards.length) return toast('カードが見つかりませんでした');
+  let f = fid ? S.folders.find(x => x.id === fid) : S.folders.find(x => x.name === p.name);
+  const n = p.cards.length;
+  const msg = f ? `フォルダ「${f.name}」に${n}枚のカードを追加します。すでに同じカードがあるときは、そのカードはとばします。`
+    : `新しいフォルダ「${p.name}」を作って、${n}枚のカードを入れます。`;
+  if (!(await ask('ファイルからカードを追加', msg, '追加する'))) return;
+  if (!f) f = await addFolder(p.name);
+  const have = new Set(folderCards(f.id).map(c => c.fText + '\u0000' + c.bText));
+  let o = nextOrder(f.id);
+  const cards = [];
+  for (const [a, b] of p.cards) {
+    const k = a + '\u0000' + b;
+    if (have.has(k)) continue;
+    have.add(k);
+    cards.push(newCard(f.id, { fText: a, bText: b, order: o++ }));
+  }
+  if (cards.length) { await DB.put('cards', ...cards); S.cards.push(...cards); }
+  const skip = n - cards.length;
+  toast(cards.length ? `${cards.length}枚を追加しました${skip ? `（同じカード${skip}枚はとばしました）` : ''}` : 'どれもすでに入っているカードでした');
+  go('#/folder/' + f.id);
+}
 async function addFolder(name) {
   const f = { id: uid(), name, order: S.folders.reduce((m, x) => Math.max(m, x.order), 0) + 1, createdAt: Date.now() };
   await DB.put('folders', f);
@@ -2668,7 +2728,9 @@ function fitCardText(root) {
     const t = box.querySelector('.txt');
     if (!t) return;
     const hasImg = !!box.querySelector('img');
-    const max = hasImg ? 24 : 34, keepLine = hasImg ? 16 : 22, min = 14;
+    // 自分で改行を入れたカードは、その改行を活かすため、1行のまま小さめまで縮めてよい
+    const multi = t.querySelectorAll('.ln').length > 1;
+    const max = hasImg ? 24 : 34, keepLine = hasImg ? (multi ? 14 : 16) : (multi ? 15 : 22), min = 14;
     const over = () => box.scrollHeight > box.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1;
     const set = s => { size = s; t.style.fontSize = s + 'px'; };
     let size = max;
@@ -3477,12 +3539,15 @@ const ACT = {
     if (!startStudy(cs, f.name + (m === 'weak' ? '（苦手）' : ''))) toast(m === 'weak' ? '苦手な問題はありません' : 'カードがありません');
   },
   addCard() { openEditor(null, S.ui.folderId); },
+  importCards() { importCardsFlow(null); },
   bulk() {
     const fid = S.ui.folderId;
     openSheet(`<h2>まとめて入力</h2>
       <p class="p">1行に1枚。表と裏のあいだを<b>全角スペース（　）</b>で区切ります。全角スペースのない行は、表だけのカードになります。</p>
       <div class="field"><textarea id="bk" rows="8" placeholder="あはれ　しみじみとした趣がある&#10;をかし　趣がある"></textarea></div>
-      <div class="row2"><button class="btn" id="bkNo">キャンセル</button><button class="btn primary" id="bkGo">追加する</button></div>`, el => {
+      <div class="row2"><button class="btn" id="bkNo">キャンセル</button><button class="btn primary" id="bkGo">追加する</button></div>
+      <button class="btn block" id="bkFile" style="margin-top:10px">${ic('upload')}カードのファイルから読み込む</button>`, el => {
+      $('#bkFile', el).onclick = () => { closeSheet(); importCardsFlow(fid); };
       $('#bkGo', el).onclick = async e => {
         const btn = e.currentTarget;
         const list = parseLines($('#bk', el).value);
@@ -3648,9 +3713,9 @@ const ACT = {
     const pw = await promptPass();
     if (pw == null) return;
     if (hashStr(pw + '|tangocard') !== 2234778729) return toast('パスワードがちがいます');
-    S.dev = true; sessionStorage.setItem('tc-dev', '1'); toast('開発者モードになりました'); render();
+    S.dev = true; try { sessionStorage.setItem('tc-dev', '1'); } catch (e) {} toast('開発者モードになりました'); render();
   },
-  devOff() { S.dev = false; sessionStorage.removeItem('tc-dev'); render(); },
+  devOff() { S.dev = false; try { sessionStorage.removeItem('tc-dev'); } catch (e) {} render(); },
   devGacha() { S.devGacha = { rk: S.devRk ?? -1 }; S.lastMain = '#/settings'; go('#/gacha'); },
   async devRk() {
     const v = await pickOption('出るレア度', [[-1, 'ランダム（ふつうの確率）'], ...RAR.map((r, i) => [i, `${r} 確定`])], S.devRk ?? -1);
@@ -3697,7 +3762,7 @@ const ACT = {
     if (sc.adding) return;
     sc.adding = true; el.disabled = true;
     const rows = sc.pages.flatMap(p => p.rows).filter(r => r.on);
-    if (!rows.length) return;
+    if (!rows.length) { sc.adding = false; el.disabled = false; return; }
     let o = nextOrder(fid);
     const imgs = [], cards = [];
     for (const r of rows) {
@@ -3854,7 +3919,7 @@ function updateSearch(inp) {
 }
 document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-search]')) updateSearch(e.target); });
 document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && !e.isComposing && e.target.matches && e.target.matches('[data-search]')) { e.preventDefault(); e.target.blur(); }   // 決定でキーボードを下げる
+  if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target.matches && e.target.matches('[data-search]')) { e.preventDefault(); e.target.blur(); }   // 決定でキーボードを下げる
 });
 document.addEventListener('change', e => {
   const t = e.target;
