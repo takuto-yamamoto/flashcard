@@ -854,6 +854,112 @@ mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
 .sr-f{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;color:var(--faint);letter-spacing:.04em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .sr-f .i{width:12px;height:12px;flex:none}
 .top-btns{display:flex;gap:8px}
+/* ---------- フォルダごとの続き ---------- */
+.fs .rs{color:var(--ac);font-weight:700}
+.resume-chip{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- 星図鑑：切り替え・恒星系 ---------- */
+.z-sum + .pack-row{border-radius:var(--r);border:1px solid var(--hair);background:var(--surface);box-shadow:var(--sh);margin-bottom:6px}
+.z-seg{margin:4px 0 16px}
+.sys{background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh);border-radius:20px;padding:14px 12px 18px;margin-bottom:12px}
+.sys.done{background:linear-gradient(160deg,#FFF8E6,#F6F1FF);border-color:rgba(242,178,48,.35)}
+.sys-head{display:flex;align-items:center;gap:8px;margin:0 4px 8px}
+.sys-head > b{font-size:15.5px;font-weight:700;letter-spacing:.03em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sys-cmp{flex:none;font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:linear-gradient(135deg,#F2C14E,#C98A1A);padding:2px 8px;border-radius:6px}
+.sys-n{margin-left:auto;font-size:12.5px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sys-n b{color:var(--ink);font-size:15px}
+.sys .bar{margin:0 4px 12px}
+.sys.done .bar i{background:linear-gradient(90deg,#F2C14E,#E0A630)}
+.sys-note{font-size:11.5px;color:var(--sub);margin:-4px 4px 12px;font-feature-settings:normal}
+.sys-line{text-align:center;margin:12px 0 0}
+.pcard.pc-hidden{--fr:linear-gradient(160deg,#E7E5EC,#CFCCD6);box-shadow:none;opacity:.8;animation:none}
+.pcard.pc-hidden .pc-head b{color:var(--faint)}
+.pcard.pc-hidden .rb{opacity:.55}
+.pc-hidden .pc-art{display:grid;place-items:center;background:linear-gradient(160deg,#1E2238,#0B0E1C)}
+.pc-q{font-size:30px;font-weight:800;color:rgba(255,255,255,.2);line-height:1}
+.pc-q .i{width:28px;height:28px;color:rgba(255,224,140,.75)}
+.pcard.pc-hidden.pc-sun{--fr:linear-gradient(135deg,#FFE7A3,#E0A630);opacity:.95}
+.rtext.cmp b{font-size:clamp(44px,14vw,64px)}
+
+/* ---------- 凸 ---------- */
+.pc-hr{display:flex;align-items:center;gap:4px;flex:none}
+.pc-lb{font-size:11px;color:#F2B230;letter-spacing:-.04em;line-height:1;text-shadow:0 0 6px rgba(242,178,48,.55)}
+.pc-lbm{position:absolute;left:4px;bottom:3px;font-size:10px;line-height:1;color:#FFD36B;letter-spacing:-.04em;text-shadow:0 0 4px rgba(0,0,0,.8),0 0 8px rgba(255,190,80,.7);z-index:4}
+.ten-c .pc-lbm{font-size:7px;left:2px;bottom:2px}
+.pcard.lb1 .pc-holo{opacity:.4}
+.pcard.lb2 .pc-holo{opacity:.55}
+.pcard.lb3 .pc-holo{opacity:.65}
+.pcard.lb4 .pc-holo{opacity:.85}
+.pcard.lb2{box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 16px 1px rgba(255,214,110,.55),0 26px 50px -20px rgba(20,10,60,.55)}
+.pcard.lb3{box-shadow:0 0 0 1px rgba(255,255,255,.7),0 0 24px 3px rgba(255,200,90,.7),0 26px 50px -20px rgba(20,10,60,.55)}
+.pcard.lb4{--fr:conic-gradient(from var(--hue,0deg),#FF5E7E,#FFB347,#FFE066,#5FE08A,#4FC3F7,#9B7BFF,#FF8AD8,#FF5E7E);animation:lrspin 4s linear infinite;
+  box-shadow:0 0 0 1px #fff,0 0 26px 5px rgba(255,140,220,.6),0 0 46px 8px rgba(120,190,255,.35),0 26px 50px -20px rgba(20,10,60,.55)}
+.pcard.pc-mini.lb2{box-shadow:0 0 10px 1px rgba(255,214,110,.6)}
+.pcard.pc-mini.lb3{box-shadow:0 0 12px 2px rgba(255,200,90,.75)}
+.pcard.pc-mini.lb4{box-shadow:0 0 14px 3px rgba(255,140,220,.6);animation:lrspin 4s linear infinite}
+.pcard.pc-mini.lb2 .pc-holo,.pcard.pc-mini.lb3 .pc-holo,.pcard.pc-mini.lb4 .pc-holo{animation:holo 3.2s ease-in-out infinite}
+.pc-glint{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;border-radius:inherit}
+.pc-glint i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);background:#fff;opacity:0;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:glint 2.4s var(--d) ease-in-out infinite}
+.pcard.lb4 .pc-glint i:nth-child(3n){background:#FFE7A0}
+.pcard.lb4 .pc-glint i:nth-child(3n+1){background:#CBE9FF}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.2) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:0;transform:scale(.4) rotate(90deg)}}
+.pc-cnt.can{background:linear-gradient(135deg,#FF5C8A,#7B5EF2);box-shadow:0 2px 8px -2px rgba(255,92,138,.8);animation:badgeb 1.6s ease-in-out infinite}
+.lb-box{margin:14px 0 0;background:var(--surface);border:1px solid var(--hair);box-shadow:var(--sh);border-radius:18px;padding:12px}
+.lb-row{display:flex;align-items:center;gap:10px;margin:0 4px 10px}
+.lb-st{color:#F2B230;font-size:16px;letter-spacing:.06em}
+.lb-row > b{font-size:15px;font-weight:700}
+.lb-sp{margin-left:auto;font-size:12.5px;color:var(--sub)}
+.lb-sp b{color:var(--ink)}
+.lb-btn.primary{background:linear-gradient(135deg,#FF5C8A,#7B5EF2 60%,#4529B0);position:relative;overflow:hidden;box-shadow:0 12px 26px -10px rgba(255,92,138,.8)}
+.lb-btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);background-size:250% 100%;animation:btnshine 2.4s ease-in-out infinite}
+.lb-btn:disabled{opacity:.55;font-size:14px}
+/* 凸の演出 */
+.lbx{position:fixed;inset:0;z-index:90;overflow:hidden;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(120% 80% at 50% 38%,#2C1B63 0%,#140D33 45%,#07061A 100%);animation:fade .25s}
+.lbx.out{opacity:0;transition:opacity .25s}
+.lbx.shake{animation:gshake .5s cubic-bezier(.36,.07,.19,.97)}
+.g-stage.lbx-stage{top:calc(var(--safe-t) + 24px);bottom:calc(var(--safe-b) + 205px)}
+.lbx-card{position:relative}
+.lbx-card.charge{animation:charge .13s linear infinite;filter:brightness(1.2) drop-shadow(0 0 20px var(--tc))}
+@keyframes charge{25%{transform:translate(-2px,1px) rotate(-.6deg)}75%{transform:translate(2px,-1px) rotate(.6deg)}}
+.lbx-card.burst{animation:cardpop .6s cubic-bezier(.2,1.5,.4,1)}
+@media (max-height:760px){.lbx-card .pcard{transform:scale(.8)}}
+@media (max-height:640px){.lbx-card .pcard{transform:scale(.68)}}
+.lbx-mat{position:absolute;left:50%;bottom:calc(var(--safe-b) + 100px);width:66px;transform:translateX(-50%);z-index:4;animation:fadeIn .4s}
+.lbx-mat.go{animation:matgo .64s cubic-bezier(.5,0,.8,.4) forwards}
+@keyframes matgo{0%{transform:translateX(-50%)}30%{transform:translateX(-50%) translateY(12px) scale(1.08)}100%{transform:translateX(-50%) translateY(-36vh) scale(.2) rotate(200deg);opacity:0;filter:brightness(3)}}
+.lbx-txt{position:absolute;left:0;right:0;bottom:calc(var(--safe-b) + 26px);text-align:center;z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px}
+.lbx-now{font-size:22px;color:#F2B230;letter-spacing:.1em}
+.lbx-txt small{font-size:12.5px;opacity:.8;letter-spacing:.06em}
+.lbx-stars{font-size:30px;letter-spacing:.12em;color:#FFD36B;text-shadow:0 0 14px rgba(255,200,90,.8);line-height:1.2}
+.lbx-stars span{display:inline-block}
+.lbx-stars span.new{animation:starnew .7s .1s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes starnew{0%{transform:scale(3) rotate(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.lbx-txt b{font-size:34px;font-weight:900;font-style:italic;letter-spacing:.06em;line-height:1.2;background:linear-gradient(180deg,#fff 20%,#FFD36B);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rtin .6s cubic-bezier(.2,1.3,.4,1) both}
+.lbx-tap{font-size:12px;opacity:.6;margin-top:8px;letter-spacing:.1em;animation:fadeIn .4s 1s both,blink 1.6s 1.4s ease-in-out infinite}
+/* ---------- 太陽系マップ ---------- */
+.smap{margin:2px -4px 0;border-radius:16px;overflow:hidden;background:#1F2550;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.smap svg{display:block;width:100%;height:auto}
+.mp{cursor:pointer}
+.mp.lock{cursor:default}
+.mp-hit{fill:transparent}
+.mp-q{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.4);stroke-width:1.2;stroke-dasharray:3 3}
+.mp-qt{fill:rgba(255,255,255,.55);font-weight:800;font-family:var(--sans)}
+.mp-lb{font-family:var(--sans);font-size:13px;font-weight:700;fill:#fff;letter-spacing:.04em;stroke:#1F2550;stroke-width:3.5px;paint-order:stroke;stroke-linejoin:round}
+.mp-lb.off{fill:rgba(255,255,255,.4)}
+.mp-lb.sub{font-size:10.5px;font-weight:600;fill:rgba(255,255,255,.55)}
+.mp-lb.sm{font-size:10.5px}
+.mp-lb.sun{fill:#7A2E0A;stroke:none;font-size:15px;letter-spacing:.2em}
+.mp-art{transform-box:fill-box;transform-origin:center;transition:transform .14s var(--ease)}
+.mp:active .mp-art{transform:scale(.9)}
+.mp.unlock .mp-art{animation:mpIn .8s var(--d) cubic-bezier(.2,1.6,.4,1) both}
+@keyframes mpIn{0%{transform:scale(0) rotate(-40deg);opacity:0;filter:brightness(3)}60%{filter:brightness(1.6)}100%{transform:none;opacity:1;filter:none}}
+.mp-ring{fill:none;stroke:#FFE08A;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.mp.unlock .mp-ring{animation:mpRing 1.2s calc(var(--d) + .25s) ease-out}
+@keyframes mpRing{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(3)}}
+.mp-new{font-family:var(--sans);font-size:9px;font-weight:800;letter-spacing:.08em;fill:#FF8AB5;stroke:#1F2550;stroke-width:3px;paint-order:stroke}
+.mp.unlock .mp-new{animation:fadeIn .4s calc(var(--d) + .5s) both}
 </style>
 </head>
 <body>
@@ -875,7 +981,7 @@ mark{background:#FFE58A;color:inherit;border-radius:3px;padding:0 1px}
    - データはこの端末のブラウザ内（IndexedDB）にだけ保存（ローカルファースト）
    - 画面・プログラムは Service Worker（sw.js）でキャッシュしてオフライン動作
    ========================================================= */
-const APP_VERSION = '1.11.0';
+const APP_VERSION = '1.13.0';
 const BACKUP_NAME = '単語カード_バックアップ.json';
 const DAY = 864e5;
 const INTERVALS = [0, 1, 3, 7, 14, 30, 60];           // 正解が続くごとの復習間隔（日）
@@ -1009,7 +1115,7 @@ const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" fill="non
 
 /* ---------------- 星のイラスト（SVG） ---------------- */
 let _pid = 0;
-function planetSVG(key) {
+function planetSVG(key, bare = false) {
   const u = 'pl' + (++_pid);
   const shade = `<radialGradient id="${u}s" cx="34%" cy="30%" r="78%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>`;
   const space = `<rect width="100" height="100" fill="#0F1A2C"/><g fill="#fff"><circle cx="13" cy="17" r=".9" opacity=".8"/><circle cx="84" cy="13" r="1.1" opacity=".9"/><circle cx="90" cy="68" r=".8" opacity=".7"/><circle cx="9" cy="77" r=".7" opacity=".6"/><circle cx="72" cy="91" r=".9" opacity=".7"/><circle cx="28" cy="91" r=".6" opacity=".6"/><circle cx="50" cy="7" r=".6" opacity=".6"/></g>`;
@@ -1051,6 +1157,12 @@ function planetSVG(key) {
     case 'pluto':
       body = ball('#CFAF8F', `<path d="M22 44c7-8 15-5 15 3s-9 14-15 8z" fill="#8E6A52" opacity=".55"/><path d="M57 70c-11-6-17-13-15-20 1-5 8-6 12-2 4-4 11-3 12 2 2 8-4 14-9 20z" fill="#F2E5D3"/>`);
       break;
+    case 'sun':
+      body = `<radialGradient id="${u}g"><stop offset=".45" stop-color="#FFE9A0" stop-opacity=".9"/><stop offset=".7" stop-color="#FFB13B" stop-opacity=".35"/><stop offset="1" stop-color="#FF7A1A" stop-opacity="0"/></radialGradient>
+        <circle cx="50" cy="50" r="47" fill="url(#${u}g)"/>
+        <g stroke="#FFD36B" stroke-width="1.6" stroke-linecap="round" opacity=".75">${Array.from({ length: 16 }, (_, i) => { const a = i / 16 * Math.PI * 2, r1 = 33, r2 = i % 2 ? 39 : 44; return `<path d="M${n1(50 + Math.cos(a) * r1)} ${n1(50 + Math.sin(a) * r1)}L${n1(50 + Math.cos(a) * r2)} ${n1(50 + Math.sin(a) * r2)}"/>`; }).join('')}</g>` +
+        ball('#FFB52E', `<circle cx="40" cy="40" r="13" fill="#FFE07A" opacity=".75"/><circle cx="63" cy="62" r="12" fill="#FF8F1F" opacity=".5"/><circle cx="58" cy="37" r="2.2" fill="#B84E14" opacity=".7"/><circle cx="43" cy="62" r="1.6" fill="#B84E14" opacity=".6"/><path d="M24 52c8-3 14 3 22 0s14 3 30 0" stroke="#FFE7A0" stroke-width="2" fill="none" opacity=".5"/>`, 27);
+      break;
     case 'star':
       body = `<radialGradient id="${u}g"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#FFF4C2"/><stop offset=".6" stop-color="#FFC76B" stop-opacity=".35"/><stop offset="1" stop-color="#FFC76B" stop-opacity="0"/></radialGradient>
         <circle cx="42" cy="46" r="30" fill="url(#${u}g)"/><circle cx="66" cy="62" r="18" fill="url(#${u}g)"/>
@@ -1061,7 +1173,7 @@ function planetSVG(key) {
         <g transform="rotate(-28 50 50)"><ellipse cx="50" cy="50" rx="42" ry="15" fill="url(#${u}g)"/><ellipse cx="50" cy="50" rx="30" ry="9" fill="none" stroke="#D8CCFF" stroke-width="1.2" opacity=".6"/><ellipse cx="50" cy="50" rx="38" ry="12.5" fill="none" stroke="#B9A9F5" stroke-width="1" opacity=".45"/></g><circle cx="50" cy="50" r="4" fill="#FFF8E8"/>`;
       break;
   }
-  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${shade}</defs>${space}${body}</svg>`;
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>${shade}</defs>${bare ? '' : space}${body}</svg>`;
 }
 
 /* ---------------- データベース（IndexedDB） ---------------- */
@@ -1136,6 +1248,8 @@ function migrateGacha() {
       delete p.legend; delete p.seed; delete p.no;
       changed = true;
     }
+    const pr = planetByKey(p.pn)?.r;                     // レア度が変わった星（太陽系の仲間 SR→UR など）を合わせる
+    if (pr != null && pr >= 0 && p.r !== pr) { p.r = pr; changed = true; }
     idToPn[p.id] = p.pn;
   }
   if (g.icon && g.icon !== 'earth' && !planetByKey(g.icon)) { g.icon = idToPn[g.icon] || 'earth'; changed = true; }
@@ -1146,13 +1260,26 @@ function migrateGacha() {
 async function loadState() {
   S.folders = (await DB.all('folders')).sort(byOrder);
   S.cards = await DB.all('cards');
-  S.settings = { ...DEFAULTS }; S.stats = { xp: 0 }; S.log = {}; S.daily = { date: '', newCount: 0 }; S.lastBackup = 0; S.onboarded = false; S.gacha = null; S.resume = null;
+  S.settings = { ...DEFAULTS }; S.stats = { xp: 0 }; S.log = {}; S.daily = { date: '', newCount: 0 }; S.lastBackup = 0; S.onboarded = false; S.gacha = null; S.resume = null; S.resumes = {};
   for (const m of await DB.all('meta')) {
     if (m.key === 'settings') S.settings = { ...DEFAULTS, ...m.value };
-    else if (['stats', 'log', 'daily', 'lastBackup', 'onboarded', 'gacha', 'resume'].includes(m.key)) S[m.key] = m.value;
+    else if (['stats', 'log', 'daily', 'lastBackup', 'onboarded', 'gacha', 'resume', 'resumes'].includes(m.key)) S[m.key] = m.value;
   }
-  S.gacha = { claimedLv: 1, partial: 0, pulls: [], icon: 'earth', sinceSSR: 0, favs: [], ...(S.gacha || {}) };
+  if (!S.resumes || typeof S.resumes !== 'object') S.resumes = {};
+  // 以前の「続き」（1つだけ）を、フォルダごとの形に移す
+  if (S.resume) {
+    const r = S.resume;
+    if (Array.isArray(r.ids) && !Object.keys(S.resumes).length) {
+      const key = typeof r.from === 'string' && r.from.startsWith('#/folder/') ? 'f:' + r.from.slice(9) : 'today';
+      S.resumes[key] = r;
+      saveMeta('resumes');
+    }
+    S.resume = null;
+    DB.del('meta', 'resume').catch(() => {});
+  }
+  S.gacha = { claimedLv: 1, partial: 0, pulls: [], icon: 'earth', sinceSSR: 0, favs: [], lb: {}, sunGot: false, ...(S.gacha || {}) };
   if (!Array.isArray(S.gacha.favs)) S.gacha.favs = [];
+  if (!S.gacha.lb || typeof S.gacha.lb !== 'object') S.gacha.lb = {};
   migrateGacha();
 }
 const saveMeta = (...keys) => DB.put('meta', ...keys.map(key => ({ key, value: S[key] })));
@@ -1256,32 +1383,58 @@ const LR_ART = {   // 見た目の味つけ
   'WD 1856+534 b': { whiteDwarf: true }, 'PDS 70 b': { disk: true }, 'Beta Pictoris b': { disk: true }, 'PSR B1257+12 c': { pulsar: true }, 'PSR B1620-26 b': { pulsar: true },
   'WASP-12 b': { hue: 20 }, '55 Cancri e': {}, 'Gliese 1214 b': { hue: 190 },
 };
-/* 太陽系の仲間（SR） */
+/* 太陽系の仲間（UR）：みんなが知っている星なので、出たらうれしいURに
+   dist：カードに出す距離（from からの距離）、pLabel：「1年」のかわりの見出し、dsort：距離で並べるときの値 */
+const SOLAR_R = 4;
+const SOLAR_SHARE = 0.5;                                 // URのうち、太陽系の仲間が出る割合
 const SOLAR = [
-  ['sol:mercury', '水星', 'mercury', '岩石惑星', 0.38, 167, 88, 0.58, '太陽にいちばん近い惑星。昼は400℃をこえ、夜は−170℃まで冷える。'],
-  ['sol:venus', '金星', 'venus', '岩石惑星', 0.95, 464, 225, 1.08, '分厚い二酸化炭素の大気につつまれ、地表は460℃をこえる灼熱の世界。'],
-  ['sol:mars', '火星', 'mars', '岩石惑星', 0.53, -65, 687, 2.28, '赤い大地の惑星。むかしは水が流れていたあとが見つかっている。'],
-  ['sol:jupiter', '木星', 'jupiter', '巨大ガス惑星', 11.2, -110, 4333, 7.78, '太陽系でいちばん大きな惑星。大赤斑は地球がすっぽり入る大きさの嵐。'],
-  ['sol:saturn', '土星', 'saturn', '巨大ガス惑星', 9.45, -140, 10759, 14.3, '氷のつぶでできた美しい環をもつ。水に浮くほど軽い惑星。'],
-  ['sol:uranus', '天王星', 'uranus', '巨大氷惑星', 4.0, -195, 30687, 28.7, '横だおしの姿勢で太陽のまわりを回る、青緑色の惑星。'],
-  ['sol:neptune', '海王星', 'neptune', '巨大氷惑星', 3.88, -200, 60190, 45.0, '太陽系でいちばん外側の惑星。太陽系でいちばん強い風がふく。'],
-  ['sol:pluto', '冥王星', 'pluto', '準惑星', 0.19, -225, 90560, 59.1, 'かつては9番目の惑星だった準惑星。ハート形の氷の平原がある。'],
+  { key: 'sol:mercury', name: '水星', art: 'mercury', type: '岩石惑星', re: 0.38, tc: 167, p: 88, au: 0.58, desc: '太陽にいちばん近い惑星。昼は400℃をこえ、夜は−170℃まで冷える。' },
+  { key: 'sol:venus', name: '金星', art: 'venus', type: '岩石惑星', re: 0.95, tc: 464, p: 225, au: 1.08, desc: '分厚い二酸化炭素の大気につつまれ、地表は460℃をこえる灼熱の世界。' },
+  { key: 'sol:moon', name: '月', art: 'moon', type: '衛星', re: 0.27, tc: -20, p: 27.3, au: 1.5, pLabel: '地球を1周', from: '地球', dist: ['38', '万km'], dsort: 0.0038,
+    desc: '地球のまわりを回る、ただ一つの衛星。いつも同じ面を地球に向けていて、うら側は地球から見えない。' },
+  { key: 'sol:mars', name: '火星', art: 'mars', type: '岩石惑星', re: 0.53, tc: -65, p: 687, au: 2.28, desc: '赤い大地の惑星。むかしは水が流れていたあとが見つかっている。' },
+  { key: 'sol:jupiter', name: '木星', art: 'jupiter', type: '巨大ガス惑星', re: 11.2, tc: -110, p: 4333, au: 7.78, desc: '太陽系でいちばん大きな惑星。大赤斑は地球がすっぽり入る大きさの嵐。' },
+  { key: 'sol:saturn', name: '土星', art: 'saturn', type: '巨大ガス惑星', re: 9.45, tc: -140, p: 10759, au: 14.3, desc: '氷のつぶでできた美しい環をもつ。水に浮くほど軽い惑星。' },
+  { key: 'sol:uranus', name: '天王星', art: 'uranus', type: '巨大氷惑星', re: 4.0, tc: -195, p: 30687, au: 28.7, desc: '横だおしの姿勢で太陽のまわりを回る、青緑色の惑星。' },
+  { key: 'sol:neptune', name: '海王星', art: 'neptune', type: '巨大氷惑星', re: 3.88, tc: -200, p: 60190, au: 45.0, desc: '太陽系でいちばん外側の惑星。太陽系でいちばん強い風がふく。' },
+  { key: 'sol:pluto', name: '冥王星', art: 'pluto', type: '準惑星', re: 0.19, tc: -225, p: 90560, au: 59.1, desc: 'かつては9番目の惑星だった準惑星。ハート形の氷の平原がある。' },
 ];
+/* 太陽系をコンプリートした人だけがもらえる特別なカード（パックからは出ない） */
+const SUN = { key: 'sol:sun', name: '太陽', art: 'sun', type: '恒星', re: 109, tc: 5500, p: 25.4, au: 1.5, pLabel: '自転', from: '地球', dist: ['1.5', '億km'], dsort: 1.5,
+  desc: '太陽系のまんなかで輝く恒星。太陽系の星をすべて見つけた人だけが手に入れられる、特別なカード。', special: true };
+/* 太陽系の並び（図鑑の「恒星系ごと」で使う） */
+const SOLAR_KEYS = ['sol:mercury', 'sol:venus', 'earth', 'sol:moon', 'sol:mars', 'sol:jupiter', 'sol:saturn', 'sol:uranus', 'sol:neptune', 'sol:pluto'];
+/* 惑星の名前から恒星の名前を取り出す（例：TRAPPIST-1 e → TRAPPIST-1） */
+const starOf = name => name.replace(/\s+\S+$/, '').replace(/\s*\(.+\)$/, '');
 let PDB = null;
 function pdb() {
   if (PDB) return PDB;
-  PDB = { map: new Map(), tiers: [[], [], [], [], [], []] };
+  PDB = { map: new Map(), tiers: [[], [], [], [], [], []], sys: new Map() };
   for (const a of (window.PLANETS || [])) {
     const [name, r, d, re, reEst, t, tEst, p, y, me, k, fl] = a;
     const o = { key: name, name, r, d, re, reEst, t, tEst, p, y, me, kind: KINDS[k], fl };
+    if (!(fl & 2) && /\s/.test(name)) {                 // ひとりぼっちの惑星は、恒星系に入れない
+      o.sys = starOf(name);
+      if (!PDB.sys.has(o.sys)) PDB.sys.set(o.sys, []);
+      PDB.sys.get(o.sys).push(name);
+    }
     PDB.map.set(name, o); PDB.tiers[r].push(name);
   }
+  for (const list of PDB.sys.values()) list.sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
   for (const s of SOLAR) {
-    const [key, name, art, type, re, tc, p, au, desc] = s;
-    const o = { key, name, r: 2, solar: true, art, type, re, t: tc + 273, p, sunDist: au, desc };
-    PDB.map.set(key, o); PDB.tiers[2].push(key);
+    const o = { ...s, r: SOLAR_R, solar: true, t: s.tc + 273, sunDist: s.au };
+    PDB.map.set(s.key, o); PDB.tiers[SOLAR_R].push(s.key);
   }
+  PDB.map.set(SUN.key, { ...SUN, r: 5, solar: true, t: SUN.tc + 273, sunDist: SUN.au });
   return PDB;
+}
+/* その星の恒星系の仲間（2つ以上いるときだけ）。太陽系は地球と月もふくむ */
+function sysMembers(key) {
+  const o = planetByKey(key);
+  if (!o) return null;
+  if ((o.solar && !o.special) || o.home) return { name: '太陽系', keys: SOLAR_KEYS };
+  const list = o.sys && pdb().sys.get(o.sys);
+  return list && list.length > 1 ? { name: o.sys + '系', keys: list } : null;
 }
 const EARTH = { key: 'earth', name: '地球', r: -1, home: true, type: 'はじまりの星', re: 1, t: 288, p: 365, desc: 'ぼくたちが住んでいる、青い惑星。ここから星の旅がはじまる。' };
 const planetByKey = k => k === 'earth' ? EARTH : pdb().map.get(k);
@@ -1318,6 +1471,7 @@ function planetSpec(key) {
   const o = planetByKey(key);
   if (!o) return { key, name: '？', r: 0, type: '', desc: '', d: null };
   if (o.home) return { ...o, artKind: 'svg', svg: 'earth', tags: ['わたしたちの星'] };
+  if (o.special) return { ...o, artKind: 'svg', svg: o.art, tags: ['太陽系コンプリート'] };
   if (o.solar) return { ...o, artKind: 'svg', svg: o.art, tags: planetTags(o) };
   const lr = LR_INFO[o.name];
   const star = o.name.replace(/\s+\S+$/, '').replace(/\s*\(.+\)$/, '');
@@ -1468,21 +1622,41 @@ function drawPlanet(sp) {
 const ownedKeys = () => new Set(seenPulls().map(p => p.pn));
 const ownCount = k => seenPulls().filter(p => p.pn === k).length;
 const iconKey = () => { const k = S.gacha.icon; return k && k !== 'earth' && ownedKeys().has(k) && planetByKey(k) ? k : 'earth'; };
+/* ---------- 凸（同じ星を重ねて強くする） ---------- */
+const LB_MAX = 4;
+const LB_MSG = ['', 'カードにキラキラがついた！', 'カードのまわりが光りはじめた！', '星くずがきらめきだした！', '虹色にかがやく、最強のすがた！'];
+const LB_COL = ['#FFFFFF', '#7BD3FF', '#B48CFF', '#FFC24A', '#FF7EC8'];
+const lbOf = k => Math.max(0, Math.min(LB_MAX, (S.gacha.lb || {})[k] | 0));
+const spareOf = k => k === 'earth' ? 0 : Math.max(0, ownCount(k) - 1 - lbOf(k));   // 凸に使える「かさなり」
+const lbStars = (lb, all) => all ? '★'.repeat(lb) + '☆'.repeat(LB_MAX - lb) : '★'.repeat(lb);
+/* 3凸から、カードの上で星くずがまたたく */
+function glints(key, lb, mini) {
+  if (lb < 3) return '';
+  const R = mkR(hashStr(key + '#g')), n = lb >= 4 ? 9 : 5;
+  return `<div class="pc-glint">${Array.from({ length: n }, () => `<i style="left:${Math.round(R.range(6, 90))}%;top:${Math.round(R.range(4, 88))}%;--d:${n1(R.range(0, 2.4))}s;--s:${Math.round(R.range(mini ? 5 : 8, mini ? 9 : 16))}px"></i>`).join('')}</div>`;
+}
 function planetCard(key, opt = {}) {
   const sp = planetSpec(key), rk = sp.r, cls = rk < 0 ? 'home' : RAR[rk];
-  const [dv, du] = sp.solar ? [sp.sunDist, '億km'] : sp.home ? ['0', '光年'] : fmtDist(sp.d);
+  if (opt.hidden) {                                  // まだ見つけていない星（恒星系の図鑑で使う）
+    return `<div class="pcard pc-mini pc-hidden r-${cls}"><div class="pc-in"><div class="pc-head"><b>？？？</b><span class="rb">${RAR[Math.max(0, rk)]}</span></div>
+      <div class="pc-art"><span class="pc-q">?</span></div></div></div>`;
+  }
+  const lb = opt.lb ?? lbOf(key);
+  const [dv, du] = sp.solar ? (sp.dist || [sp.sunDist, '億km']) : sp.home ? ['0', '光年'] : fmtDist(sp.d);
   const badge = opt.isNew ? '<span class="pc-new">NEW</span>' : opt.dup ? `<span class="pc-new dup">かさなり ×${opt.dup}</span>` : '';
-  return `<div class="pcard r-${cls} ${opt.mini ? 'pc-mini' : ''}">
+  const spare = opt.spare || 0;
+  return `<div class="pcard r-${cls} ${opt.mini ? 'pc-mini' : ''} ${lb ? 'lb' + lb : ''}">
     <div class="pc-in">
-      <div class="pc-head"><b>${esc(sp.name)}</b><span class="rb">${rk < 0 ? 'HOME' : RAR[rk]}</span></div>
-      <div class="pc-art">${planetArt(sp)}${badge}${!opt.mini && sp.tags && sp.tags.length ? `<div class="pc-tags">${sp.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}${opt.mini && opt.count > 1 ? `<span class="pc-cnt">×${opt.count}</span>` : ''}</div>
+      <div class="pc-head"><b>${esc(sp.name)}</b><span class="pc-hr">${lb && !opt.mini ? `<span class="pc-lb">${lbStars(lb)}</span>` : ''}<span class="rb">${rk < 0 ? 'HOME' : RAR[rk]}</span></span></div>
+      <div class="pc-art">${planetArt(sp)}${badge}${!opt.mini && sp.tags && sp.tags.length ? `<div class="pc-tags">${sp.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}${opt.mini && lb ? `<span class="pc-lbm">${lbStars(lb)}</span>` : ''}${opt.mini && spare ? `<span class="pc-cnt ${lb < LB_MAX ? 'can' : ''}">${lb < LB_MAX ? '凸' : ''}+${spare}</span>` : ''}</div>
       ${opt.mini ? '' : `<div class="pc-type">${esc(sp.type || '')}</div>
       <p class="pc-desc">${esc(sp.desc)}</p>
-      <div class="pc-mini3"><div><span>大きさ</span><b>地球の${fmtRe(sp.re, sp.reEst)}</b></div><div><span>温度${sp.tEst ? '（推定）' : ''}</span><b>${fmtTemp(sp.t)}</b></div><div><span>1年</span><b>${fmtPeriod(sp.p)}</b></div></div>
-      <div class="pc-stat"><span>${sp.solar ? '太陽からの<br>距離' : '地球からの<br>距離'}</span><b>${dv}<small>${du}</small></b></div>
-      <div class="pc-foot"><span>単語カード 星図鑑</span><span>${sp.y ? `${sp.y}年発見` : sp.solar ? '太陽系' : ''}</span></div>`}
+      <div class="pc-mini3"><div><span>大きさ</span><b>地球の${fmtRe(sp.re, sp.reEst)}</b></div><div><span>温度${sp.tEst ? '（推定）' : ''}</span><b>${fmtTemp(sp.t)}</b></div><div><span>${sp.pLabel || '1年'}</span><b>${fmtPeriod(sp.p)}</b></div></div>
+      <div class="pc-stat"><span>${sp.solar ? `${sp.from || '太陽'}からの<br>距離` : '地球からの<br>距離'}</span><b>${dv}<small>${du}</small></b></div>
+      <div class="pc-foot"><span>単語カード 星図鑑</span><span>${sp.y ? `${sp.y}年発見` : sp.special ? 'コンプリート記念' : sp.solar ? '太陽系' : ''}</span></div>`}
     </div>
-    ${rk >= 3 ? '<div class="pc-holo"></div>' : ''}
+    ${rk >= 3 || lb ? '<div class="pc-holo"></div>' : ''}
+    ${glints(key, lb, opt.mini)}
   </div>`;
 }
 
@@ -1518,6 +1692,10 @@ function makePull(p, sure) {
   const g = S.gacha;
   const r = p.dev ? (p.rk >= 0 ? p.rk : drawRarity(false)) : drawRarity(sure);
   let list = pdb().tiers[r];
+  if (r === SOLAR_R) {                       // URが出たら、半分の確率で太陽系の仲間
+    const sol = list.filter(k => k.startsWith('sol:')), exo = list.filter(k => !k.startsWith('sol:'));
+    list = sol.length && (Math.random() < SOLAR_SHARE || !exo.length) ? sol : exo.length ? exo : list;
+  }
   if (!list.length) list = pdb().tiers.find(t => t.length) || ['sol:mars'];   // 念のため（データが読めなかったとき）
   const pn = list[Math.floor(Math.random() * list.length)];
   const pull = { id: uid(), pn, r, lv: p.lv, at: Date.now(), seen: false };
@@ -1546,6 +1724,29 @@ async function markSeen(pull) {
   if (isNew && pull.r >= (planetByKey(iconKey())?.r ?? -1)) { g.icon = pull.pn; auto = true; }
   await saveMeta('gacha');
   return { auto, isNew };
+}
+/* 太陽系をぜんぶ見つけたら、特別なカード「太陽」をわたす（1回だけ） */
+async function checkSolar() {
+  const g = S.gacha;
+  if (g.sunGot) return null;
+  const own = ownedKeys();
+  if (!SOLAR.every(s => own.has(s.key))) return null;
+  g.sunGot = true;
+  const pull = { id: uid(), pn: SUN.key, r: 5, lv: levelInfo().lv, at: Date.now(), seen: true, gift: true };
+  g.pulls.push(pull);
+  g.icon = SUN.key;
+  await saveMeta('gacha');
+  return pull;
+}
+/* 新しく見つけた星で、恒星系がそろったら知らせる */
+function sysToast(keys) {
+  const own = ownedKeys(), done = [];
+  for (const k of keys) {
+    const m = sysMembers(k);
+    if (!m || m.name === '太陽系' || done.includes(m.name)) continue;
+    if (m.keys.every(x => own.has(x))) done.push(m.name);
+  }
+  if (done.length) toast(`${done.join('・')} コンプリート！`, 'gold');
 }
 
 /* ---------- 効果音 ---------- */
@@ -1809,13 +2010,23 @@ async function runPack() {
   if (!await wait(380, tok)) return;
   const { auto, isNew } = await markSeen(pull);
   if (!gAlive(tok)) return;
-  if (!isNew) $('#rvFront').innerHTML = planetCard(pull.pn, { dup: ownCount(pull.pn) });
+  if (!isNew) $('#rvFront').innerHTML = planetCard(pull.pn, { dup: spareOf(pull.pn) });
   sfx('reveal', rk); buzz(rk >= 3 ? [20, 30, 20] : 12);
   if (rk >= 3) confetti(rk);
   $('#reveal').classList.add('pop');
   const sp = planetSpec(pull.pn);
+  let sun = null;
+  if (isNew) {
+    sysToast([pull.pn]);
+    sun = await checkSolar();
+    if (sun) {
+      gs.results.push(sun);
+      if (!await wait(1300, tok)) return;
+      if (!await solarReveal(tok)) return;
+    }
+  }
   $('#gBottom').innerHTML = `<div class="g-name"><span class="rb2 r-${RAR[rk]}">${RAR[rk]}</span>${esc(sp.name)}</div>
-    <div class="g-sub">${auto ? 'ホームのアイコンになりました' : !isNew ? 'もう持っている星（かさなり）' : iconKey() === pull.pn ? '' : `<button class="g-link" data-act="setIcon" data-id="${esc(pull.pn)}">アイコンにする</button>`}</div>
+    <div class="g-sub">${sun ? '太陽系コンプリート！ 「太陽」がアイコンになりました' : isNew && sp.solar ? `太陽系マップがうまった！（${SOLAR_KEYS.filter(k => k === 'earth' || ownedKeys().has(k)).length} / ${SOLAR_KEYS.length}）` : auto ? 'ホームのアイコンになりました' : !isNew ? (lbOf(pull.pn) < LB_MAX ? 'かさなった！ 星図鑑でこの星をタップすると凸できます' : 'もう持っている星（かさなり）') : iconKey() === pull.pn ? '' : `<button class="g-link" data-act="setIcon" data-id="${esc(pull.pn)}">アイコンにする</button>`}</div>
     ${nextButtons()}`;
   gs.busy = false;
 }
@@ -1860,8 +2071,18 @@ async function runFive(tok, p) {
   }
   flipping = false;
   g && g.removeEventListener('pointerdown', onSkip);
-  for (const p of pulls) await markSeen(p);
+  const fresh = [];
+  for (const p of pulls) { if ((await markSeen(p)).isNew) fresh.push(p.pn); }
   if (!gAlive(tok)) return;
+  sysToast(fresh);
+  if (fresh.length) {
+    const sun = await checkSolar();
+    if (sun) {
+      gs.results.push(sun);
+      if (!await wait(600, tok)) return;
+      if (!await solarReveal(tok)) return;
+    }
+  }
   const best = pulls.reduce((a, b) => b.r > a.r ? b : a);
   $('#gBottom').innerHTML = `<div class="g-sub">いちばんレア：<b>${RAR[best.r]} ${esc(planetSpec(best.pn).name)}</b> ・ カードをタップでくわしく</div>${nextButtons()}`;
   gs.busy = false;
@@ -1895,6 +2116,35 @@ async function bigReveal(tok, pull, isNew) {
   ov.remove();
   return gAlive(tok);
 }
+/* 太陽系コンプリート：「太陽」のカードを大きく見せる */
+async function solarReveal(tok) {
+  const g = $('#gacha');
+  if (!g) return gAlive(tok);
+  const ov = document.createElement('div');
+  ov.className = 'g-stage big-ov';
+  ov.innerHTML = `<div class="g-rays on"></div><div class="g-aura"></div>
+    <div class="rtext rt-LR cmp"><small>SOLAR SYSTEM</small><b>COMPLETE</b></div>`;
+  g.appendChild(ov);
+  flash(1); setTier(ov, 5);
+  sfx('up'); sfx('rare'); buzz([40, 40, 80]); shake();
+  if (!await waitSkip(2200, tok)) { ov.remove(); return false; }
+  flash(.9);
+  ov.innerHTML = `<div class="g-rays on soft"></div><div class="g-aura soft"></div>
+    <div class="reveal" id="sunRv"><div class="rv-in"><div class="rv-back"><div class="rv-logo">${ic('star')}</div></div><div class="rv-front">${planetCard(SUN.key, { isNew: true })}</div></div></div>
+    <div class="big-name">太陽系コンプリート！ 特別なカード「太陽」</div>
+    <div class="big-tap">タップで つづける</div>`;
+  setTier(ov, 5);
+  if (!await wait(40, tok)) { ov.remove(); return false; }
+  $('#sunRv', ov).classList.add('flip');
+  if (!await wait(380, tok)) { ov.remove(); return false; }
+  sfx('reveal', 5); buzz([20, 30, 20, 30, 60]); confetti(5);
+  $('#sunRv', ov).classList.add('pop');
+  await new Promise(r => setTimeout(() => { ov.addEventListener('pointerdown', r, { once: true }); setTimeout(r, 20000); }, 900));
+  ov.classList.add('out');
+  await new Promise(r => setTimeout(r, 250));
+  ov.remove();
+  return gAlive(tok);
+}
 function setTier(stage, t) {
   stage.style.setProperty('--tc', TIER_COL[Math.max(0, t)]);
   stage.dataset.tier = t;
@@ -1903,8 +2153,7 @@ function setTier(stage, t) {
 }
 function flash(o = 1) { const f = $('#gFlash'); if (!f) return; f.style.setProperty('--o', o); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
 function shake() { const g = $('#gacha'); if (!g) return; g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake'); }
-function confetti(rk) {
-  const cv = $('#gConf');
+function confetti(rk, cv = $('#gConf')) {
   if (!cv) return;
   const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr;
@@ -1923,7 +2172,7 @@ function confetti(rk) {
       else ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
       ctx.restore();
     }
-    if (el < 2900 && $('#gConf') === cv) requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H);
+    if (el < 2900 && cv.isConnected) requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H);
   };
   requestAnimationFrame(tick);
 }
@@ -1943,25 +2192,28 @@ function gachaSummary(empty) {
 const Z_SORTS = {
   new: ['見つけた順', '新しい順', '古い順'],
   rare: ['レア度', '高い順', '低い順'],
+  lb: ['凸の数', '多い順', '少ない順'],
   dist: ['地球からの距離', '近い順', '遠い順'],
   size: ['大きさ', '大きい順', '小さい順'],
   temp: ['温度', '熱い順', '冷たい順'],
   year: ['1年の長さ', '短い順', '長い順'],
   found: ['発見された年', '古い順', '新しい順'],
   name: ['名前', 'A→Z', 'Z→A'],
-  count: ['かさなりの数', '多い順', '少ない順'],
+  count: ['集めた枚数', '多い順', '少ない順'],
 };
 const SOLAR_FOUND = { 'sol:uranus': 1781, 'sol:neptune': 1846, 'sol:pluto': 1930 };   // ほかは大昔から知られている
 const zPref = (() => { try { return JSON.parse(localStorage.getItem('tc-zsort')) || {}; } catch (e) { return {}; } })();
 if (Z_SORTS[zPref.k]) { S.ui.zs = zPref.k; S.ui.zd = zPref.d === -1 ? -1 : 1; }
-function saveZPref() { try { localStorage.setItem('tc-zsort', JSON.stringify({ k: S.ui.zs, d: S.ui.zd })); } catch (e) {} }
+if (zPref.v === 'sys') S.ui.zv = 'sys';
+function saveZPref() { try { localStorage.setItem('tc-zsort', JSON.stringify({ k: S.ui.zs, d: S.ui.zd, v: S.ui.zv })); } catch (e) {} }
 /* 並べ替えに使う数（小さいほど先。わからないときは null で、いつも最後） */
 function zSortVal(k, key, cnt) {
   const o = planetByKey(k);
   if (!o) return null;
   switch (key) {
     case 'rare': return -o.r;
-    case 'dist': return o.home ? 0 : o.solar ? o.sunDist * 1e-8 : o.d ?? null;   // 太陽系の星は、どの系外惑星よりも近い
+    case 'lb': return -lbOf(k);
+    case 'dist': return o.home ? 0 : o.solar ? (o.dsort ?? o.sunDist) * 1e-8 : o.d ?? null;   // 太陽系の星は、どの系外惑星よりも近い
     case 'size': return o.re == null ? null : -o.re;
     case 'temp': return o.t == null ? null : -o.t;
     case 'year': return o.p ?? null;
@@ -1975,12 +2227,13 @@ function zSortLabel(k, key, cnt) {
   const o = planetByKey(k);
   if (!o) return '';
   switch (key) {
-    case 'dist': return o.home ? 'ここ' : o.solar ? `太陽から${o.sunDist}億km` : o.d != null ? fmtDist(o.d).join('') : '不明';
+    case 'lb': return lbOf(k) ? `${lbStars(lbOf(k))} ${lbOf(k)}凸` : '0凸';
+    case 'dist': return o.home ? 'ここ' : o.solar ? `${o.from || '太陽'}から${o.dist ? o.dist.join('') : o.sunDist + '億km'}` : o.d != null ? fmtDist(o.d).join('') : '不明';
     case 'size': return o.re == null ? '不明' : `地球の${fmtRe(o.re, o.reEst)}`;
     case 'temp': return fmtTemp(o.t);
     case 'year': return fmtPeriod(o.p);
     case 'found': return o.home ? '—' : o.solar ? (SOLAR_FOUND[k] ? `${SOLAR_FOUND[k]}年` : '古代から') : o.y ? `${o.y}年` : '不明';
-    case 'count': return `×${cnt.get(k) || 1}`;
+    case 'count': return `${cnt.get(k) || 1}枚`;
   }
   return '';
 }
@@ -1997,6 +2250,107 @@ function zSort(list, key, dir, cnt) {
     return dir * (va - vb) || rank.get(a) - rank.get(b);
   });
 }
+/* 図鑑の1枚 */
+function zItem(k, ctx, val = '') {
+  return `<button class="z-item ${k === ctx.ik ? 'cur' : ''} ${val ? 'has-val' : ''}" data-act="showPlanet" data-id="${esc(k)}">${planetCard(k, { mini: true, spare: spareOf(k) })}${ctx.favIds.includes(k) ? `<span class="z-fav">${ic('starFill')}</span>` : ''}${k === ctx.ik ? '<span class="z-cur">アイコン</span>' : ''}${val ? `<span class="z-val">${esc(val)}</span>` : ''}</button>`;
+}
+/* 恒星系ごとの表示 */
+function sysBlock(title, keys, own, ctx, extra = '', note = '') {
+  const n = keys.filter(k => own.has(k)).length, done = n === keys.length;
+  return `<div class="sys ${done ? 'done' : ''}">
+    <div class="sys-head"><b>${esc(title)}</b>${done ? '<span class="sys-cmp">COMPLETE</span>' : ''}<span class="sys-n"><b>${n}</b> / ${keys.length}</span></div>
+    <div class="bar"><i style="width:${Math.round(n / keys.length * 100)}%"></i></div>
+    ${note ? `<p class="sys-note">${note}</p>` : ''}
+    <div class="z-grid">${keys.map(k => own.has(k) ? zItem(k, ctx) : `<div class="z-item">${planetCard(k, { hidden: true })}</div>`).join('')}${extra}</div>
+  </div>`;
+}
+/* ---------- 太陽系マップ ----------
+   見つけた星だけが絵になり、まだの星は「？」。初めて見るときは、ぽんっと解放される */
+const MAP_C = [180, -150];                 // 太陽の中心（図の上の外）
+const MAP_BODIES = [                       // [キー, 軌道の半径, 左右のずれ, 大きさ]
+  ['sol:mercury', 232, -62, 11], ['sol:venus', 292, 70, 15], ['earth', 356, -74, 16], ['sol:mars', 422, 72, 13],
+  ['sol:jupiter', 534, -64, 30], ['sol:saturn', 606, 76, 23], ['sol:uranus', 674, -74, 19], ['sol:neptune', 740, 70, 19], ['sol:pluto', 798, -42, 9],
+];
+function solarMapSVG(own, fresh) {
+  const [cx, cy] = MAP_C, W = 360, H = 690, R = mkR(31);
+  const label = (x, y, r, side, text, cls) => `<text class="mp-lb ${cls}" x="${n1(side < 0 ? x - r - 7 : x + r + 7)}" y="${n1(y + 4.5)}" text-anchor="${side < 0 ? 'end' : 'start'}">${esc(text)}</text>`;
+  let i = 0;
+  const body = (k, x, y, r, side, ring = 1) => {
+    const o = planetByKey(k), d = (fresh.indexOf(k) + 1) * 160;
+    if (!own.has(k)) {
+      return `<g class="mp lock" data-act="mapLocked"><circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" class="mp-q"/><text class="mp-qt" x="${n1(x)}" y="${n1(y + r * .38)}" font-size="${Math.max(8, r * 1.05)}" text-anchor="middle">?</text>${side ? label(x, y, r * ring, side, '？？？', 'off') : ''}</g>`;
+    }
+    const s = r * 100 / (k === 'sol:saturn' ? 23 : 30);
+    const art = planetSVG(o.art || 'earth', true).replace('<svg ', `<svg x="${n1(x - s / 2)}" y="${n1(y - s / 2)}" width="${n1(s)}" height="${n1(s)}" overflow="visible" `);
+    const isNew = fresh.includes(k);
+    return `<g class="mp ${isNew ? 'unlock' : ''}" data-act="showPlanet" data-id="${esc(k)}" style="--d:${d}ms">
+      <circle class="mp-hit" cx="${n1(x)}" cy="${n1(y)}" r="${Math.max(r + 6, 16)}"/>
+      ${isNew ? `<circle class="mp-ring" cx="${n1(x)}" cy="${n1(y)}" r="${r + 3}"/>` : ''}
+      <g class="mp-art">${art}</g>
+      ${side ? label(x, y, r * ring, side, o.name, '') : ''}
+      ${isNew ? `<text class="mp-new" x="${n1(x)}" y="${n1(y - r - 6)}" text-anchor="middle">NEW</text>` : ''}</g>`;
+  };
+  let h = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="太陽系マップ">
+    <defs><radialGradient id="smSun" cx="50%" cy="40%" r="60%"><stop offset=".55" stop-color="#FFD43B"/><stop offset=".85" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F0533A"/></radialGradient>
+    <radialGradient id="smGlow"><stop offset=".85" stop-color="#FFB13B" stop-opacity=".5"/><stop offset="1" stop-color="#FFB13B" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="#1F2550"/>`;
+  for (let k = 0; k < 70; k++) h += `<circle cx="${n1(R.range(0, W))}" cy="${n1(R.range(60, H))}" r="${n1(R.range(.4, 1.2))}" fill="#fff" opacity="${n1(R.range(.15, .6))}"/>`;
+  for (const [, rr] of MAP_BODIES) h += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2"/>`;
+  // 小惑星帯
+  for (let k = 0; k < 90; k++) {
+    const a = R.range(-.42, .42), rr = 478 + R.range(-12, 12);
+    h += `<circle cx="${n1(cx + Math.sin(a) * rr)}" cy="${n1(cy + Math.cos(a) * rr)}" r="${n1(R.range(.8, 2.4))}" fill="#9AA0B8" opacity="${n1(R.range(.35, .8))}"/>`;
+  }
+  h += `<text class="mp-lb sub" x="352" y="302" text-anchor="end">小惑星帯</text>`;
+  // 太陽
+  const sunOwn = own.has(SUN.key), sunNew = fresh.includes(SUN.key);
+  h += sunOwn
+    ? `<g class="mp ${sunNew ? 'unlock' : ''}" data-act="showPlanet" data-id="${SUN.key}" style="--d:0ms"><circle cx="${cx}" cy="${cy}" r="222" fill="url(#smGlow)"/><g class="mp-art"><circle cx="${cx}" cy="${cy}" r="205" fill="url(#smSun)"/></g><text class="mp-lb sun" x="${cx}" y="40" text-anchor="middle">太陽</text></g>`
+    : `<g class="mp lock" data-act="mapLocked" data-sun="1"><circle cx="${cx}" cy="${cy}" r="205" class="mp-q"/><text class="mp-lb off" x="${cx}" y="26" text-anchor="middle">太陽 ？</text><text class="mp-lb sub" x="${cx}" y="44" text-anchor="middle">ぜんぶそろうと解放</text></g>`;
+  // 惑星
+  for (const [k, rr, dx, r] of MAP_BODIES) {
+    const x = cx + dx, y = cy + Math.sqrt(rr * rr - dx * dx);
+    h += body(k, x, y, r, dx < 0 ? -1 : 1, k === 'sol:saturn' ? 1.85 : 1);
+    if (k === 'earth') {                     // 月は地球のとなり
+      const mx = x + 30, my = y - 16;
+      h += body('sol:moon', mx, my, 6, 0);
+      h += `<text class="mp-lb ${own.has('sol:moon') ? '' : 'off'} sm" x="${mx + 9}" y="${my + 4}">${own.has('sol:moon') ? '月' : '？'}</text>`;
+    }
+    i++;
+  }
+  return h + '</svg>';
+}
+function solarMapBlock(own, done) {
+  const g = S.gacha, seen = new Set(g.mapSeen || []);
+  const fresh = [...SOLAR_KEYS, SUN.key].filter(k => k !== 'earth' && own.has(k) && !seen.has(k));
+  const svg = solarMapSVG(own, fresh);
+  if (fresh.length) { g.mapSeen = [...seen, ...fresh]; saveMeta('gacha'); }      // 解放の演出は1回だけ
+  const n = SOLAR_KEYS.filter(k => own.has(k)).length;
+  return `<div class="sys solar ${done ? 'done' : ''}">
+    <div class="sys-head"><b>太陽系マップ</b>${done ? '<span class="sys-cmp">COMPLETE</span>' : ''}<span class="sys-n"><b>${n}</b> / ${SOLAR_KEYS.length}</span></div>
+    <div class="bar"><i style="width:${Math.round(n / SOLAR_KEYS.length * 100)}%"></i></div>
+    <p class="sys-note">${done ? 'コンプリート！ 記念に「太陽」を手に入れた。星をタップでくわしく' : 'パックで見つけた星が、ここにうまっていく。ぜんぶそろうと「太陽」が解放される'}</p>
+    <div class="smap">${svg}</div>
+  </div>`;
+}
+function viewSystems(ctx) {
+  const own = ownedKeys(); own.add('earth');
+  const solarDone = SOLAR_KEYS.every(k => own.has(k));
+  let h = solarMapBlock(own, solarDone);
+  // 2つ以上の惑星がある恒星系のうち、1つでも見つけたもの
+  const fams = [];
+  for (const [star, keys] of pdb().sys) {
+    if (keys.length < 2) continue;
+    const n = keys.filter(k => own.has(k)).length;
+    if (n) fams.push({ star, keys, n });
+  }
+  fams.sort((a, b) => (b.n / b.keys.length) - (a.n / a.keys.length) || b.keys.length - a.keys.length || a.star.localeCompare(b.star, 'en', { numeric: true }));
+  const nDone = fams.filter(f => f.n === f.keys.length).length;
+  h += `<div class="z-label">家族のいる恒星系<span>${fams.length}${nDone ? ` ・ コンプリート ${nDone}` : ''}</span></div>`;
+  h += fams.length ? fams.map(f => sysBlock(f.star + '系', f.keys, own, ctx)).join('')
+    : `<div class="z-empty">同じ恒星のまわりを回る惑星が2つ以上ある星を見つけると、ここに家族ごとに並びます。</div>`;
+  return h;
+}
 function viewZukan() {
   const g = S.gacha, pend = packsToOpen();
   const seen = seenPulls();
@@ -2005,32 +2359,33 @@ function viewZukan() {
   for (let i = seen.length - 1; i >= 0; i--) { const k = seen[i].pn; if (!cnt.has(k)) order.push(k); cnt.set(k, (cnt.get(k) || 0) + 1); }
   const all = ['earth', ...order];
   const tiers = pdb().tiers;
-  const counts = RAR.map((_, i) => order.filter(k => planetByKey(k)?.r === i).length);
+  const counts = RAR.map((_, i) => order.filter(k => { const o = planetByKey(k); return o?.r === i && !o.special; }).length);
   const f = S.ui.zf ?? -1;
+  const view = S.ui.zv === 'sys' ? 'sys' : 'all';
   const sk = Z_SORTS[S.ui.zs] ? S.ui.zs : 'new', sd = S.ui.zd === -1 ? -1 : 1;
   const shown = zSort(f < 0 ? all : all.filter(k => planetByKey(k)?.r === f), sk, sd, cnt);
-  const favIds = g.favs.filter(k => all.includes(k));
+  const ctx = { ik: iconKey(), favIds: g.favs.filter(k => all.includes(k)) };
   const L = levelInfo();
-  const ik = iconKey();
-  const item = (k, withVal) => {
-    const val = withVal ? zSortLabel(k, sk, cnt) : '';
-    return `<button class="z-item ${k === ik ? 'cur' : ''} ${val ? 'has-val' : ''}" data-act="showPlanet" data-id="${esc(k)}">${planetCard(k, { mini: true, count: cnt.get(k) || 1 })}${favIds.includes(k) ? `<span class="z-fav">${ic('starFill')}</span>` : ''}${k === ik ? '<span class="z-cur">アイコン</span>' : ''}${val ? `<span class="z-val">${esc(val)}</span>` : ''}</button>`;
-  };
   const sortBar = `<div class="z-sort"><button class="z-sbtn" data-act="zSort">${ic('sort')}<span>${Z_SORTS[sk][0]}</span></button><button class="z-sbtn z-dir" data-act="zDir">${ic(sd > 0 ? 'down' : 'up')}<span>${Z_SORTS[sk][sd > 0 ? 1 : 2]}</span></button></div>`;
+  const body = view === 'sys' ? viewSystems(ctx) : `
+    <div class="z-rar"><button class="rb2 zf ${f < 0 ? 'on' : ''}" data-act="zFilter" data-v="-1">すべて</button>${RAR.map((r, i) => `<button class="rb2 zf r-${r} ${f === i ? 'on' : ''}" data-act="zFilter" data-v="${i}">${r}<b>${counts[i]}/${tiers[i].length.toLocaleString()}</b></button>`).join('')}</div>
+    ${f < 0 ? `<div class="z-label">${ic('starFill')}お気に入り${ctx.favIds.length ? `<span>${ctx.favIds.length}</span>` : ''}</div>
+    ${ctx.favIds.length ? `<div class="z-grid z-favs">${ctx.favIds.map(k => zItem(k, ctx)).join('')}</div>` : `<div class="z-empty">星をタップして「お気に入り」にすると、ここに並びます。</div>`}` : ''}
+    <div class="z-label">${f < 0 ? 'すべての星' : RAR[f] + ' の星'}<span>${shown.length}</span></div>
+    ${shown.length > 1 ? sortBar : ''}
+    ${shown.length ? `<div class="z-grid">${shown.map(k => zItem(k, ctx, zSortLabel(k, sk, cnt))).join('')}</div>` : `<div class="z-empty">まだ見つけていません。</div>`}`;
   return `<div class="topbar"><a class="round-btn" href="#/home" aria-label="もどる">${ic('back')}</a></div>
     <h1 class="h1">星図鑑</h1>
     <div class="z-sum"><div><b>${all.length.toLocaleString()}<small> / ${totalPlanets().toLocaleString()}</small></b><span>見つけた星</span></div><div><b>Lv ${L.lv}</b><span>次まで あと${L.remain}問</span></div></div>
-    <div class="z-rar"><button class="rb2 zf ${f < 0 ? 'on' : ''}" data-act="zFilter" data-v="-1">すべて</button>${RAR.map((r, i) => `<button class="rb2 zf r-${r} ${f === i ? 'on' : ''}" data-act="zFilter" data-v="${i}">${r}<b>${counts[i]}/${tiers[i].length.toLocaleString()}</b></button>`).join('')}</div>
     ${pend ? packRowHTML(pend) : ''}
-    ${f < 0 ? `<div class="z-label">${ic('starFill')}お気に入り${favIds.length ? `<span>${favIds.length}</span>` : ''}</div>
-    ${favIds.length ? `<div class="z-grid z-favs">${favIds.map(k => item(k, false)).join('')}</div>` : `<div class="z-empty">星をタップして「お気に入り」にすると、ここに並びます。</div>`}` : ''}
-    <div class="z-label">${f < 0 ? 'すべての星' : RAR[f] + ' の星'}<span>${shown.length}</span></div>
-    ${shown.length > 1 ? sortBar : ''}
-    ${shown.length ? `<div class="z-grid">${shown.map(k => item(k, true)).join('')}</div>` : `<div class="z-empty">まだ見つけていません。</div>`}
+    <div class="seg z-seg"><button class="${view === 'all' ? 'on' : ''}" data-act="zView" data-v="all">星ぜんぶ</button><button class="${view === 'sys' ? 'on' : ''}" data-act="zView" data-v="sys">恒星系ごと</button></div>
+    ${body}
     <details class="z-rates"><summary>星のパックについて</summary>
       <p>どの星も、実際に見つかっている本物の惑星です（太陽系の外の惑星 約5,300個と、太陽系の仲間）。絵はデータをもとにした想像図です。</p>
       <p>レベルが上がるとパックが1つもらえます。<b>Lv5の倍数では2つ</b>。<b>Lv10の倍数では、5枚入りの「5連パック」</b>（1枚はSR以上が確定）。</p>
       <p>出る確率：${RAR.map((r, i) => `${r} ${RATES[i]}%`).join(' ／ ')}。めずらしい性質をもつ星ほど、レア度が高くなります。</p>
+      <p>太陽系の仲間（水星〜冥王星と月）は <b>UR</b>。URが出たときの半分は太陽系の仲間です。見つけた星は「恒星系ごと」の太陽系マップにうまっていき、ぜんぶそろうと特別なカード<b>「太陽」</b>がもらえます。</p>
+      <p>同じ星がかさなったら、星をタップして<b>「凸する」</b>。かさなりを1枚使うたびにキラキラが強くなり、<b>${LB_MAX}凸</b>で虹色のカードになります。</p>
       <p>SSR以上が${PITY}パック続けて出なかったときは、次のパックでSSR以上が確定します。</p>
       <p class="z-src">惑星データ：Open Exoplanet Catalogue（2023年10月時点）ほか</p>
     </details>`;
@@ -2041,13 +2396,23 @@ function showPlanet(key) {
   const isIcon = iconKey() === key;
   const fav = () => S.gacha.favs.includes(key);
   const inGacha = route().name === 'gacha';
+  const lb = lbOf(key), spare = spareOf(key), can = lb < LB_MAX && spare > 0;
+  const m = sysMembers(key);
+  let sysLine = '';
+  if (m) { const own = ownedKeys(); own.add('earth'); sysLine = `<p class="note sys-line">${esc(m.name)}の星 ・ ${m.keys.filter(k => own.has(k)).length} / ${m.keys.length} 見つけた</p>`; }
+  const lbBox = key === 'earth' || o.special ? '' : `<div class="lb-box">
+      <div class="lb-row"><span class="lb-st">${lbStars(lb, true)}</span><b>${lb >= LB_MAX ? `${LB_MAX}凸 MAX` : `${lb}凸`}</b><span class="lb-sp">かさなり <b>×${spare}</b></span></div>
+      <button class="btn block lb-btn ${can ? 'primary' : ''}" data-x="lb" ${can ? '' : 'disabled'}>${lb >= LB_MAX ? '最大まで凸しました' : can ? `${ic('star')}凸する（かさなりを1枚使う）` : '同じ星がもう1枚出ると凸できます'}</button>
+    </div>`;
   openSheet(`<div class="planet-sheet">${planetCard(key)}</div>
+    ${sysLine}
+    ${lbBox}
     <button class="fav-btn ${fav() ? 'on' : ''}" data-x="fav">${ic('starFill')}<span>${fav() ? 'お気に入り' : 'お気に入りにする'}</span></button>
     ${isIcon ? `<p class="note" style="text-align:center;margin:14px 0 4px">いまホームのアイコンです</p><button class="btn block" data-x="close">閉じる</button>`
       : `<div class="row2" style="margin-top:16px"><button class="btn" data-x="close">閉じる</button><button class="btn primary" data-x="icon">アイコンにする</button></div>`}`,
     el => el.addEventListener('click', async e => {
       const b = e.target.closest('[data-x]');
-      if (!b) return;
+      if (!b || b.disabled) return;
       if (b.dataset.x === 'fav') {
         const g = S.gacha;
         if (fav()) g.favs = g.favs.filter(x => x !== key); else g.favs.unshift(key);
@@ -2058,10 +2423,68 @@ function showPlanet(key) {
         if (!inGacha) render();
         return;
       }
+      if (b.dataset.x === 'lb') {
+        closeSheet();
+        await limitBreak(key);
+        if (!inGacha) { const y = window.scrollY; render(); window.scrollTo(0, y); }
+        showPlanet(key);
+        return;
+      }
       if (b.dataset.x === 'icon') { S.gacha.icon = key; await saveMeta('gacha'); toast('アイコンにしました'); }
       closeSheet();
       if (!inGacha) render();
     }));
+}
+/* 凸する：かさなりを1枚使って、凸を1つ上げる（演出つき） */
+async function limitBreak(key) {
+  const g = S.gacha;
+  const from = lbOf(key);
+  if (from >= LB_MAX || spareOf(key) < 1) return;
+  const to = from + 1;
+  g.lb[key] = to;
+  await saveMeta('gacha');                          // 先に保存（演出の途中で閉じても消えない）
+  const rk = Math.max(0, planetByKey(key).r);
+  const ov = document.createElement('div');
+  ov.className = 'lbx';
+  ov.innerHTML = `<div class="g-stage lbx-stage" data-tier="0"><div class="g-rays"></div><div class="g-aura"></div>
+      <div class="lbx-card" id="lbCard">${planetCard(key, { lb: from })}</div></div>
+    <div class="lbx-mat" id="lbMat">${planetCard(key, { mini: true, lb: 0 })}</div>
+    <div class="lbx-txt" id="lbTxt"><div class="lbx-now">${lbStars(from, true)}</div><small>かさなりを1枚使って 凸する</small></div>
+    <canvas class="g-confetti" id="lbConf"></canvas><div class="g-flash" id="lbFlash"></div>`;
+  document.body.appendChild(ov);
+  const stage = $('.lbx-stage', ov), card = $('#lbCard', ov), mat = $('#lbMat', ov), txt = $('#lbTxt', ov);
+  stage.style.setProperty('--tc', LB_COL[from]);
+  const fl = (o = 1) => { const f = $('#lbFlash', ov); f.style.setProperty('--o', o); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); };
+  let skip = false;
+  const pause = ms => skip ? Promise.resolve() : sleep(ms);
+  ov.addEventListener('pointerdown', () => { skip = true; }, { once: true });
+  await sleep(380);
+  // 1. かさなりのカードが、すいこまれる
+  mat.classList.add('go'); sfx('rip'); buzz(10);
+  await pause(640);
+  sfx('thud', 1);
+  // 2. ためる
+  card.classList.add('charge');
+  for (let i = 1; i <= 3; i++) { stage.style.setProperty('--tc', LB_COL[Math.min(to, i)]); setTier(stage, Math.min(5, i)); sfx('thud', i + 1); buzz(12 + i * 6); await pause(260); }
+  // 3. はじける
+  fl(1); sfx('up'); buzz([30, 30, 60]);
+  ov.classList.add('shake');
+  card.classList.remove('charge');
+  card.innerHTML = planetCard(key, { lb: to });
+  card.classList.add('burst');
+  stage.style.setProperty('--tc', LB_COL[to]);
+  setTier(stage, Math.min(5, to + 1));
+  $('.g-rays', stage).classList.add('on');
+  confetti(Math.min(5, 2 + to), $('#lbConf', ov));
+  setTimeout(() => sfx('reveal', Math.min(5, 2 + to)), 120);
+  txt.innerHTML = `<div class="lbx-stars">${lbStars(to, true).split('').map((c, i) => `<span class="${i === to - 1 ? 'new' : ''}">${c}</span>`).join('')}</div>
+    <b>${to}凸${to >= LB_MAX ? ' MAX' : ''}！</b><small>${LB_MSG[to]}</small><div class="lbx-tap">タップで もどる</div>`;
+  txt.classList.add('in');
+  await sleep(700);
+  await new Promise(r => { ov.addEventListener('pointerdown', r, { once: true }); setTimeout(r, 20000); });
+  ov.classList.add('out');
+  await sleep(250);
+  ov.remove();
 }
 
 /* ---------------- 画像 ---------------- */
@@ -2291,7 +2714,7 @@ function viewHome() {
   const todayN = todayQueue().length;
   const weakN = S.cards.filter(c => c.weak).length;
   const d = new Date();
-  const isp = planetSpec(iconKey()), pend = packsToOpen(), rs = resumeInfo();
+  const isp = planetSpec(iconKey()), pend = packsToOpen(), rs = latestResume();
   return top + `
   <section class="level">
     <button class="level-head" data-act="openZukan" aria-label="星図鑑">
@@ -2305,7 +2728,7 @@ function viewHome() {
     </button>
     ${pend ? packRowHTML(pend) : ''}
     <div class="modes">
-    ${rs ? `<button class="mode resume" data-act="studyResume"><span class="mode-ic solid">${ic('play')}</span>
+    ${rs ? `<button class="mode resume" data-act="studyResume" data-k="${esc(rs.key)}"><span class="mode-ic solid">${ic('play')}</span>
       <span><div class="mode-t">前回の続きから</div><div class="mode-s">${esc(rs.title)} ・ あと${rs.left}枚</div></span>${ic('chev', 'chev')}</button>` : ''}
     <button class="mode" data-act="studyToday"><span class="mode-ic ${rs ? '' : 'solid'}">${ic('play')}</span>
       <span><div class="mode-t">自動出題</div><div class="mode-s">今日の問題</div></span><span class="mode-n">${todayN}</span>${ic('chev', 'chev')}</button>
@@ -2350,10 +2773,10 @@ function foldersBody() {
   }
   const list = S.folders.map(f => {
     const cs = folderCards(f.id);
-    const w = cs.filter(c => c.weak).length;
+    const w = cs.filter(c => c.weak).length, rs = resumeInfo('f:' + f.id);
     return `<div class="card folder">
       <a class="folder-link" href="#/folder/${f.id}"><span class="fi">${ic('folder')}</span>
-        <span class="fmid"><div class="fn">${esc(f.name)}</div><div class="fs">${cs.length}枚${w ? ` ・ 苦手 ${w}` : ''}</div></span>
+        <span class="fmid"><div class="fn">${esc(f.name)}</div><div class="fs">${cs.length}枚${w ? ` ・ 苦手 ${w}` : ''}${rs ? ` ・ <span class="rs">続き あと${rs.left}枚</span>` : ''}</div></span>
         <span class="fp"><b>${cs.filter(learned).length}</b> / ${cs.length}</span></a>
       <button class="more" data-act="folderMenu" data-id="${f.id}" aria-label="メニュー">${ic('more')}</button>
     </div>`;
@@ -2383,7 +2806,7 @@ function viewFolder(id) {
     <div class="fstat"><span class="pill"><b>${cs.length}</b> 枚</span><span class="pill">覚えた <b>${l}</b></span><span class="pill w">苦手 <b>${w}</b></span><span class="pill">未学習 <b>${u}</b></span></div>
     ${U.select || U.sort ? '' : `
     <div class="chips">
-      ${(() => { const rs = resumeInfo(); return rs && rs.from === '#/folder/' + f.id ? `<button class="chip primary resume-chip" data-act="studyResume">${ic('play')}続きから（あと${rs.left}枚）</button></div><div class="chips">` : ''; })()}
+      ${(() => { const rs = resumeInfo('f:' + f.id); return rs ? `<button class="chip primary resume-chip" data-act="studyResume" data-k="${esc(rs.key)}">${ic('play')}続きから：${esc(rs.title.replace(f.name, '').replace(/[（）]/g, '') || '順番に')}（あと${rs.left}枚）</button></div><div class="chips">` : ''; })()}
       <button class="chip primary" data-act="fStudy" data-m="order">${ic('play')}順番に</button>
       <button class="chip" data-act="fStudy" data-m="shuffle">${ic('shuffle')}シャッフル</button>
       <button class="chip" data-act="fStudy" data-m="weak">${ic('flag')}苦手だけ</button>
@@ -2642,24 +3065,31 @@ async function reorderFolder(id, d) {
    出題（カードの表裏）
    ========================================================= */
 /* 前回の続き：途中でやめた出題を、その位置から再開する */
-function resumeInfo() {
-  const r = S.resume;
+/* 「続き」は出題の種類ごとに別々に覚える
+   キー： 'f:フォルダID'（そのフォルダの出題）／ 'today'（自動出題）／ 'weak'（苦手な問題）／ 'all'（すべてのフォルダ） */
+function resumeInfo(key) {
+  const r = S.resumes[key];
   if (!r || !Array.isArray(r.ids)) return null;
   const left = r.ids.slice(r.i).filter(id => S.cards.some(c => c.id === id));
   if (!left.length) return null;
-  return { ...r, left: left.length };
+  return { ...r, key, left: left.length };
+}
+function latestResume() {                    // ホームに出す、いちばん最近の続き
+  let best = null;
+  for (const k of Object.keys(S.resumes)) { const r = resumeInfo(k); if (r && (!best || (r.at || 0) > (best.at || 0))) best = r; }
+  return best;
 }
 async function saveResume() {
   const s = S.sess;
-  if (!s || s.noResume) return;
-  S.resume = { ids: s.ids, i: s.i, title: s.title, from: s.from, at: Date.now() };
-  await saveMeta('resume');
+  if (!s || !s.rkey) return;
+  S.resumes[s.rkey] = { ids: s.ids, i: s.i, title: s.title, from: s.from, at: Date.now() };
+  await saveMeta('resumes');
 }
-async function clearResume() { S.resume = null; await saveMeta('resume'); }
-function startStudy(cards, title, startAt = 0) {
+async function clearResume(key) { if (!(key in S.resumes)) return; delete S.resumes[key]; await saveMeta('resumes'); }
+function startStudy(cards, title, startAt = 0, rkey = null) {
   if (!cards.length) return false;
   S.sess = { ids: cards.map(c => c.id), i: Math.min(startAt, cards.length - 1), side: 'front', flip: 0, weak: false, seenBack: false, answers: {},
-    answered: 0, weakN: 0, weakIds: [], xp0: S.stats.xp, title, done: false, from: location.hash || '#/home', lock: false };
+    answered: 0, weakN: 0, weakIds: [], xp0: S.stats.xp, title, done: false, from: location.hash || '#/home', lock: false, rkey };
   go('#/study');
   return true;
 }
@@ -2899,7 +3329,7 @@ async function record(c, weak) {
 function finishStudy() {
   const s = S.sess;
   s.done = true;
-  if (s.i >= s.ids.length) clearResume();          // 最後まで終わったら「続き」は消す
+  if (s.i >= s.ids.length && s.rkey) clearResume(s.rkey);          // 最後まで終わったら「続き」は消す
   showResult(true);
 }
 function showResult(fresh) {
@@ -3045,7 +3475,7 @@ function showHowto() {
     <li><b>カードを作る</b><br>「自分で書く」で入力するか、専用プリントに手書きしてスキャンしたPDFを「プリントから」で読み込みます。</li>
     <li><b>カードをタップで裏返す</b><br>答えが出ます。<b>左へスワイプで次のカード</b>、右へスワイプで前のカードに戻ります。</li>
     <li><b>わからなかったら「苦手」</b><br>裏の「苦手」ボタンを押すと、苦手な問題に入ります。続けてわかれば卒業です。</li>
-    <li><b>解くほどレベルアップ</b><br>レベルが上がると「星のパック」がもらえます。開けると、宇宙のどこかの星が見つかります。遠い星ほどめずらしい星です。</li>
+    <li><b>解くほどレベルアップ</b><br>レベルが上がると「星のパック」がもらえます。開けると、宇宙のどこかの星が見つかります。同じ星がかさなったら「凸」で、カードをキラキラにできます。</li>
     <li><b>ときどきバックアップ</b><br>データはこの端末の中だけにあります。設定の「学習データを書き出す」で保存しておきましょう。</li>
   </ol><button class="btn primary block" data-x="ok">はじめる</button>`,
     el => $('[data-x=ok]', el).onclick = () => closeSheet(),
@@ -3505,28 +3935,30 @@ const ACT = {
   showPlanet(el) { showPlanet(el.dataset.id); },
   howto: showHowto,
   offline: showOffline,
-  studyResume() {
-    const r = resumeInfo();
+  studyResume(el) {
+    const key = el?.dataset?.k || latestResume()?.key;
+    const r = key && resumeInfo(key);
     if (!r) return toast('続きはありません');
     const cards = r.ids.map(id => S.cards.find(c => c.id === id)).filter(Boolean);
-    const at = cards.findIndex(c => c.id === r.ids.slice(r.i).find(id => cards.some(x => x.id === id)));
-    if (!startStudy(cards, r.title, Math.max(0, at))) return;
+    const nextId = r.ids.slice(r.i).find(id => cards.some(x => x.id === id));
+    const at = cards.findIndex(c => c.id === nextId);
+    if (!startStudy(cards, r.title, Math.max(0, at), key)) return;
     S.sess.from = r.from && !r.from.startsWith('#/study') ? r.from : '#/home';
   },
   studyToday() {
     if (!S.cards.length) return toast('まだカードがありません');
-    if (!startStudy(todayQueue(), '自動出題')) toast('今日の問題はおわりました。「順番に出題」で復習できます');
+    if (!startStudy(todayQueue(), '自動出題', 0, 'today')) toast('今日の問題はおわりました。「順番に出題」で復習できます');
   },
   studyWeak() {
     const w = orderedCards().filter(c => c.weak);
-    if (!startStudy(SHUFFLE ? shuffle(w) : w, '苦手な問題')) toast('苦手な問題はありません');
+    if (!startStudy(SHUFFLE ? shuffle(w) : w, '苦手な問題', 0, 'weak')) toast('苦手な問題はありません');
   },
   async studyOrder() {
     if (!S.cards.length) return toast('まだカードがありません');
     const id = await pickFolder('どのフォルダを出題しますか', true);
     if (!id) return;
     const cs = id === '*' ? orderedCards() : folderCards(id);
-    if (!startStudy(cs, id === '*' ? 'すべてのフォルダ' : S.folders.find(f => f.id === id).name)) toast('このフォルダにはカードがありません');
+    if (!startStudy(cs, id === '*' ? 'すべてのフォルダ' : S.folders.find(f => f.id === id).name, 0, id === '*' ? 'all' : 'f:' + id)) toast('このフォルダにはカードがありません');
   },
   homeWrite() { chooseFolderThen('どのフォルダに追加しますか', id => openEditor(null, id)); },
   homeScan() { chooseFolderThen('どのフォルダに追加しますか', id => { S.scan = null; go('#/scan/' + id); }); },
@@ -3536,7 +3968,7 @@ const ACT = {
     const m = el.dataset.m;
     if (m === 'shuffle') cs = shuffle(cs);
     if (m === 'weak') cs = cs.filter(c => c.weak);
-    if (!startStudy(cs, f.name + (m === 'weak' ? '（苦手）' : ''))) toast(m === 'weak' ? '苦手な問題はありません' : 'カードがありません');
+    if (!startStudy(cs, f.name + (m === 'weak' ? '（苦手）' : m === 'shuffle' ? '（シャッフル）' : ''), 0, 'f:' + f.id)) toast(m === 'weak' ? '苦手な問題はありません' : 'カードがありません');
   },
   addCard() { openEditor(null, S.ui.folderId); },
   importCards() { importCardsFlow(null); },
@@ -3643,6 +4075,7 @@ const ACT = {
         await deleteCards(folderCards(f.id).map(c => c.id));
         await DB.del('folders', f.id);
         S.folders = S.folders.filter(x => x.id !== f.id);
+        await clearResume('f:' + f.id);
         toast('削除しました');
         route().name === 'folder' ? go('#/folders', true) : render();
       }
@@ -3675,6 +4108,8 @@ const ACT = {
     if (S.sess) { S.sess.from = from; render(); }
   },
   zFilter(el) { const v = Number(el.dataset.v); S.ui.zf = S.ui.zf === v ? -1 : v; render(); },
+  mapLocked(el) { toast(el.dataset.sun ? '太陽系の星をぜんぶ見つけると、太陽が解放されます' : 'まだ見つけていない星です。URのパックから出るかも！'); },
+  zView(el) { S.ui.zv = el.dataset.v === 'sys' ? 'sys' : 'all'; saveZPref(); render(); },
   async zSort() {
     const keys = Object.keys(Z_SORTS), cur = keys.indexOf(S.ui.zs ?? 'new');
     const v = await pickOption('並べ替え', keys.map((k, i) => [i, Z_SORTS[k][0]]), cur < 0 ? 0 : cur);
@@ -3729,8 +4164,8 @@ const ACT = {
     toast(`Lv ${levelInfo().lv} になりました（パック +${packsFor(levelInfo().lv)}）`); render();
   },
   async devResetZukan() {
-    if (!(await ask('図鑑を空にする', '集めた星・お気に入り・アイコンをすべて消します。レベルはそのままです。', '空にする', true))) return;
-    Object.assign(S.gacha, { pulls: [], favs: [], icon: 'earth', sinceSSR: 0 });
+    if (!(await ask('図鑑を空にする', '集めた星・お気に入り・アイコン・凸をすべて消します。レベルはそのままです。', '空にする', true))) return;
+    Object.assign(S.gacha, { pulls: [], favs: [], icon: 'earth', sinceSSR: 0, lb: {}, sunGot: false, mapSeen: [] });
     await saveMeta('gacha'); toast('図鑑を空にしました'); render();
   },
   printSheet: savePrintSheet,
@@ -3896,6 +4331,7 @@ function updateScrollLock() {
 document.addEventListener('touchmove', e => {
   if (e.touches.length > 1) return;                       // ピンチは止めない
   const t = e.target;
+  if (t.closest && t.closest('.lbx')) { e.preventDefault(); return; }   // 凸の演出中は動かさない
   const sheet = t.closest && t.closest('.sheet');
   if (sheet) {                                           // シートの中は、中身がはみ出すときだけ
     if (sheet.scrollHeight <= sheet.clientHeight + 1 && !t.closest('textarea')) e.preventDefault();
